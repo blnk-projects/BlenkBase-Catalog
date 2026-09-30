@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Offizieller BlenkBase-Katalog",
-  "generatedAtUtc": "2026-08-19T22:46:04.285Z",
+  "generatedAtUtc": "2026-09-30T19:40:04.143Z",
   "definitions": [
     {
       "id": "abiotic-factor",
@@ -371,6 +371,15 @@
       "definitionUrl": "definitions/rfactor-2.json",
       "sha256": "b210f46a54c06607f58a17ef2168c4ba80e71b33d1d495540b46eef617197ab5",
       "notes": "Rennsimulationsserver mit Spieler-/Zuschauerplätzen, Serverkennwort, Runden-, Schadens- und Fahrhilfenkonfiguration."
+    },
+    {
+      "id": "rising-world",
+      "displayName": "Rising World Dedicated Server",
+      "version": "1.1.0",
+      "maturity": "beta",
+      "definitionUrl": "definitions/rising-world.json",
+      "sha256": "0f1deecd4682f7fd0931162b0c7409de98e0834c58fc5499b016187e58aa39c4",
+      "notes": "Offizieller Rising-World-Server mit Welt-, Zugriffs- und Spieleinstellungen sowie echter HTTP-Spielerabfrage."
     },
     {
       "id": "rust",
