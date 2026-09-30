@@ -1,0 +1,1498 @@
+{
+  "schemaVersion": 3,
+  "id": "rising-world",
+  "displayName": "Rising World Dedicated Server",
+  "summary": "Offizieller Rising-World-Server mit Welt-, Zugriffs- und Spieleinstellungen sowie echter HTTP-Spielerabfrage.",
+  "maturity": "beta",
+  "tags": [
+    "survival",
+    "sandbox",
+    "open-world"
+  ],
+  "package": {
+    "author": "blnk Base",
+    "version": "1.1.0",
+    "homepage": "https://forum.rising-world.net/thread/11490-dedicated-server-setup-new-version/"
+  },
+  "capabilities": [
+    "install",
+    "update",
+    "start",
+    "stop",
+    "configure",
+    "backup",
+    "player-query"
+  ],
+  "artwork": {
+    "storeAppId": 324080
+  },
+  "adapters": {
+    "installation": "steamcmd",
+    "lifecycle": "windows-console-signal",
+    "configuration": "catalog-files",
+    "health": "process-and-ports",
+    "population": "rising-world-http",
+    "backup": "persistent-paths",
+    "mods": "none"
+  },
+  "installer": {
+    "kind": "steamcmd",
+    "appId": 339010,
+    "anonymous": true
+  },
+  "process": {
+    "executable": "RisingWorldServer.exe",
+    "workingDirectory": ".",
+    "arguments": [],
+    "consoleLogFiles": [
+      "Logs/*.log"
+    ],
+    "stopCommand": "shutdown",
+    "stopTimeoutSeconds": 120
+  },
+  "ports": [
+    {
+      "key": "game",
+      "protocol": "udp",
+      "preferred": 4255
+    },
+    {
+      "key": "gameTcp",
+      "protocol": "tcp",
+      "preferred": 4255,
+      "offsetFrom": "game",
+      "offset": 0
+    },
+    {
+      "key": "query",
+      "protocol": "tcp",
+      "preferred": 4254,
+      "offsetFrom": "game",
+      "offset": -1
+    },
+    {
+      "key": "queryUdp",
+      "protocol": "udp",
+      "preferred": 4254,
+      "offsetFrom": "game",
+      "offset": -1
+    }
+  ],
+  "configurationFiles": [
+    {
+      "path": "server.properties",
+      "label": "Servereinstellungen",
+      "format": "properties",
+      "fields": [
+        {
+          "key": "Server_Name",
+          "label": "Servername",
+          "group": "Allgemein",
+          "valueType": "string",
+          "defaultValue": "BlenkBase Rising World",
+          "description": "Name im Serverbrowser. Der offizielle Standardname wird nicht öffentlich gelistet."
+        },
+        {
+          "key": "Server_ShortName",
+          "label": "Kurzname",
+          "group": "Allgemein",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Optionaler Kurzname mit höchstens 32 Zeichen. Leer verwendet den vollständigen Servernamen."
+        },
+        {
+          "key": "Server_Description",
+          "label": "Beschreibung",
+          "group": "Allgemein",
+          "valueType": "string",
+          "defaultValue": "Verwaltet mit blnk Base",
+          "description": "Beschreibung im Serverbrowser."
+        },
+        {
+          "key": "Server_Contact",
+          "label": "Kontakt",
+          "group": "Allgemein",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Optionale Kontaktadresse oder Webseite für Spieler."
+        },
+        {
+          "key": "Server_Password",
+          "label": "Serverkennwort",
+          "group": "Sicherheit",
+          "valueType": "string",
+          "secret": true,
+          "defaultValue": "",
+          "description": "Optionales Kennwort zum Beitreten. Leer erlaubt den Beitritt ohne Kennwort."
+        },
+        {
+          "key": "Server_Admins",
+          "label": "Serveradministratoren",
+          "group": "Sicherheit",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Mit Semikolon getrennte Rising-World-UIDs der Serveradministratoren."
+        },
+        {
+          "key": "Server_UseWhitelist",
+          "label": "Whitelist verwenden",
+          "group": "Sicherheit",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Erlaubt nur UIDs aus der Whitelist-Datei. Standard: Nein."
+        },
+        {
+          "key": "Server_UseBlacklist",
+          "label": "Blacklist verwenden",
+          "group": "Sicherheit",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Blockiert UIDs aus der Blacklist-Datei. Standard: Nein."
+        },
+        {
+          "key": "Server_Port",
+          "label": "Spielport",
+          "group": "Netzwerk",
+          "valueType": "integer",
+          "portKey": "game",
+          "minimum": 3,
+          "maximum": 65535,
+          "description": "TCP/UDP-Basisport. Base weist auch den HTTP-Abfrageport direkt darunter automatisch zu."
+        },
+        {
+          "key": "Server_Visible",
+          "label": "Im Serverbrowser anzeigen",
+          "group": "Netzwerk",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Meldet den Server an die öffentliche Serverliste. Standard: Ja."
+        },
+        {
+          "key": "Server_WebserverEnabled",
+          "label": "HTTP-Abfrage aktivieren",
+          "group": "Netzwerk",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Wird für Serverliste und Live-Spielerzahl benötigt. Für die Base-Anzeige eingeschaltet lassen."
+        },
+        {
+          "key": "Server_Logs",
+          "label": "Serverprotokolle schreiben",
+          "group": "Protokollierung",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Schreibt Serverprotokolle in den Ordner Logs. Standard: Ja."
+        },
+        {
+          "key": "Server_DeleteOldLogsDays",
+          "label": "Protokolle aufbewahren",
+          "group": "Protokollierung",
+          "valueType": "integer",
+          "defaultValue": "7",
+          "minimum": -1,
+          "maximum": 3650,
+          "description": "Tage bis alte Serverprotokolle gelöscht werden. -1 bewahrt alle Protokolle auf."
+        },
+        {
+          "key": "World_Name",
+          "label": "Weltname",
+          "group": "Welt",
+          "valueType": "string",
+          "defaultValue": "New World",
+          "description": "Name der geladenen Welt. Ein neuer Name erzeugt beim nächsten Start eine getrennte Welt."
+        },
+        {
+          "key": "World_Seed",
+          "label": "Welt-Seed",
+          "group": "Welt",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Seed für eine neu erstellte Welt. Leer erzeugt einen zufälligen Seed."
+        },
+        {
+          "key": "World_GameMode",
+          "label": "Spielmodus neuer Welten",
+          "group": "Welt",
+          "valueType": "string",
+          "defaultValue": "Survival",
+          "choices": [
+            {
+              "value": "Survival",
+              "label": "Überleben"
+            },
+            {
+              "value": "Creative",
+              "label": "Kreativ"
+            }
+          ],
+          "description": "Spielmodus, der nur beim Erstellen einer neuen Welt verwendet wird."
+        },
+        {
+          "key": "World_WorldType",
+          "label": "Welttyp",
+          "group": "Welt",
+          "valueType": "string",
+          "defaultValue": "Default",
+          "choices": [
+            {
+              "value": "Default",
+              "label": "Standard"
+            },
+            {
+              "value": "Superflat",
+              "label": "Superflach"
+            },
+            {
+              "value": "FlatIslands",
+              "label": "Flache Inseln"
+            }
+          ],
+          "description": "Terrainart für eine neu erstellte Welt."
+        },
+        {
+          "key": "World_Flatness",
+          "label": "Geländeneigung",
+          "group": "Welt",
+          "valueType": "string",
+          "defaultValue": "Default",
+          "choices": [
+            {
+              "value": "VeryFlat",
+              "label": "Sehr flach"
+            },
+            {
+              "value": "Flat",
+              "label": "Flach"
+            },
+            {
+              "value": "Default",
+              "label": "Standard"
+            },
+            {
+              "value": "Steep",
+              "label": "Steil"
+            },
+            {
+              "value": "VerySteep",
+              "label": "Sehr steil"
+            }
+          ],
+          "description": "Geländeneigung für eine neu erstellte Welt."
+        },
+        {
+          "key": "World_OreAmount",
+          "label": "Erzmenge",
+          "group": "Welt",
+          "valueType": "string",
+          "defaultValue": "Default",
+          "choices": [
+            {
+              "value": "Off",
+              "label": "Aus"
+            },
+            {
+              "value": "Low",
+              "label": "Niedrig"
+            },
+            {
+              "value": "Default",
+              "label": "Standard"
+            },
+            {
+              "value": "High",
+              "label": "Hoch"
+            },
+            {
+              "value": "VeryHigh",
+              "label": "Sehr hoch"
+            }
+          ],
+          "description": "Erzvorkommen für eine neu erstellte Welt."
+        },
+        {
+          "key": "World_CavesDisabled",
+          "label": "Höhlen deaktivieren",
+          "group": "Welt",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Erstellt neue Welten ohne Höhlen. Standard: Nein."
+        },
+        {
+          "key": "World_OceanDisabled",
+          "label": "Ozean deaktivieren",
+          "group": "Welt",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Erstellt neue Welten ohne Ozean. Standard: Nein."
+        },
+        {
+          "key": "World_VegetationDisabled",
+          "label": "Vegetation deaktivieren",
+          "group": "Welt",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Erstellt neue Welten ohne Vegetation. Standard: Nein."
+        },
+        {
+          "key": "Settings_MaxPlayers",
+          "label": "Maximale Spieler",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "defaultValue": "64",
+          "minimum": 1,
+          "maximum": 64,
+          "description": "Maximale Anzahl gleichzeitig verbundener Spieler. Offizieller Standard: 64."
+        },
+        {
+          "key": "Settings_GameMode",
+          "label": "Aktiver Spielmodus",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "defaultValue": "0",
+          "choices": [
+            {
+              "value": "0",
+              "label": "Überleben"
+            },
+            {
+              "value": "1",
+              "label": "Kreativ"
+            }
+          ],
+          "description": "Aktiver Spielmodus des Servers."
+        },
+        {
+          "key": "Settings_PauseWhenEmpty",
+          "label": "Bei leerem Server pausieren",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Pausiert Zeit, Wetter, Verarbeitung und NPC-Simulation, solange niemand verbunden ist."
+        },
+        {
+          "key": "Settings_PeacefulMode",
+          "label": "Friedlicher Modus",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Gegner greifen nur an, wenn sie provoziert werden. Standard: Nein."
+        },
+        {
+          "key": "Settings_PvE",
+          "label": "Als PvE ausweisen",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Kennzeichnet den Server in der Liste als PvE-Server."
+        },
+        {
+          "key": "Settings_PvP",
+          "label": "Als PvP ausweisen",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Kennzeichnet den Server in der Liste als PvP-Server."
+        },
+        {
+          "key": "Settings_ShowPlayersOnMap",
+          "label": "Spieler auf der Karte anzeigen",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Zeigt alle verbundenen Spieler auf der Weltkarte. Standard: Nein."
+        },
+        {
+          "key": "Settings_TimeDuration",
+          "label": "Dauer eines Spieltags",
+          "group": "Zeit und Wetter",
+          "valueType": "integer",
+          "defaultValue": "60",
+          "minimum": 1,
+          "maximum": 1440,
+          "description": "Reale Minuten pro vollständigem Spieltag. Offizieller Standard: 60."
+        },
+        {
+          "key": "Settings_SeasonsEnabled",
+          "label": "Jahreszeiten",
+          "group": "Zeit und Wetter",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Aktiviert den Wechsel der Jahreszeiten. Standard: Ja."
+        },
+        {
+          "key": "Settings_WeatherPreset",
+          "label": "Wetter-Preset",
+          "group": "Zeit und Wetter",
+          "valueType": "integer",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "value": "0",
+              "label": "Aus"
+            },
+            {
+              "value": "1",
+              "label": "Standard"
+            },
+            {
+              "value": "2",
+              "label": "Sonnig"
+            },
+            {
+              "value": "3",
+              "label": "Wechselhaft"
+            }
+          ],
+          "description": "Bestimmt das automatische Wetterverhalten."
+        },
+        {
+          "key": "Plugins_Enabled",
+          "label": "Plugins laden",
+          "group": "Plugins",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Aktiviert die integrierte Plugin-API und Java-Laufzeit. Standard: Ja."
+        },
+        {
+          "key": "Plugins_Memory",
+          "label": "Plugin-Arbeitsspeicher",
+          "group": "Plugins",
+          "valueType": "integer",
+          "defaultValue": "1024",
+          "minimum": 128,
+          "maximum": 32768,
+          "description": "Maximaler Java-Heap für Plugins in MiB. Offizieller Standard: 1024 MiB."
+        },
+        {
+          "key": "Server_ClearConsole",
+          "label": "Konsole beim Start leeren",
+          "group": "Erweitert",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "If true, the console window gets cleared on startup"
+        },
+        {
+          "key": "Server_ConfigNoComments",
+          "label": "Kommentare aus Konfiguration entfernen",
+          "group": "Erweitert",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "If true, the server.properties file will not include comments"
+        },
+        {
+          "key": "Server_CustomHeaderImage",
+          "label": "Eigenes Kopfzeilenbild",
+          "group": "Allgemein",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Relative path to an optional server header image (shown in server browser if user selects the server). Recommended size: 1024x512 px"
+        },
+        {
+          "key": "Server_DisableConversionSavepoints",
+          "label": "Konvertierungs-Savepoints deaktivieren",
+          "group": "Erweitert",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "If true, SQLite won't set up a savepoint or use a transaction when performing a world conversion"
+        },
+        {
+          "key": "Server_EnablePortCheck",
+          "label": "Portbelegung beim Start prüfen",
+          "group": "Erweitert",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, the server will check if any of the server ports (UDP and TCP) are already in use"
+        },
+        {
+          "key": "Server_Framerate",
+          "label": "Server-Bildrate",
+          "group": "Erweitert",
+          "valueType": "integer",
+          "defaultValue": "60",
+          "description": "Server target framerate (only affects the main thread). Default: 60"
+        },
+        {
+          "key": "Server_Input",
+          "label": "Konsoleneingabe",
+          "group": "Erweitert",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, the server process listens for direct console input"
+        },
+        {
+          "key": "Server_IP",
+          "label": "Bind-IP-Adresse",
+          "group": "Netzwerk",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Server IP. Leave blank if you want the server to bind to all addresses"
+        },
+        {
+          "key": "Server_RestartEnabled",
+          "label": "Echten Neustart erlauben",
+          "group": "Erweitert",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, the server performs an actual restart if the \"restart\" command is issued. Else it just shuts the server down"
+        },
+        {
+          "key": "Server_SteamReconnectAttempts",
+          "label": "Steam-Wiederholungsversuche",
+          "group": "Erweitert",
+          "valueType": "integer",
+          "defaultValue": "-1",
+          "description": "Determines how often Steam tries to reconnect after losing connection. -1 for unlimited retries"
+        },
+        {
+          "key": "Server_UseReservedNames",
+          "label": "Reservierte Namen schützen",
+          "group": "Sicherheit",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "If true, the server ensures that no player uses a reserved name (unless his UID matches)"
+        },
+        {
+          "key": "Server_WebserverExposePlugins",
+          "label": "Plugins über Webserver veröffentlichen",
+          "group": "Erweitert",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "If true, all installed plugins can be queried from the webserver"
+        },
+        {
+          "key": "Server_WebserverHeaderCORS",
+          "label": "CORS-Ursprung des Webservers",
+          "group": "Erweitert",
+          "valueType": "string",
+          "defaultValue": "*",
+          "description": "Optional value for \"Access-Control-Allow-Origin\" header for the webserver. Default: *"
+        },
+        {
+          "key": "World_CreateBackupBeforeConversion",
+          "label": "Backup vor Weltkonvertierung",
+          "group": "Welt",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, the game will automatically create a backup of the world when performing a conversion (after an update)"
+        },
+        {
+          "key": "World_DisabledNpcs",
+          "label": "Deaktivierte NPCs",
+          "group": "Welt",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Optional list of disabled npcs, separated by comma"
+        },
+        {
+          "key": "World_FlatWorldTerrainElevation",
+          "label": "Geländehöhe flacher Welten",
+          "group": "Welt",
+          "valueType": "integer",
+          "defaultValue": "100",
+          "description": "Default elevation of terrain in newly created superflat worlds"
+        },
+        {
+          "key": "World_FlatWorldTerrainID",
+          "label": "Terrain-ID flacher Welten",
+          "group": "Welt",
+          "valueType": "string",
+          "defaultValue": "GrassDefault",
+          "description": "Default terrain ID for newly created superflat worlds"
+        },
+        {
+          "key": "World_MaxSector",
+          "label": "Maximale Sektorreichweite",
+          "group": "Welt",
+          "valueType": "integer",
+          "defaultValue": "-1",
+          "description": "Determines how many sectors (around the starting island) should be generated/accessible. Default: -1 (unlimited)"
+        },
+        {
+          "key": "World_SaveWorld",
+          "label": "Weltänderungen speichern",
+          "group": "Welt",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If false, the game will no longer save world changes"
+        },
+        {
+          "key": "Settings_AdaptFuelConsumption",
+          "label": "Brennstoffverbrauch an Schmelzdauer anpassen",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "If true, the fuel consumption of furnaces etc is adapted to the ore smelting duration"
+        },
+        {
+          "key": "Settings_BlueprintsRequireResources",
+          "label": "Ressourcen für Baupläne voraussetzen",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Determines if placing blueprints requires the according resources in the inventory (in survival mode)"
+        },
+        {
+          "key": "Settings_BlueprintsResourceChestRadius",
+          "label": "Kistenradius für Bauplan-Ressourcen",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "defaultValue": "32",
+          "minimum": 0,
+          "maximum": 64,
+          "description": "Radius in blocks around a placed blueprint in which own chests may provide required resources (0 = disabled, max = 64)"
+        },
+        {
+          "key": "Settings_ChatEnabled",
+          "label": "Globalen Chat aktivieren",
+          "group": "Anzeige und Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Determines if the global chat should be active"
+        },
+        {
+          "key": "Settings_ChatShowEmojis",
+          "label": "Emojis im Chat anzeigen",
+          "group": "Anzeige und Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, emojis will be shown in chat (depending on player permission)"
+        },
+        {
+          "key": "Settings_ChunkLifeSpan",
+          "label": "Lebensdauer ungenutzter Chunks",
+          "group": "Leistung",
+          "valueType": "integer",
+          "defaultValue": "60",
+          "description": "Amount of seconds until an unused chunk gets disposed. Low values reduce memory consumption, high values improve performance"
+        },
+        {
+          "key": "Settings_ChunkWorkerThreads",
+          "label": "Chunk-Worker-Threads",
+          "group": "Leistung",
+          "valueType": "integer",
+          "defaultValue": "0",
+          "description": "Amount of chunk worker threads. Set to 0 for automatic assignment"
+        },
+        {
+          "key": "Settings_CookingDurationFactor",
+          "label": "Kochdauer-Faktor",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Factor to modify the duration it takes to cook or process food. Default is 1. If you set it to 0.5, cooking takes half the time etc."
+        },
+        {
+          "key": "Settings_CraftingProgression",
+          "label": "Herstellungsfortschritt aktivieren",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, crafting progression is enabled, i.e recipes need to be unlocked first before they're available. Enabled by default"
+        },
+        {
+          "key": "Settings_DeadBodyDespawnTime",
+          "label": "Despawn-Zeit toter Körper",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "defaultValue": "1800",
+          "description": "Time in seconds until dead bodies despawn. Default: 1800 (30 minutes)"
+        },
+        {
+          "key": "Settings_DeleteWorldEventLogsDays",
+          "label": "Welt-Ereignisprotokolle aufbewahren",
+          "group": "Protokollierung",
+          "valueType": "integer",
+          "defaultValue": "14",
+          "description": "Determines after how many days old world event entries should be deleted. -1 to keep all entries"
+        },
+        {
+          "key": "Settings_FurnaceFuelConsumptionFactor",
+          "label": "Brennstoffverbrauch der Öfen",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Factor to modify the fuel consumption of furnaces etc. Default value is 1. If you set 0.5, only half the fuel is consumed etc."
+        },
+        {
+          "key": "Settings_GravityAffectsObjects",
+          "label": "Schwerkraft wirkt auf Objekte",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, floating objects (like furniture) break under certain circumstances"
+        },
+        {
+          "key": "Settings_GravityAffectsPlants",
+          "label": "Schwerkraft wirkt auf Pflanzen",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, floating plants break under certain circumstances"
+        },
+        {
+          "key": "Settings_HungerThirstDurationFactor",
+          "label": "Hunger- und Durstdauer-Faktor",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Factor to modify the duration until the player gets hungry/thirsty. Smaller values make the player more hungry/thirsty. Default: 1"
+        },
+        {
+          "key": "Settings_IceSlidingIntensity",
+          "label": "Rutschstärke auf Eis",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Factor for how slippery ice is for players (sliding on ice and down icy slopes). Set 0 to disable sliding, higher values make ice more slippery. Default: 1"
+        },
+        {
+          "key": "Settings_IllegalStateLimit",
+          "label": "Grenze ungültiger Spielerzustände",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "defaultValue": "100",
+          "description": "If too many illegal states are detected for a player, he will be kicked from the server"
+        },
+        {
+          "key": "Settings_ItemDespawnTime",
+          "label": "Despawn-Zeit fallengelassener Gegenstände",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "defaultValue": "600",
+          "description": "Time in seconds until a dropped item despawns"
+        },
+        {
+          "key": "Settings_ItemDurabilityFactor",
+          "label": "Gegenstandshaltbarkeit",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Factor how durable items are. Default is 1. If set to 2, items are twice as durable. 0.5 means half durability etc. Set -1 for infinite durability"
+        },
+        {
+          "key": "Settings_Language",
+          "label": "Serversprache",
+          "group": "Spielregeln",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Server language. If blank, the system language will be used"
+        },
+        {
+          "key": "Settings_LogWorldEvents",
+          "label": "Welt-Ereignisse protokollieren",
+          "group": "Protokollierung",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, player world events (e.g. place or remove elements or terrain) will be tracked and logged"
+        },
+        {
+          "key": "Settings_MapTileResolution",
+          "label": "Auflösung der Kartenkacheln",
+          "group": "Leistung",
+          "valueType": "integer",
+          "defaultValue": "1024",
+          "description": "Resolution of a map tile (per sector). High values consume more memory (and more VRAM on clientside). Default: 1024"
+        },
+        {
+          "key": "Settings_MaxNpcs",
+          "label": "Maximale NPC-Anzahl",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "defaultValue": "-1",
+          "description": "Determines how many npcs are allowed on this server. -1 for no limit (default)"
+        },
+        {
+          "key": "Settings_MoonPhase",
+          "label": "Feste Mondphase",
+          "group": "Zeit und Wetter",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Optional pre-definied moon phase. If set, this moon phase will always be active. Leave blank for varying moon phases"
+        },
+        {
+          "key": "Settings_MoonSize",
+          "label": "Mondgröße",
+          "group": "Zeit und Wetter",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Optional scale factor for the moon. Default: 1"
+        },
+        {
+          "key": "Settings_NpcBreedingTamingFactor",
+          "label": "Zähmungsbedarf für NPC-Zucht",
+          "group": "NPCs",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Factor for the taming an animal requires in order to breed. Default: 1"
+        },
+        {
+          "key": "Settings_NpcDamageFactor",
+          "label": "Spielerschaden an NPCs",
+          "group": "NPCs",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Factor for the damage the player deals to npcs (when the player attacks npcs). Default: 1"
+        },
+        {
+          "key": "Settings_NpcDropEquippedItem",
+          "label": "Ausgerüstete NPC-Gegenstände fallen lassen",
+          "group": "NPCs",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, killed npcs will drop their equipped item"
+        },
+        {
+          "key": "Settings_NpcEnableGrazing",
+          "label": "Weidende Tiere aktivieren",
+          "group": "NPCs",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, herbivores graze (eat grass from the terrain when hungry, reducing the grass height)"
+        },
+        {
+          "key": "Settings_NpcEnemyRespawnCooldown",
+          "label": "Respawn-Abklingzeit feindlicher NPCs",
+          "group": "NPCs",
+          "valueType": "integer",
+          "defaultValue": "30",
+          "description": "Determines the cooldown until the game tries to respawn enemy npcs (monsters, bandits) in a chunk. Default: 30 (seconds)"
+        },
+        {
+          "key": "Settings_NpcHitDamageFactor",
+          "label": "NPC-Schaden an Spielern",
+          "group": "NPCs",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Factor for the damage npcs deal to the player (when npcs attack the player). Default: 1"
+        },
+        {
+          "key": "Settings_NpcHungerDurationFactor",
+          "label": "Hungerdauer der Tiere",
+          "group": "NPCs",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Factor for the duration until animals get hungry. Smaller values make animals hungry faster, higher values slower. Default: 1"
+        },
+        {
+          "key": "Settings_NpcHungerEnabled",
+          "label": "Tierhunger aktivieren",
+          "group": "NPCs",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, tamed animals get hungry over time and need to be fed (or graze). If false, the hunger of animals never decreases"
+        },
+        {
+          "key": "Settings_NpcInactivityRange",
+          "label": "NPC-Inaktivitätsreichweite",
+          "group": "NPCs",
+          "valueType": "integer",
+          "defaultValue": "128",
+          "description": "Distance in blocks to the nearest player above which an animal counts as inactive (used by NpcPauseHungerIfInactive and NpcPauseStarvingIfInactive). Default: 128"
+        },
+        {
+          "key": "Settings_NpcPauseHungerIfInactive",
+          "label": "Tierhunger bei Inaktivität pausieren",
+          "group": "NPCs",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "If true, the hunger of animals is paused while no player is nearby (so animals do not starve while nobody is around)"
+        },
+        {
+          "key": "Settings_NpcPauseStarvingIfInactive",
+          "label": "Verhungern bei Inaktivität pausieren",
+          "group": "NPCs",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "If true, only the starving of animals is paused while no player is nearby (animals still get hungry, but they do not take starvation damage)"
+        },
+        {
+          "key": "Settings_NpcPregnancyCooldownFactor",
+          "label": "Trächtigkeits-Abklingzeit",
+          "group": "NPCs",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Factor for the pregnancy cooldown of animals (time until an animal can become pregnant again). Default: 1"
+        },
+        {
+          "key": "Settings_NpcPregnancyDurationFactor",
+          "label": "Trächtigkeitsdauer",
+          "group": "NPCs",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Factor for the pregnancy duration of animals. Default: 1"
+        },
+        {
+          "key": "Settings_NpcRespawnCooldown",
+          "label": "NPC-Respawn-Abklingzeit",
+          "group": "NPCs",
+          "valueType": "integer",
+          "defaultValue": "1800",
+          "description": "Determines the cooldown until the game tries to respawn npcs in a chunk. Default: 1800 (seconds)"
+        },
+        {
+          "key": "Settings_NpcSpawnMonstersAtSurface",
+          "label": "Monster nachts an der Oberfläche spawnen",
+          "group": "NPCs",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, monsters will spawn at the surface at night. They will disappear at dawn"
+        },
+        {
+          "key": "Settings_NpcSpawnrateAnimals",
+          "label": "Spawnrate der Tiere",
+          "group": "NPCs",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Spawn rate for animals. Lower values for less animals, higher values for more. Default: 1"
+        },
+        {
+          "key": "Settings_NpcSpawnrateBandits",
+          "label": "Spawnrate der Banditen",
+          "group": "NPCs",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Spawn rate for bandits and similar enemies. Lower values for less enemies, higher values for more. Default: 1"
+        },
+        {
+          "key": "Settings_NpcSpawnrateSurfaceMonsters",
+          "label": "Spawnrate der Oberflächenmonster",
+          "group": "NPCs",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Spawn rate for surface monsters during night. Lower values for less enemies, higher values for more. Default: 1"
+        },
+        {
+          "key": "Settings_NpcSpawnrateUndergroundMonsters",
+          "label": "Spawnrate der Untergrundmonster",
+          "group": "NPCs",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Spawn rate for monsters which spawn underground (dungeons, hell etc). Lower values for less enemies, higher values for more. Default: 1"
+        },
+        {
+          "key": "Settings_NpcStarvingDurationFactor",
+          "label": "Verhungerungsdauer der Tiere",
+          "group": "NPCs",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Factor for the duration until an animal starves to death. Smaller values make animals take damage faster, higher values slower. Default: 1"
+        },
+        {
+          "key": "Settings_NpcStarvingEnabled",
+          "label": "Verhungern der Tiere aktivieren",
+          "group": "NPCs",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, starving animals (hunger 0) take damage over time and eventually die. If false, animals never starve to death"
+        },
+        {
+          "key": "Settings_NpcSurfaceSkeletonsHaveTorch",
+          "label": "Oberflächenskelette mit Fackeln",
+          "group": "NPCs",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Determines if surface skeletons should spawn with a torch at night (making them more visible)"
+        },
+        {
+          "key": "Settings_NpcTamingDecayFactor",
+          "label": "Abbau des Zähmungsfortschritts",
+          "group": "NPCs",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Factor for the taming decay of animals over time (0 disables the decay, 0.5 halves it). Default: 1"
+        },
+        {
+          "key": "Settings_NpcTamingEnabled",
+          "label": "Zähmen von Tieren aktivieren",
+          "group": "NPCs",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, animals can be tamed (by proximity, feeding, petting or leashing). If false, the taming of animals neither increases nor decreases"
+        },
+        {
+          "key": "Settings_ObjectRecoverTime",
+          "label": "Rückgewinnungszeit schwebender Objekte",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "defaultValue": "60",
+          "description": "If a floating object breaks, it will spawn as item if its place time is less than this value (seconds)"
+        },
+        {
+          "key": "Settings_OreSmeltingDurationFactor",
+          "label": "Erz-Schmelzdauer",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Factor to modify the duration it takes to smelt ores. Default is 1. If you set it to 0.5, smelting takes half the time etc."
+        },
+        {
+          "key": "Settings_OverrideDeepUndergroundLocationName",
+          "label": "Ortsname „Tiefer Untergrund“ überschreiben",
+          "group": "Spielregeln",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Set this if you want to override the deep underground location name (\"Deep Underground\")"
+        },
+        {
+          "key": "Settings_OverrideDefaultLocationName",
+          "label": "Standard-Ortsname überschreiben",
+          "group": "Spielregeln",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Set this if you want to override the default location name (\"Wilderness\")"
+        },
+        {
+          "key": "Settings_OverrideHellLocationName",
+          "label": "Ortsname „Hölle“ überschreiben",
+          "group": "Spielregeln",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Set this if you want to override the hell location name (\"Hell\")"
+        },
+        {
+          "key": "Settings_OverrideOrbitLocationName",
+          "label": "Ortsname „Orbit“ überschreiben",
+          "group": "Spielregeln",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Set this if you want to override the orbit location name (\"Orbit\")"
+        },
+        {
+          "key": "Settings_OverrideUndergroundLocationName",
+          "label": "Ortsname „Untergrund“ überschreiben",
+          "group": "Spielregeln",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Set this if you want to override the underground location name (\"Underground\")"
+        },
+        {
+          "key": "Settings_PackWorldItemStacks",
+          "label": "Weltgegenstände zu Stapeln bündeln",
+          "group": "Leistung",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "When spawning several world items at once, the server tries to merge them (performance reasons) if set to true"
+        },
+        {
+          "key": "Settings_PickupOnDeconstruct",
+          "label": "Blöcke beim Abbau aufnehmen",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Determines if blocks should be picked up automatically when deconstructing them with a sledgehammer"
+        },
+        {
+          "key": "Settings_PlantGrowthDurationFactor",
+          "label": "Pflanzenwachstumsdauer",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Factor to modify the duration it takes for plants to grow. Default is 1. If you set it to 0.5, growth is twice as fast etc."
+        },
+        {
+          "key": "Settings_PlayerListShowDistance",
+          "label": "Entfernung in Spielerliste anzeigen",
+          "group": "Anzeige und Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, the player list (i) will show the distance to other players"
+        },
+        {
+          "key": "Settings_PlayerListShowPermissionGroup",
+          "label": "Berechtigungsgruppe in Spielerliste anzeigen",
+          "group": "Anzeige und Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, the player list (i) will show the permission group of other players"
+        },
+        {
+          "key": "Settings_PlayerListShowPlayTime",
+          "label": "Spielzeit in Spielerliste anzeigen",
+          "group": "Anzeige und Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, the player list (i) will show the total playtime of other players"
+        },
+        {
+          "key": "Settings_PlayerUndoInSurvival",
+          "label": "Rückgängig im Überlebensmodus erlauben",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "If true, \"undo\" can also be performed in survival mode. If true, this setting takes precedence over permissions!"
+        },
+        {
+          "key": "Settings_PlayerUndoSteps",
+          "label": "Gespeicherte Rückgängig-Schritte",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "defaultValue": "100",
+          "description": "Determines how many \"undo\" steps are tracked per player"
+        },
+        {
+          "key": "Settings_PlayerUndoTime",
+          "label": "Gültigkeitsdauer für Rückgängig-Schritte",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "defaultValue": "600",
+          "description": "Determines how long (seconds) an undo step is valid"
+        },
+        {
+          "key": "Settings_PlayHeartbeatSoundOnAttack",
+          "label": "Herzschlag bei feindlichem Angriff",
+          "group": "Anzeige und Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, the player will hear a heartbeat sound when being detected by a hostile npc"
+        },
+        {
+          "key": "Settings_RegionalWeather",
+          "label": "Regionales Wetter aktivieren",
+          "group": "Zeit und Wetter",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, there will be different weather per region, i.e each region overrides the global weather. Enabled by default"
+        },
+        {
+          "key": "Settings_SharedCraftingProgression",
+          "label": "Herstellungsfortschritt gemeinsam nutzen",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "If true, crafting progression is shared by all players (i.e if one player unlocks an item, all other players unlock them as well)"
+        },
+        {
+          "key": "Settings_ShowGeneralMessages",
+          "label": "Allgemeine Meldungen anzeigen",
+          "group": "Anzeige und Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, general messages (time of day or weather changed) will show up in the chat"
+        },
+        {
+          "key": "Settings_ShowLocationDuration",
+          "label": "Anzeigedauer des Ortsnamens",
+          "group": "Anzeige und Kommunikation",
+          "valueType": "integer",
+          "defaultValue": "5",
+          "description": "Determines how long the current location should be shown to the player (in seconds). Set -1 to always show the location"
+        },
+        {
+          "key": "Settings_ShowPlayerConnectMessage",
+          "label": "Verbindungsnachricht anzeigen",
+          "group": "Anzeige und Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, all players will be notified when a player connects to the server"
+        },
+        {
+          "key": "Settings_ShowPlayerDeathMessage",
+          "label": "Todesnachricht anzeigen",
+          "group": "Anzeige und Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, all players will be notified when a player dies"
+        },
+        {
+          "key": "Settings_ShowPlayerDeathMessageReason",
+          "label": "Todesursache anzeigen",
+          "group": "Anzeige und Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, all players will see why a player died (only if ShowPlayerDeathMessage is true)"
+        },
+        {
+          "key": "Settings_ShowPlayerDisconnectMessage",
+          "label": "Trennungsnachricht anzeigen",
+          "group": "Anzeige und Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, all players will be notified when a player leaves the server"
+        },
+        {
+          "key": "Settings_ShowRestartReminder",
+          "label": "Neustart-Erinnerung anzeigen",
+          "group": "Anzeige und Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, a restart reminder will be sent to all admins if the server is running for more than 24 hours"
+        },
+        {
+          "key": "Settings_SkipLoadingAllowed",
+          "label": "Überspringen des Ladebildschirms erlauben",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Determines if clients are allowed to skip the loading screen when connecting to the server"
+        },
+        {
+          "key": "Settings_SkyRotation",
+          "label": "Himmelsrotation",
+          "group": "Zeit und Wetter",
+          "valueType": "number",
+          "defaultValue": "0",
+          "description": "Optional rotation (in degrees) of the sky (determines where the sun rises and sets). Default: 0"
+        },
+        {
+          "key": "Settings_SpawnChestItemsOnDestroy",
+          "label": "Kisteninhalt beim Zerstören fallen lassen",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, chests will spawn all their content as world items if a player breaks them. May have performance implications"
+        },
+        {
+          "key": "Settings_SpawnProtection",
+          "label": "Spawn-Schutzdauer",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "defaultValue": "10",
+          "description": "Player spawn protection. Newly spawned players won't get attacked by npcs during the spawn protection. Default: 5 (seconds)"
+        },
+        {
+          "key": "Settings_StartWeather",
+          "label": "Startwetter",
+          "group": "Zeit und Wetter",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Initial weather effect (e.g. \"fog\", \"rain\" etc). Leave blank for default weather"
+        },
+        {
+          "key": "Settings_WaterUpdateInterval",
+          "label": "Intervall der Wasserberechnung",
+          "group": "Leistung",
+          "valueType": "number",
+          "defaultValue": "0.1",
+          "description": "Determines how often flowing water should be updated (seconds). Set to 0 to disable flowing water. Default: 0.1"
+        },
+        {
+          "key": "Settings_WaterUpdateSyncInterval",
+          "label": "Synchronisierungsintervall des Wassers",
+          "group": "Leistung",
+          "valueType": "number",
+          "defaultValue": "0.5",
+          "description": "Determines how often flowing water updates should be synced with the clients (seconds). Default: 0.5"
+        },
+        {
+          "key": "Settings_WaterWorkerThreads",
+          "label": "Wasser-Worker-Threads",
+          "group": "Leistung",
+          "valueType": "integer",
+          "defaultValue": "0",
+          "description": "Number of water worker threads (responsible for handling water updates). Set to 0 for automatic assignment"
+        },
+        {
+          "key": "Settings_WeatherDurationFactor",
+          "label": "Wetterdauer-Faktor",
+          "group": "Zeit und Wetter",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Factor to modify the time until the weather changes. Default is 1. If you set it to 0.5, weather changes twices as frequently etc."
+        },
+        {
+          "key": "Settings_WeatherLightningStrikePlayerChance",
+          "label": "Chance auf direkten Blitzeinschlag",
+          "group": "Zeit und Wetter",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Chance for a lightning to strike a player directly, applied to the default chance. Set to 0 to disable this feature. Default: 1"
+        },
+        {
+          "key": "Database_JournalMode",
+          "label": "Datenbank-Journalmodus",
+          "group": "Datenbank",
+          "valueType": "integer",
+          "defaultValue": "5",
+          "choices": [
+            {
+              "value": "0",
+              "label": "Aus"
+            },
+            {
+              "value": "1",
+              "label": "Arbeitsspeicher"
+            },
+            {
+              "value": "2",
+              "label": "Löschen"
+            },
+            {
+              "value": "3",
+              "label": "Truncate"
+            },
+            {
+              "value": "4",
+              "label": "Persist"
+            },
+            {
+              "value": "5",
+              "label": "WAL (empfohlen)"
+            }
+          ],
+          "description": "Sets the journal mode. It's recommended to use WAL. 0 = off, 1 = memory, 2 = delete, 3 = truncate, 4 = persist, 5 = WAL (default)"
+        },
+        {
+          "key": "Database_SynchronousMode",
+          "label": "Datenbank-Synchronisierung",
+          "group": "Datenbank",
+          "valueType": "integer",
+          "defaultValue": "1",
+          "choices": [
+            {
+              "value": "0",
+              "label": "Aus"
+            },
+            {
+              "value": "1",
+              "label": "Normal"
+            },
+            {
+              "value": "2",
+              "label": "Vollständig"
+            }
+          ],
+          "description": "Synchronous flag. 0 = off, 1 = normal (default), 2 = full"
+        },
+        {
+          "key": "RCON_APIOnly",
+          "label": "Nur externe RCON-API verwenden",
+          "group": "RCON",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Only set this to true if you want to use a custom RCON tool (this disables the built-in RCON tool)"
+        },
+        {
+          "key": "RCON_Certificate",
+          "label": "RCON-Zertifikat",
+          "group": "RCON",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Certificate path (relative to server dir)"
+        },
+        {
+          "key": "RCON_CertificatePassword",
+          "label": "Kennwort des RCON-Zertifikats",
+          "group": "RCON",
+          "valueType": "string",
+          "secret": true,
+          "defaultValue": "",
+          "description": "Certificate password"
+        },
+        {
+          "key": "RCON_Enabled",
+          "label": "RCON aktivieren",
+          "group": "RCON",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Determines whether or not the RCON tool should be enabled"
+        },
+        {
+          "key": "RCON_IP",
+          "label": "RCON-Bind-IP",
+          "group": "RCON",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "RCON IP. Leave blank to use default server IP"
+        },
+        {
+          "key": "RCON_Password",
+          "label": "RCON-Kennwort",
+          "group": "RCON",
+          "valueType": "string",
+          "secret": true,
+          "defaultValue": "",
+          "description": "Password required for RCON login. Min 6 characters (!)"
+        },
+        {
+          "key": "RCON_Port",
+          "label": "RCON-Port",
+          "group": "RCON",
+          "valueType": "integer",
+          "defaultValue": "4253",
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "RCON port (TCP)"
+        },
+        {
+          "key": "RCON_WhitelistIP",
+          "label": "Erlaubte RCON-IP-Adressen",
+          "group": "RCON",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "If set, only these IPs (separated by semicolon) may access the RCON tool"
+        },
+        {
+          "key": "Plugins_DebugEvents",
+          "label": "Plugin-Ereignisse überwachen",
+          "group": "Plugins",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "If true, the game will track event call durations and also detects infinite loops in plugin event methods"
+        },
+        {
+          "key": "Plugins_DebugEventsDurationThreshold",
+          "label": "Schwelle für langsame Plugin-Ereignisse",
+          "group": "Plugins",
+          "valueType": "integer",
+          "defaultValue": "10",
+          "description": "Max allowed duration of event calls (in milliseconds) until a log message is printed. Only if DebugEvents is true. Default: 10"
+        },
+        {
+          "key": "Plugins_ErrorThreshold",
+          "label": "Fehlergrenze für Plugins",
+          "group": "Plugins",
+          "valueType": "integer",
+          "defaultValue": "10",
+          "description": "Max number of plugin errors until the server throws an exception"
+        },
+        {
+          "key": "Plugins_SuppressFatalErrorLogs",
+          "label": "JVM-Absturzdateien unterdrücken",
+          "group": "Plugins",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, the JVM will not generate hs_err_pid files in case of a native crash"
+        },
+        {
+          "key": "Plugins_VMOptions",
+          "label": "Java-VM-Optionen",
+          "group": "Plugins",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Optional Java VM options, separated by semicolon"
+        },
+        {
+          "key": "Permissions_AdminsFullPermissions",
+          "label": "Administratoren erhalten alle Berechtigungen",
+          "group": "Berechtigungen",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "If true, server admins get full permissions, irrespective of their actual permission group"
+        },
+        {
+          "key": "Permissions_DefaultNewPlayerPermissionGroup",
+          "label": "Standard-Berechtigungsgruppe neuer Spieler",
+          "group": "Berechtigungen",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Default permission group for new players. Leave blank to apply default permissions"
+        }
+      ]
+    }
+  ],
+  "persistentPaths": [
+    "Worlds",
+    "Plugins",
+    "Permissions",
+    "server.properties",
+    "whitelist",
+    "blacklist",
+    "reservednames"
+  ],
+  "health": {
+    "processRequired": true,
+    "portKeys": [
+      "query"
+    ]
+  }
+}
