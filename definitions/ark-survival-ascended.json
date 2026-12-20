@@ -2,21 +2,578 @@
   "schemaVersion": 3,
   "id": "ark-survival-ascended",
   "displayName": "ARK: Survival Ascended",
-  "package": { "author": "blnk Base", "version": "1.2.0" },
-  "summary": "ARK: Survival Ascended mit Karten-, RCON- und Serverkonfiguration.", "maturity": "stable", "tags": ["survival", "dinosaurs"], "capabilities": ["install", "update", "start", "stop", "configure", "backup", "player-query", "mods"], "artwork": { "storeAppId": 2399830 },
-  "adapters": { "installation": "steamcmd", "lifecycle": "rcon-source", "configuration": "ark", "health": "process-and-ports", "population": "ark-rcon", "backup": "persistent-paths", "mods": "curseforge-server-managed" },
-  "installer": { "kind": "steamcmd", "appId": 2430930, "anonymous": true },
+  "package": {
+    "author": "blnk Base",
+    "version": "1.3.1"
+  },
+  "summary": "ARK: Survival Ascended mit Karten-, RCON- und Serverkonfiguration.",
+  "maturity": "stable",
+  "tags": [
+    "survival",
+    "dinosaurs"
+  ],
+  "capabilities": [
+    "install",
+    "update",
+    "start",
+    "stop",
+    "configure",
+    "backup",
+    "player-query",
+    "mods"
+  ],
+  "artwork": {
+    "storeAppId": 2399830
+  },
+  "adapters": {
+    "installation": "steamcmd",
+    "lifecycle": "rcon-source",
+    "configuration": "ark",
+    "health": "process-and-ports",
+    "population": "ark-rcon",
+    "backup": "persistent-paths",
+    "mods": "curseforge-server-managed"
+  },
+  "installer": {
+    "kind": "steamcmd",
+    "appId": 2430930,
+    "anonymous": true,
+    "branch": "public",
+    "availableBranches": [
+      {
+        "name": "public",
+        "label": "Stabil (öffentliche Version)",
+        "description": "Installiert die reguläre, öffentlich freigegebene Serverversion.",
+        "experimental": false
+      },
+      {
+        "name": "public_test_realm",
+        "label": "PTR / Beta (public_test_realm)",
+        "description": "Installiert Wildcards öffentlichen Testzweig als eigenständige Instanz.",
+        "experimental": true,
+        "warnings": [
+          "PTR-Spielstände können nach einem Upgrade mit der stabilen Version inkompatibel sein.",
+          "Spieler müssen in Steam ebenfalls public_test_realm auswählen und können währenddessen keine normalen Live-Server betreten.",
+          "Mods funktionieren im PTR möglicherweise noch nicht oder benötigen angepasste Versionen.",
+          "Für die aktuelle PTR-Testrunde empfiehlt Wildcard The Island."
+        ]
+      }
+    ]
+  },
   "process": {
     "executable": "ShooterGame/Binaries/Win64/ArkAscendedServer.exe",
     "workingDirectory": "ShooterGame/Binaries/Win64",
-    "arguments": ["TheIsland_WP", "-server", "-log", "-servergamelog", "-NoGameAnalytics", "-ServerPlatform=ALL", "-Port={{port.game}}", "-QueryPort={{port.query}}"],
-    "consoleLogFiles": ["ShooterGame/Saved/Logs/ShooterGame.log"]
+    "arguments": [
+      "TheIsland_WP",
+      "-server",
+      "-log",
+      "-servergamelog",
+      "-NoGameAnalytics",
+      "-ServerPlatform=ALL",
+      "-Port={{port.game}}",
+      "-QueryPort={{port.query}}"
+    ],
+    "consoleLogFiles": [
+      "ShooterGame/Saved/Logs/ShooterGame.log"
+    ],
+    "conditionalArguments": [
+      {
+        "setting": "CliAltSaveDirectoryName",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "?AltSaveDirectoryName={{setting.CliAltSaveDirectoryName}}"
+        ],
+        "appendToFirstArgument": true
+      },
+      {
+        "setting": "CliAlwaysTickDedicatedSkeletalMeshes",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-AlwaysTickDedicatedSkeletalMeshes"
+        ]
+      },
+      {
+        "setting": "CliAutoDestroyStructures",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-AutoDestroyStructures"
+        ]
+      },
+      {
+        "setting": "Cliculture",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-culture={{setting.Cliculture}}"
+        ]
+      },
+      {
+        "setting": "CliDoCustomCosmeticValidation",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-DoCustomCosmeticValidation"
+        ]
+      },
+      {
+        "setting": "CliDisableCustomCosmetics",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-DisableCustomCosmetics"
+        ]
+      },
+      {
+        "setting": "Clidisabledinonetrangescaling",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-disabledinonetrangescaling"
+        ]
+      },
+      {
+        "setting": "CliEasterColors",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-EasterColors"
+        ]
+      },
+      {
+        "setting": "CliEnableIdlePlayerKick",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-EnableIdlePlayerKick"
+        ]
+      },
+      {
+        "setting": "Cliexclusivejoin",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-exclusivejoin"
+        ]
+      },
+      {
+        "setting": "CliForceAllowCaveFlyers",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-ForceAllowCaveFlyers"
+        ]
+      },
+      {
+        "setting": "CliForceRespawnDinos",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-ForceRespawnDinos"
+        ]
+      },
+      {
+        "setting": "CliGBUsageToForceRestart",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-GBUsageToForceRestart={{setting.CliGBUsageToForceRestart}}"
+        ]
+      },
+      {
+        "setting": "CliMULTIHOME",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-MULTIHOME"
+        ]
+      },
+      {
+        "setting": "CliNoBattlEye",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-NoBattlEye"
+        ]
+      },
+      {
+        "setting": "CliNoDinos",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-NoDinos"
+        ]
+      },
+      {
+        "setting": "CliNoWildBabies",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-NoWildBabies"
+        ]
+      },
+      {
+        "setting": "Clipassivemods",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-passivemods={{setting.Clipassivemods}}"
+        ]
+      },
+      {
+        "setting": "Cliservergamelogincludetribelogs",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-servergamelogincludetribelogs"
+        ]
+      },
+      {
+        "setting": "CliServerRCONOutputTribeLogs",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-ServerRCONOutputTribeLogs"
+        ]
+      },
+      {
+        "setting": "CliServerUseEventColors",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-ServerUseEventColors"
+        ]
+      },
+      {
+        "setting": "CliStasisKeepControllers",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-StasisKeepControllers"
+        ]
+      },
+      {
+        "setting": "CliUseDynamicConfig",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-UseDynamicConfig"
+        ]
+      },
+      {
+        "setting": "Cliusestore",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-usestore"
+        ]
+      },
+      {
+        "setting": "CliClusterDirOverride",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-ClusterDirOverride={{setting.CliClusterDirOverride}}"
+        ]
+      },
+      {
+        "setting": "Cliclusterid",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-clusterid={{setting.Cliclusterid}}"
+        ]
+      },
+      {
+        "setting": "CliNoTransferFromFiltering",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-NoTransferFromFiltering"
+        ]
+      },
+      {
+        "setting": "Cliconverttostore",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-converttostore"
+        ]
+      },
+      {
+        "setting": "CliCustomNotificationURL",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-CustomNotificationURL={{setting.CliCustomNotificationURL}}"
+        ]
+      },
+      {
+        "setting": "ClidisableCharacterTracker",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-disableCharacterTracker"
+        ]
+      },
+      {
+        "setting": "CliDisableDupeLogDeletes",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-DisableDupeLogDeletes"
+        ]
+      },
+      {
+        "setting": "CliForceDupeLog",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-ForceDupeLog"
+        ]
+      },
+      {
+        "setting": "Cliforceuseperfthreads",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-forceuseperfthreads"
+        ]
+      },
+      {
+        "setting": "Cliignoredupeditems",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-ignoredupeditems"
+        ]
+      },
+      {
+        "setting": "Cliip",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-ip={{setting.Cliip}}"
+        ]
+      },
+      {
+        "setting": "CliNoAI",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-NoAI"
+        ]
+      },
+      {
+        "setting": "CliNoDinosExceptForcedSpawn",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-NoDinosExceptForcedSpawn"
+        ]
+      },
+      {
+        "setting": "CliNoDinosExceptStreamingSpawn",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-NoDinosExceptStreamingSpawn"
+        ]
+      },
+      {
+        "setting": "CliNoDinosExceptManualSpawn",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-NoDinosExceptManualSpawn"
+        ]
+      },
+      {
+        "setting": "CliNoDinosExceptWaterSpawn",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-NoDinosExceptWaterSpawn"
+        ]
+      },
+      {
+        "setting": "Clinoperfthreads",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-noperfthreads"
+        ]
+      },
+      {
+        "setting": "Clinosound",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-nosound"
+        ]
+      },
+      {
+        "setting": "Clionethread",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-onethread"
+        ]
+      },
+      {
+        "setting": "CliServerIP",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-ServerIP={{setting.CliServerIP}}"
+        ]
+      },
+      {
+        "setting": "CliUnstasisDinoObstructionCheck",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-UnstasisDinoObstructionCheck"
+        ]
+      },
+      {
+        "setting": "CliUseServerNetSpeedCheck",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-UseServerNetSpeedCheck"
+        ]
+      },
+      {
+        "setting": "CliForceIgnoreSingleplayerSpawnRangeCheck",
+        "omitValues": [
+          "",
+          "False"
+        ],
+        "arguments": [
+          "-ForceIgnoreSingleplayerSpawnRangeCheck"
+        ]
+      }
+    ],
+    "startupSettingsFile": "blenkbase-asa-startup.json"
   },
   "ports": [
-    { "key": "game", "protocol": "udp", "preferred": 7777 },
-    { "key": "peer", "protocol": "udp", "preferred": 7778, "offsetFrom": "game", "offset": 1 },
-    { "key": "query", "protocol": "udp", "preferred": 27015 },
-    { "key": "rcon", "protocol": "tcp", "preferred": 27020 }
+    {
+      "key": "game",
+      "protocol": "udp",
+      "preferred": 7777
+    },
+    {
+      "key": "peer",
+      "protocol": "udp",
+      "preferred": 7778,
+      "offsetFrom": "game",
+      "offset": 1
+    },
+    {
+      "key": "query",
+      "protocol": "udp",
+      "preferred": 27015
+    },
+    {
+      "key": "rcon",
+      "protocol": "tcp",
+      "preferred": 27020
+    }
   ],
   "configurationFiles": [
     {
@@ -31,16 +588,50 @@
           "valueType": "string",
           "defaultValue": "TheIsland_WP",
           "choices": [
-            { "value": "TheIsland_WP", "label": "The Island" },
-            { "value": "ScorchedEarth_WP", "label": "Scorched Earth" },
-            { "value": "TheCenter_WP", "label": "The Center" },
-            { "value": "Aberration_WP", "label": "Aberration" },
-            { "value": "Extinction_WP", "label": "Extinction" },
-            { "value": "Ragnarok_WP", "label": "Ragnarok" },
-            { "value": "Valguero_WP", "label": "Valguero" },
-            { "value": "Astraeos_WP", "label": "Astraeos" },
-            { "value": "LostColony_WP", "label": "Lost Colony" },
-            { "value": "__custom__", "label": "Mod-/benutzerdefinierte Karte" }
+            {
+              "value": "TheIsland_WP",
+              "label": "The Island"
+            },
+            {
+              "value": "ScorchedEarth_WP",
+              "label": "Scorched Earth"
+            },
+            {
+              "value": "TheCenter_WP",
+              "label": "The Center"
+            },
+            {
+              "value": "Aberration_WP",
+              "label": "Aberration"
+            },
+            {
+              "value": "Extinction_WP",
+              "label": "Extinction"
+            },
+            {
+              "value": "Ragnarok_WP",
+              "label": "Ragnarok"
+            },
+            {
+              "value": "Valguero_WP",
+              "label": "Valguero"
+            },
+            {
+              "value": "Astraeos_WP",
+              "label": "Astraeos"
+            },
+            {
+              "value": "LostColony_WP",
+              "label": "Lost Colony"
+            },
+            {
+              "value": "Dragontopia_WP",
+              "label": "Dragontopia"
+            },
+            {
+              "value": "__custom__",
+              "label": "Mod-/benutzerdefinierte Karte"
+            }
           ],
           "description": "Weltkarte, die beim Serverstart geladen wird. Ein Kartenwechsel verwendet einen eigenen Spielstand; der bisherige Spielstand bleibt erhalten. Standard: The Island."
         },
@@ -67,13 +658,404 @@
           "valueType": "string",
           "defaultValue": "ALL",
           "choices": [
-            { "value": "PC", "label": "Nur Steam-PC" },
-            { "value": "ALL", "label": "Alle Plattformen (Crossplay)" },
-            { "value": "WINGDK", "label": "Nur Microsoft Store / PC Game Pass" },
-            { "value": "XSX", "label": "Nur Xbox Series X|S" },
-            { "value": "PS5", "label": "Nur PlayStation 5" }
+            {
+              "value": "PC",
+              "label": "Nur Steam-PC"
+            },
+            {
+              "value": "ALL",
+              "label": "Alle Plattformen (Crossplay)"
+            },
+            {
+              "value": "WINGDK",
+              "label": "Nur Microsoft Store / PC Game Pass"
+            },
+            {
+              "value": "XSX",
+              "label": "Nur Xbox Series X|S"
+            },
+            {
+              "value": "PS5",
+              "label": "Nur PlayStation 5"
+            }
           ],
           "description": "Legt fest, von welchen Plattformen Spieler beitreten dürfen. PC erlaubt ausschließlich die Steam-Version. Standard: Alle Plattformen (Crossplay)."
+        },
+        {
+          "key": "CliAltSaveDirectoryName",
+          "label": "Alternativer Spielstandordner",
+          "group": "Erweiterter Serverstart",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Wert für den ASA-Startparameter ?AltSaveDirectoryName=<savedir_name>. Leer lassen, um ihn nicht zu übergeben."
+        },
+        {
+          "key": "CliAlwaysTickDedicatedSkeletalMeshes",
+          "label": "Kreaturenanimationen immer berechnen",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -AlwaysTickDedicatedSkeletalMeshes ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliAutoDestroyStructures",
+          "label": "Alte Bauwerke automatisch zerstören",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -AutoDestroyStructures ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "Cliculture",
+          "label": "Serversprache",
+          "group": "Erweiterter Serverstart",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Wert für den ASA-Startparameter -culture=<lang_code>. Leer lassen, um ihn nicht zu übergeben."
+        },
+        {
+          "key": "CliDoCustomCosmeticValidation",
+          "label": "Benutzerdefinierte Kosmetik prüfen",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -DoCustomCosmeticValidation ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliDisableCustomCosmetics",
+          "label": "Benutzerdefinierte Kosmetik deaktivieren",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -DisableCustomCosmetics ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "Clidisabledinonetrangescaling",
+          "label": "Dynamische Kreaturen-Netzwerkreichweite deaktivieren",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -disabledinonetrangescaling ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliEasterColors",
+          "label": "Osterfarben für Kreaturen",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -EasterColors ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliEnableIdlePlayerKick",
+          "label": "Inaktive Spieler entfernen",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -EnableIdlePlayerKick ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "Cliexclusivejoin",
+          "label": "Nur Whitelist-Zutritt",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -exclusivejoin ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliForceAllowCaveFlyers",
+          "label": "Flugtiere in Höhlen erzwingen",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -ForceAllowCaveFlyers ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliForceRespawnDinos",
+          "label": "Wildtiere beim Start neu erzeugen",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -ForceRespawnDinos ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliGBUsageToForceRestart",
+          "label": "Neustart ab RAM-Verbrauch (GB)",
+          "group": "Erweiterter Serverstart",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Wert für den ASA-Startparameter -GBUsageToForceRestart=<value>. Leer lassen, um ihn nicht zu übergeben."
+        },
+        {
+          "key": "CliMULTIHOME",
+          "label": "Mehrere Netzwerkschnittstellen aktivieren",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -MULTIHOME ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliNoBattlEye",
+          "label": "BattlEye deaktivieren",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -NoBattlEye ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliNoDinos",
+          "label": "Wildtiere deaktivieren",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -NoDinos ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliNoWildBabies",
+          "label": "Wilde Jungtiere deaktivieren",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -NoWildBabies ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "Clipassivemods",
+          "label": "passivemods",
+          "group": "Erweiterter Serverstart",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Wert für den ASA-Startparameter -passivemods=<ModId1>[,<ModId2>[...]]. Leer lassen, um ihn nicht zu übergeben."
+        },
+        {
+          "key": "Cliservergamelogincludetribelogs",
+          "label": "Stammesprotokolle ins Serverprotokoll aufnehmen",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -servergamelogincludetribelogs ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliServerRCONOutputTribeLogs",
+          "label": "Stammesprotokolle über RCON ausgeben",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -ServerRCONOutputTribeLogs ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliServerUseEventColors",
+          "label": "Ereignisfarben verwenden",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -ServerUseEventColors ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliStasisKeepControllers",
+          "label": "Kreaturencontroller in Stasis behalten",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -StasisKeepControllers ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliUseDynamicConfig",
+          "label": "Dynamische Konfiguration aktivieren",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -UseDynamicConfig ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "Cliusestore",
+          "label": "Neues Speicherformat verwenden",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -usestore ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliClusterDirOverride",
+          "label": "Cluster Dir Override",
+          "group": "Erweiterter Serverstart",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Wert für den ASA-Startparameter -ClusterDirOverride=<PATH>. Leer lassen, um ihn nicht zu übergeben."
+        },
+        {
+          "key": "Cliclusterid",
+          "label": "clusterid",
+          "group": "Erweiterter Serverstart",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Wert für den ASA-Startparameter -clusterid=<CLUSTER_NAME>. Leer lassen, um ihn nicht zu übergeben."
+        },
+        {
+          "key": "CliNoTransferFromFiltering",
+          "label": "Transfers außerhalb des Clusters sperren",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -NoTransferFromFiltering ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "Cliconverttostore",
+          "label": "Spielstand ins neue Speicherformat umwandeln",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -converttostore ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliCustomNotificationURL",
+          "label": "URL für Servermeldungen",
+          "group": "Erweiterter Serverstart",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Wert für den ASA-Startparameter -CustomNotificationURL=<URL>. Leer lassen, um ihn nicht zu übergeben."
+        },
+        {
+          "key": "ClidisableCharacterTracker",
+          "label": "Charakterverfolgung deaktivieren",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -disableCharacterTracker ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliDisableDupeLogDeletes",
+          "label": "Löschen durch Duplikatprotokoll verhindern",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -DisableDupeLogDeletes ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliForceDupeLog",
+          "label": "Duplikatprotokoll erzwingen",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -ForceDupeLog ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "Cliforceuseperfthreads",
+          "label": "Leistungsthreads erzwingen",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -forceuseperfthreads ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "Cliignoredupeditems",
+          "label": "Erkannte duplizierte Gegenstände behalten",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -ignoredupeditems ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "Cliip",
+          "label": "Bindungs-IP-Adresse",
+          "group": "Erweiterter Serverstart",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Wert für den ASA-Startparameter -ip=<ipv4_address>. Leer lassen, um ihn nicht zu übergeben."
+        },
+        {
+          "key": "CliNoAI",
+          "label": "Kreaturen-KI deaktivieren",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -NoAI ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliNoDinosExceptForcedSpawn",
+          "label": "Nur erzwungene Wildtier-Spawns",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -NoDinosExceptForcedSpawn ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliNoDinosExceptStreamingSpawn",
+          "label": "Nur Streaming-Wildtier-Spawns",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -NoDinosExceptStreamingSpawn ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliNoDinosExceptManualSpawn",
+          "label": "Nur manuelle Wildtier-Spawns",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -NoDinosExceptManualSpawn ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliNoDinosExceptWaterSpawn",
+          "label": "Nur Wasser-Wildtier-Spawns",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -NoDinosExceptWaterSpawn ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "Clinoperfthreads",
+          "label": "Leistungsthreads deaktivieren",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -noperfthreads ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "Clinosound",
+          "label": "Serverton deaktivieren",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -nosound ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "Clionethread",
+          "label": "Nur einen Thread verwenden",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -onethread ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliServerIP",
+          "label": "Server-IP-Adresse",
+          "group": "Erweiterter Serverstart",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Wert für den ASA-Startparameter -ServerIP=<ipv4_address>. Leer lassen, um ihn nicht zu übergeben."
+        },
+        {
+          "key": "CliUnstasisDinoObstructionCheck",
+          "label": "Kollisionsprüfung nach Stasis",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -UnstasisDinoObstructionCheck ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliUseServerNetSpeedCheck",
+          "label": "Netzwerkgeschwindigkeit prüfen",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -UseServerNetSpeedCheck ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliForceIgnoreSingleplayerSpawnRangeCheck",
+          "label": "Spawn-Reichweitenprüfung ignorieren",
+          "group": "Erweiterter Serverstart",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Schaltet den ASA-Startparameter -ForceIgnoreSingleplayerSpawnRangeCheck ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
         }
       ]
     },
@@ -83,53 +1065,1229 @@
       "format": "ini",
       "section": "ServerSettings",
       "fields": [
-        { "key": "SessionName", "label": "Servername", "group": "Allgemein", "valueType": "string", "section": "SessionSettings", "defaultValue": "BlenkBase ARK Server", "description": "Öffentlicher Name des ARK-Servers." },
-        { "key": "MaxPlayers", "label": "Maximale Spieler", "group": "Allgemein", "valueType": "integer", "section": "/Script/Engine.GameSession", "defaultValue": "70", "minimum": 1, "maximum": 200, "description": "Maximale Zahl gleichzeitig verbundener Spieler." },
-        { "key": "ServerPassword", "label": "Serverpasswort", "group": "Zugriff", "valueType": "string", "secret": true, "description": "Optionales Kennwort für Spieler. Standard: kein Kennwort." },
-        { "key": "ServerAdminPassword", "label": "Administratorkennwort", "group": "Zugriff", "valueType": "string", "secret": true, "description": "Kennwort für administrative Konsolen- und RCON-Befehle." },
-        { "key": "RCONEnabled", "label": "RCON aktivieren", "group": "RCON", "valueType": "boolean", "defaultValue": "False", "description": "Aktiviert die entfernte Serverkonsole." },
-        { "key": "RCONPort", "label": "RCON-Port", "group": "RCON", "valueType": "integer", "portKey": "rcon", "minimum": 1, "maximum": 65535, "description": "TCP-Port der entfernten Serverkonsole." },
-        { "key": "ServerPVE", "label": "PvE-Server", "group": "Spielmodus", "valueType": "boolean", "defaultValue": "True", "description": "Deaktiviert direkte PvP-Kämpfe und verwendet PvE-Regeln." },
-        { "key": "ServerHardcore", "label": "Hardcore-Modus", "group": "Spielmodus", "valueType": "boolean", "defaultValue": "False", "description": "Lässt Spieler nach dem Tod auf Stufe 1 neu beginnen." },
-        { "key": "AllowThirdPersonPlayer", "label": "Dritte-Person-Ansicht", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "False", "description": "Erlaubt Spielern die Kamera in der dritten Person." },
-        { "key": "ShowMapPlayerLocation", "label": "Spielerposition auf Karte", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "False", "description": "Zeigt die eigene Position auf der Karte an." },
-        { "key": "ServerCrosshair", "label": "Fadenkreuz", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "False", "description": "Zeigt ein Fadenkreuz an." },
-        { "key": "ServerForceNoHud", "label": "HUD erzwingen deaktiviert", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "False", "description": "Blendet das HUD für alle Spieler aus." },
-        { "key": "GlobalVoiceChat", "label": "Globaler Sprachchat", "group": "Kommunikation", "valueType": "boolean", "defaultValue": "False", "description": "Sprachchat ist unabhängig von der Entfernung hörbar." },
-        { "key": "ProximityChat", "label": "Lokaler Textchat", "group": "Kommunikation", "valueType": "boolean", "defaultValue": "False", "description": "Begrenzt Textchat auf Spieler in der Nähe." },
-        { "key": "AlwaysNotifyPlayerJoined", "label": "Beitritte anzeigen", "group": "Kommunikation", "valueType": "boolean", "defaultValue": "False", "description": "Meldet den Beitritt eines Spielers im Chat." },
-        { "key": "AlwaysNotifyPlayerLeft", "label": "Austritte anzeigen", "group": "Kommunikation", "valueType": "boolean", "defaultValue": "False", "description": "Meldet das Verlassen eines Spielers im Chat." },
-        { "key": "AdminLogging", "label": "Adminbefehle protokollieren", "group": "Kommunikation", "valueType": "boolean", "defaultValue": "False", "description": "Zeigt ausgeführte Adminbefehle im Chat an." },
-        { "key": "EnablePvPGamma", "label": "Gamma-Anpassung im PvP", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "False", "description": "Erlaubt Gamma-Anpassungen auch auf PvP-Servern." },
-        { "key": "DisableStructureDecayPvE", "label": "Bauwerksverfall im PvE deaktivieren", "group": "Bauen", "valueType": "boolean", "defaultValue": "False", "description": "Deaktiviert den automatischen Verfall von Bauwerken im PvE." },
-        { "key": "AllowCaveBuildingPvE", "label": "Höhlenbau im PvE", "group": "Bauen", "valueType": "boolean", "defaultValue": "False", "description": "Erlaubt das Errichten von Bauwerken in Höhlen auf PvE-Servern." },
-        { "key": "AlwaysAllowStructurePickup", "label": "Bauwerke immer aufhebbar", "group": "Bauen", "valueType": "boolean", "defaultValue": "False", "description": "Erlaubt das Aufheben eigener Bauwerke ohne Zeitbegrenzung." },
-        { "key": "StructurePickupTimeAfterPlacement", "label": "Aufhebezeit nach Platzierung", "group": "Bauen", "valueType": "number", "defaultValue": "30", "minimum": 0, "maximum": 3600, "description": "Sekunden, in denen ein neu gesetztes Bauwerk wieder aufgehoben werden darf." },
-        { "key": "AllowFlyerCarryPvE", "label": "Flugtiere dürfen Spieler im PvE tragen", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "False", "description": "Erlaubt das Tragen anderer Spieler durch Flugtiere im PvE." },
-        { "key": "PreventOfflinePvP", "label": "Offline-Raidschutz", "group": "PvP", "valueType": "boolean", "defaultValue": "False", "description": "Aktiviert Schutzmechanismen, wenn ein Stamm offline ist." },
-        { "key": "PreventTribeAlliances", "label": "Stammesallianzen verhindern", "group": "PvP", "valueType": "boolean", "defaultValue": "False", "description": "Verhindert das Bilden von Allianzen zwischen Stämmen." },
-        { "key": "NoTributeDownloads", "label": "ARK-Downloads sperren", "group": "Transfers", "valueType": "boolean", "defaultValue": "False", "description": "Verhindert Downloads von Charakteren, Kreaturen und Gegenständen aus anderen Welten." },
-        { "key": "AutoSavePeriodMinutes", "label": "Autosave-Intervall", "group": "Speichern", "valueType": "number", "defaultValue": "15", "minimum": 1, "maximum": 1440, "description": "Zeit zwischen automatischen Spielstandsicherungen in Minuten." },
-        { "key": "KickIdlePlayersPeriod", "label": "Leerlauf-Zeitlimit", "group": "Leistung", "valueType": "integer", "defaultValue": "3600", "minimum": 0, "maximum": 86400, "description": "Sekunden bis inaktive Spieler getrennt werden; 0 deaktiviert das Limit." },
-        { "key": "MaxTamedDinos", "label": "Maximale gezähmte Kreaturen", "group": "Leistung", "valueType": "integer", "defaultValue": "5000", "minimum": 0, "maximum": 100000, "description": "Globales Limit gezähmter Kreaturen." },
-        { "key": "ItemStackSizeMultiplier", "label": "Stapelgrößen", "group": "Gegenstände", "valueType": "number", "defaultValue": "1.0", "minimum": 0.01, "maximum": 1000, "description": "Multiplikator für die Stapelgröße geeigneter Gegenstände." },
-        { "key": "DifficultyOffset", "label": "Schwierigkeitsgrad", "group": "Balance", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1, "description": "Grundlegender Schwierigkeitsfaktor der Welt." },
-        { "key": "OverrideOfficialDifficulty", "label": "Maximale Wildtier-Stufe", "group": "Balance", "valueType": "number", "defaultValue": "5.0", "minimum": 0, "maximum": 50, "description": "Überschreibt die offizielle Schwierigkeit und beeinflusst maximale Wildtier-Level." },
-        { "key": "XPMultiplier", "label": "Erfahrungsmultiplikator", "group": "Balance", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Multiplikator für erhaltene Erfahrung." },
-        { "key": "TamingSpeedMultiplier", "label": "Zähmgeschwindigkeit", "group": "Balance", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator für die Zähmgeschwindigkeit." },
-        { "key": "HarvestAmountMultiplier", "label": "Ressourcenausbeute", "group": "Balance", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Multiplikator für gesammelte Ressourcen." },
-        { "key": "ResourcesRespawnPeriodMultiplier", "label": "Ressourcen-Respawnzeit", "group": "Balance", "valueType": "number", "defaultValue": "1.0", "minimum": 0.01, "maximum": 100, "description": "Multiplikator für die Zeit bis Ressourcen erneut erscheinen." },
-        { "key": "DinoCountMultiplier", "label": "Wildtiermenge", "group": "Leistung", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 10, "description": "Multiplikator für die Anzahl wilder Kreaturen und damit auch für die Serverlast." },
-        { "key": "DayCycleSpeedScale", "label": "Tag-/Nachtzyklus", "group": "Zeit", "valueType": "number", "defaultValue": "1.0", "minimum": 0.01, "maximum": 100, "description": "Geschwindigkeit des vollständigen Tag-/Nachtzyklus." },
-        { "key": "DayTimeSpeedScale", "label": "Tagesdauer", "group": "Zeit", "valueType": "number", "defaultValue": "1.0", "minimum": 0.01, "maximum": 100, "description": "Geschwindigkeit des Tagesverlaufs." },
-        { "key": "NightTimeSpeedScale", "label": "Nachtdauer", "group": "Zeit", "valueType": "number", "defaultValue": "1.0", "minimum": 0.01, "maximum": 100, "description": "Geschwindigkeit des Nachtverlaufs." },
-        { "key": "PlayerCharacterFoodDrainMultiplier", "label": "Nahrungsverbrauch Spieler", "group": "Überleben", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Multiplikator für den Nahrungsverbrauch von Spielern." },
-        { "key": "PlayerCharacterWaterDrainMultiplier", "label": "Wasserverbrauch Spieler", "group": "Überleben", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Multiplikator für den Wasserverbrauch von Spielern." },
-        { "key": "PlayerCharacterStaminaDrainMultiplier", "label": "Ausdauerverbrauch Spieler", "group": "Überleben", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Multiplikator für den Ausdauerverbrauch von Spielern." },
-        { "key": "PlayerCharacterHealthRecoveryMultiplier", "label": "Lebensregeneration Spieler", "group": "Überleben", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Multiplikator für die Lebensregeneration von Spielern." },
-        { "key": "DinoCharacterFoodDrainMultiplier", "label": "Nahrungsverbrauch Kreaturen", "group": "Kreaturen", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Multiplikator für den Nahrungsverbrauch von Kreaturen." },
-        { "key": "DinoCharacterStaminaDrainMultiplier", "label": "Ausdauerverbrauch Kreaturen", "group": "Kreaturen", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Multiplikator für den Ausdauerverbrauch von Kreaturen." },
-        { "key": "DinoCharacterHealthRecoveryMultiplier", "label": "Lebensregeneration Kreaturen", "group": "Kreaturen", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Multiplikator für die Lebensregeneration von Kreaturen." }
+        {
+          "key": "SessionName",
+          "label": "Servername",
+          "group": "Allgemein",
+          "valueType": "string",
+          "section": "SessionSettings",
+          "defaultValue": "BlenkBase ARK Server",
+          "description": "Öffentlicher Name des ARK-Servers."
+        },
+        {
+          "key": "MaxPlayers",
+          "label": "Maximale Spieler",
+          "group": "Allgemein",
+          "valueType": "integer",
+          "section": "/Script/Engine.GameSession",
+          "defaultValue": "70",
+          "minimum": 1,
+          "maximum": 200,
+          "description": "Maximale Zahl gleichzeitig verbundener Spieler."
+        },
+        {
+          "key": "ServerPassword",
+          "label": "Serverpasswort",
+          "group": "Zugriff",
+          "valueType": "string",
+          "secret": true,
+          "description": "Optionales Kennwort für Spieler. Standard: kein Kennwort."
+        },
+        {
+          "key": "ServerAdminPassword",
+          "label": "Administratorkennwort",
+          "group": "Zugriff",
+          "valueType": "string",
+          "secret": true,
+          "description": "Kennwort für administrative Konsolen- und RCON-Befehle."
+        },
+        {
+          "key": "RCONEnabled",
+          "label": "RCON aktivieren",
+          "group": "RCON",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert die entfernte Serverkonsole."
+        },
+        {
+          "key": "RCONPort",
+          "label": "RCON-Port",
+          "group": "RCON",
+          "valueType": "integer",
+          "portKey": "rcon",
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "TCP-Port der entfernten Serverkonsole."
+        },
+        {
+          "key": "ServerPVE",
+          "label": "PvE-Server",
+          "group": "Spielmodus",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Deaktiviert direkte PvP-Kämpfe und verwendet PvE-Regeln."
+        },
+        {
+          "key": "ServerHardcore",
+          "label": "Hardcore-Modus",
+          "group": "Spielmodus",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Lässt Spieler nach dem Tod auf Stufe 1 neu beginnen."
+        },
+        {
+          "key": "AllowThirdPersonPlayer",
+          "label": "Dritte-Person-Ansicht",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Erlaubt Spielern die Kamera in der dritten Person."
+        },
+        {
+          "key": "ShowMapPlayerLocation",
+          "label": "Spielerposition auf Karte",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Zeigt die eigene Position auf der Karte an."
+        },
+        {
+          "key": "ServerCrosshair",
+          "label": "Fadenkreuz",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Zeigt ein Fadenkreuz an."
+        },
+        {
+          "key": "ServerForceNoHud",
+          "label": "HUD erzwingen deaktiviert",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Blendet das HUD für alle Spieler aus."
+        },
+        {
+          "key": "GlobalVoiceChat",
+          "label": "Globaler Sprachchat",
+          "group": "Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Sprachchat ist unabhängig von der Entfernung hörbar."
+        },
+        {
+          "key": "ProximityChat",
+          "label": "Lokaler Textchat",
+          "group": "Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Begrenzt Textchat auf Spieler in der Nähe."
+        },
+        {
+          "key": "AlwaysNotifyPlayerJoined",
+          "label": "Beitritte anzeigen",
+          "group": "Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Meldet den Beitritt eines Spielers im Chat."
+        },
+        {
+          "key": "AlwaysNotifyPlayerLeft",
+          "label": "Austritte anzeigen",
+          "group": "Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Meldet das Verlassen eines Spielers im Chat."
+        },
+        {
+          "key": "AdminLogging",
+          "label": "Adminbefehle protokollieren",
+          "group": "Kommunikation",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Zeigt ausgeführte Adminbefehle im Chat an."
+        },
+        {
+          "key": "EnablePvPGamma",
+          "label": "Gamma-Anpassung im PvP",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Erlaubt Gamma-Anpassungen auch auf PvP-Servern."
+        },
+        {
+          "key": "DisableStructureDecayPvE",
+          "label": "Bauwerksverfall im PvE deaktivieren",
+          "group": "Bauen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Deaktiviert den automatischen Verfall von Bauwerken im PvE."
+        },
+        {
+          "key": "AllowCaveBuildingPvE",
+          "label": "Höhlenbau im PvE",
+          "group": "Bauen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Erlaubt das Errichten von Bauwerken in Höhlen auf PvE-Servern."
+        },
+        {
+          "key": "AlwaysAllowStructurePickup",
+          "label": "Bauwerke immer aufhebbar",
+          "group": "Bauen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Erlaubt das Aufheben eigener Bauwerke ohne Zeitbegrenzung."
+        },
+        {
+          "key": "StructurePickupTimeAfterPlacement",
+          "label": "Aufhebezeit nach Platzierung",
+          "group": "Bauen",
+          "valueType": "number",
+          "defaultValue": "30",
+          "minimum": 0,
+          "maximum": 3600,
+          "description": "Sekunden, in denen ein neu gesetztes Bauwerk wieder aufgehoben werden darf."
+        },
+        {
+          "key": "AllowFlyerCarryPvE",
+          "label": "Flugtiere dürfen Spieler im PvE tragen",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Erlaubt das Tragen anderer Spieler durch Flugtiere im PvE."
+        },
+        {
+          "key": "PreventOfflinePvP",
+          "label": "Offline-Raidschutz",
+          "group": "PvP",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert Schutzmechanismen, wenn ein Stamm offline ist."
+        },
+        {
+          "key": "PreventTribeAlliances",
+          "label": "Stammesallianzen verhindern",
+          "group": "PvP",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Verhindert das Bilden von Allianzen zwischen Stämmen."
+        },
+        {
+          "key": "NoTributeDownloads",
+          "label": "ARK-Downloads sperren",
+          "group": "Transfers",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Verhindert Downloads von Charakteren, Kreaturen und Gegenständen aus anderen Welten."
+        },
+        {
+          "key": "AutoSavePeriodMinutes",
+          "label": "Autosave-Intervall",
+          "group": "Speichern",
+          "valueType": "number",
+          "defaultValue": "15",
+          "minimum": 1,
+          "maximum": 1440,
+          "description": "Zeit zwischen automatischen Spielstandsicherungen in Minuten."
+        },
+        {
+          "key": "KickIdlePlayersPeriod",
+          "label": "Leerlauf-Zeitlimit",
+          "group": "Leistung",
+          "valueType": "integer",
+          "defaultValue": "3600",
+          "minimum": 0,
+          "maximum": 86400,
+          "description": "Sekunden bis inaktive Spieler getrennt werden; 0 deaktiviert das Limit."
+        },
+        {
+          "key": "MaxTamedDinos",
+          "label": "Maximale gezähmte Kreaturen",
+          "group": "Leistung",
+          "valueType": "integer",
+          "defaultValue": "5000",
+          "minimum": 0,
+          "maximum": 100000,
+          "description": "Globales Limit gezähmter Kreaturen."
+        },
+        {
+          "key": "ItemStackSizeMultiplier",
+          "label": "Stapelgrößen",
+          "group": "Gegenstände",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0.01,
+          "maximum": 1000,
+          "description": "Multiplikator für die Stapelgröße geeigneter Gegenstände."
+        },
+        {
+          "key": "DifficultyOffset",
+          "label": "Schwierigkeitsgrad",
+          "group": "Balance",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Grundlegender Schwierigkeitsfaktor der Welt."
+        },
+        {
+          "key": "OverrideOfficialDifficulty",
+          "label": "Maximale Wildtier-Stufe",
+          "group": "Balance",
+          "valueType": "number",
+          "defaultValue": "5.0",
+          "minimum": 0,
+          "maximum": 50,
+          "description": "Überschreibt die offizielle Schwierigkeit und beeinflusst maximale Wildtier-Level."
+        },
+        {
+          "key": "XPMultiplier",
+          "label": "Erfahrungsmultiplikator",
+          "group": "Balance",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Multiplikator für erhaltene Erfahrung."
+        },
+        {
+          "key": "TamingSpeedMultiplier",
+          "label": "Zähmgeschwindigkeit",
+          "group": "Balance",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator für die Zähmgeschwindigkeit."
+        },
+        {
+          "key": "HarvestAmountMultiplier",
+          "label": "Ressourcenausbeute",
+          "group": "Balance",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Multiplikator für gesammelte Ressourcen."
+        },
+        {
+          "key": "ResourcesRespawnPeriodMultiplier",
+          "label": "Ressourcen-Respawnzeit",
+          "group": "Balance",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0.01,
+          "maximum": 100,
+          "description": "Multiplikator für die Zeit bis Ressourcen erneut erscheinen."
+        },
+        {
+          "key": "DinoCountMultiplier",
+          "label": "Wildtiermenge",
+          "group": "Leistung",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Multiplikator für die Anzahl wilder Kreaturen und damit auch für die Serverlast."
+        },
+        {
+          "key": "DayCycleSpeedScale",
+          "label": "Tag-/Nachtzyklus",
+          "group": "Zeit",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0.01,
+          "maximum": 100,
+          "description": "Geschwindigkeit des vollständigen Tag-/Nachtzyklus."
+        },
+        {
+          "key": "DayTimeSpeedScale",
+          "label": "Tagesdauer",
+          "group": "Zeit",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0.01,
+          "maximum": 100,
+          "description": "Geschwindigkeit des Tagesverlaufs."
+        },
+        {
+          "key": "NightTimeSpeedScale",
+          "label": "Nachtdauer",
+          "group": "Zeit",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0.01,
+          "maximum": 100,
+          "description": "Geschwindigkeit des Nachtverlaufs."
+        },
+        {
+          "key": "PlayerCharacterFoodDrainMultiplier",
+          "label": "Nahrungsverbrauch Spieler",
+          "group": "Überleben",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Multiplikator für den Nahrungsverbrauch von Spielern."
+        },
+        {
+          "key": "PlayerCharacterWaterDrainMultiplier",
+          "label": "Wasserverbrauch Spieler",
+          "group": "Überleben",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Multiplikator für den Wasserverbrauch von Spielern."
+        },
+        {
+          "key": "PlayerCharacterStaminaDrainMultiplier",
+          "label": "Ausdauerverbrauch Spieler",
+          "group": "Überleben",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Multiplikator für den Ausdauerverbrauch von Spielern."
+        },
+        {
+          "key": "PlayerCharacterHealthRecoveryMultiplier",
+          "label": "Lebensregeneration Spieler",
+          "group": "Überleben",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Multiplikator für die Lebensregeneration von Spielern."
+        },
+        {
+          "key": "DinoCharacterFoodDrainMultiplier",
+          "label": "Nahrungsverbrauch Kreaturen",
+          "group": "Kreaturen",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Multiplikator für den Nahrungsverbrauch von Kreaturen."
+        },
+        {
+          "key": "DinoCharacterStaminaDrainMultiplier",
+          "label": "Ausdauerverbrauch Kreaturen",
+          "group": "Kreaturen",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Multiplikator für den Ausdauerverbrauch von Kreaturen."
+        },
+        {
+          "key": "DinoCharacterHealthRecoveryMultiplier",
+          "label": "Lebensregeneration Kreaturen",
+          "group": "Kreaturen",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Multiplikator für die Lebensregeneration von Kreaturen."
+        },
+        {
+          "key": "ActiveMapMod",
+          "label": "Active Karte Mod",
+          "group": "Anzeige und Komfort",
+          "valueType": "string",
+          "description": "Legt Active Karte Mod fest. Technischer ASA-Schlüssel: ActiveMapMod."
+        },
+        {
+          "key": "AllowAnyoneBabyImprintCuddle",
+          "label": "Erlauben Anyone Jungtier Prägung Cuddle",
+          "group": "Zucht",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Erlauben Anyone Jungtier Prägung Cuddle. Technischer ASA-Schlüssel: AllowAnyoneBabyImprintCuddle. Standard: False."
+        },
+        {
+          "key": "AllowCaveBuildingPvP",
+          "label": "Erlauben Cave Building Pv P",
+          "group": "Bauen",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Aktiviert oder deaktiviert Erlauben Cave Building Pv P. Technischer ASA-Schlüssel: AllowCaveBuildingPvP. Standard: True."
+        },
+        {
+          "key": "AllowCryoFridgeOnSaddle",
+          "label": "Erlauben Kryo Fridge On Sattel",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Erlauben Kryo Fridge On Sattel. Technischer ASA-Schlüssel: AllowCryoFridgeOnSaddle. Standard: False."
+        },
+        {
+          "key": "AllowHideDamageSourceFromLogs",
+          "label": "Erlauben Verbergen Schaden Source From Logs",
+          "group": "Kommunikation und Protokolle",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Aktiviert oder deaktiviert Erlauben Verbergen Schaden Source From Logs. Technischer ASA-Schlüssel: AllowHideDamageSourceFromLogs. Standard: True."
+        },
+        {
+          "key": "AllowHitMarkers",
+          "label": "Erlauben Hit Markers",
+          "group": "Anzeige und Komfort",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Aktiviert oder deaktiviert Erlauben Hit Markers. Technischer ASA-Schlüssel: AllowHitMarkers. Standard: True."
+        },
+        {
+          "key": "AllowMultipleAttachedC4",
+          "label": "Erlauben Mehrere Attached C 4",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Erlauben Mehrere Attached C 4. Technischer ASA-Schlüssel: AllowMultipleAttachedC4. Standard: False."
+        },
+        {
+          "key": "AllowRaidDinoFeeding",
+          "label": "Erlauben Raid Kreaturen Feeding",
+          "group": "Kreaturen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Erlauben Raid Kreaturen Feeding. Technischer ASA-Schlüssel: AllowRaidDinoFeeding. Standard: False."
+        },
+        {
+          "key": "ArmadoggoDeathCooldown",
+          "label": "Armadoggo Death Abklingzeit",
+          "group": "Kreaturen",
+          "valueType": "number",
+          "defaultValue": "3600",
+          "description": "Legt Armadoggo Death Abklingzeit als Zahlenwert fest. Technischer ASA-Schlüssel: ArmadoggoDeathCooldown. Standard: 3600."
+        },
+        {
+          "key": "BanListURL",
+          "label": "Ban List URL",
+          "group": "Zugriff und Administration",
+          "valueType": "string",
+          "description": "Legt Ban List URL fest. Technischer ASA-Schlüssel: BanListURL."
+        },
+        {
+          "key": "ClampItemSpoilingTimes",
+          "label": "Clamp Gegenstand Spoiling Times",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Clamp Gegenstand Spoiling Times. Technischer ASA-Schlüssel: ClampItemSpoilingTimes. Standard: False."
+        },
+        {
+          "key": "ClampResourceHarvestDamage",
+          "label": "Clamp Ressource Ernte Schaden",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Clamp Ressource Ernte Schaden. Technischer ASA-Schlüssel: ClampResourceHarvestDamage. Standard: False."
+        },
+        {
+          "key": "CosmeticWhitelistOverride",
+          "label": "Cosmetic Whitelist Override",
+          "group": "Zugriff und Administration",
+          "valueType": "string",
+          "description": "Legt Cosmetic Whitelist Override fest. Technischer ASA-Schlüssel: CosmeticWhitelistOverride."
+        },
+        {
+          "key": "CosmoWeaponAmmoReloadAmount",
+          "label": "Cosmo Waffe Ammo Reload Menge",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "number",
+          "defaultValue": "1",
+          "description": "Legt Cosmo Waffe Ammo Reload Menge als Zahlenwert fest. Technischer ASA-Schlüssel: CosmoWeaponAmmoReloadAmount. Standard: 1."
+        },
+        {
+          "key": "CustomLiveTuningUrl",
+          "label": "Benutzerdefiniert Live Tuning Url",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "string",
+          "description": "Legt Benutzerdefiniert Live Tuning Url fest. Technischer ASA-Schlüssel: CustomLiveTuningUrl."
+        },
+        {
+          "key": "DestroyTamesOverTheSoftTameLimit",
+          "label": "Zerstören Tames Over The Soft Zähmung Begrenzen",
+          "group": "Kreaturen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Zerstören Tames Over The Soft Zähmung Begrenzen. Technischer ASA-Schlüssel: DestroyTamesOverTheSoftTameLimit. Standard: False."
+        },
+        {
+          "key": "DinoDamageMultiplier",
+          "label": "Kreaturen Schaden Multiplikator",
+          "group": "Kreaturen",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Kreaturen Schaden Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: DinoDamageMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "DinoResistanceMultiplier",
+          "label": "Kreaturen Widerstand Multiplikator",
+          "group": "Kreaturen",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Kreaturen Widerstand Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: DinoResistanceMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "DisableBurrowDecayTimers",
+          "label": "Deaktivieren Burrow Verfall Timers",
+          "group": "Zeit und Intervalle",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Deaktivieren Burrow Verfall Timers. Technischer ASA-Schlüssel: DisableBurrowDecayTimers. Standard: False."
+        },
+        {
+          "key": "DisableCryopodEnemyCheck",
+          "label": "Deaktivieren Cryopod Feind Check",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Deaktivieren Cryopod Feind Check. Technischer ASA-Schlüssel: DisableCryopodEnemyCheck. Standard: False."
+        },
+        {
+          "key": "DisableCryopodFridgeRequirement",
+          "label": "Deaktivieren Cryopod Fridge Requirement",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Deaktivieren Cryopod Fridge Requirement. Technischer ASA-Schlüssel: DisableCryopodFridgeRequirement. Standard: False."
+        },
+        {
+          "key": "DisableDinoDecayPvE",
+          "label": "Deaktivieren Kreaturen Verfall Pv E",
+          "group": "Kreaturen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Deaktivieren Kreaturen Verfall Pv E. Technischer ASA-Schlüssel: DisableDinoDecayPvE. Standard: False."
+        },
+        {
+          "key": "DisableImprintDinoBuff",
+          "label": "Deaktivieren Prägung Kreaturen Buff",
+          "group": "Zucht",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Deaktivieren Prägung Kreaturen Buff. Technischer ASA-Schlüssel: DisableImprintDinoBuff. Standard: False."
+        },
+        {
+          "key": "DisablePvEGamma",
+          "label": "Deaktivieren Pv E Gamma",
+          "group": "Spielmodus",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Deaktivieren Pv E Gamma. Technischer ASA-Schlüssel: DisablePvEGamma. Standard: False."
+        },
+        {
+          "key": "DisableWeatherFog",
+          "label": "Deaktivieren Weather Nebel",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Deaktivieren Weather Nebel. Technischer ASA-Schlüssel: DisableWeatherFog. Standard: False."
+        },
+        {
+          "key": "DontAlwaysNotifyPlayerJoined",
+          "label": "Dont Immer Notify Spieler Joined",
+          "group": "Kommunikation und Protokolle",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Dont Immer Notify Spieler Joined. Technischer ASA-Schlüssel: DontAlwaysNotifyPlayerJoined. Standard: False."
+        },
+        {
+          "key": "EnableExtraStructurePreventionVolumes",
+          "label": "Aktivieren Zusätzlich Bauwerk Sperrzone Volumes",
+          "group": "Bauen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Aktivieren Zusätzlich Bauwerk Sperrzone Volumes. Technischer ASA-Schlüssel: EnableExtraStructurePreventionVolumes. Standard: False."
+        },
+        {
+          "key": "ForceAllStructureLocking",
+          "label": "Erzwingen All Bauwerk Verriegelung",
+          "group": "Bauen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Erzwingen All Bauwerk Verriegelung. Technischer ASA-Schlüssel: ForceAllStructureLocking. Standard: False."
+        },
+        {
+          "key": "ForceGachaUnhappyInCaves",
+          "label": "Erzwingen Gacha Unhappy In Caves",
+          "group": "Kreaturen",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Aktiviert oder deaktiviert Erzwingen Gacha Unhappy In Caves. Technischer ASA-Schlüssel: ForceGachaUnhappyInCaves. Standard: True."
+        },
+        {
+          "key": "HarvestHealthMultiplier",
+          "label": "Ernte Gesundheit Multiplikator",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Ernte Gesundheit Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: HarvestHealthMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "IgnoreLimitMaxStructuresInRangeTypeFlag",
+          "label": "Ignorieren Begrenzen Maximum Structures In Reichweite Type Flag",
+          "group": "Bauen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Ignorieren Begrenzen Maximum Structures In Reichweite Type Flag. Technischer ASA-Schlüssel: IgnoreLimitMaxStructuresInRangeTypeFlag. Standard: False."
+        },
+        {
+          "key": "IgnorePVPMountedWeaponryRestrictions",
+          "label": "Ignorieren PvP Mounted Weaponry Restrictions",
+          "group": "Spielmodus",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Ignorieren PvP Mounted Weaponry Restrictions. Technischer ASA-Schlüssel: IgnorePVPMountedWeaponryRestrictions. Standard: False."
+        },
+        {
+          "key": "ImplantSuicideCD",
+          "label": "Implant Suicide CD",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "number",
+          "defaultValue": "28800",
+          "description": "Legt Implant Suicide CD als Zahlenwert fest. Technischer ASA-Schlüssel: ImplantSuicideCD. Standard: 28800."
+        },
+        {
+          "key": "MaxCosmoWeaponAmmo",
+          "label": "Maximum Cosmo Waffe Ammo",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "number",
+          "defaultValue": "-1",
+          "description": "Legt Maximum Cosmo Waffe Ammo als Zahlenwert fest. Technischer ASA-Schlüssel: MaxCosmoWeaponAmmo. Standard: -1."
+        },
+        {
+          "key": "MaxPersonalTamedDinos",
+          "label": "Maximum Persönlich Gezähmt Dinos",
+          "group": "Kreaturen",
+          "valueType": "integer",
+          "defaultValue": "0",
+          "description": "Legt Maximum Persönlich Gezähmt Dinos als ganze Zahl fest. Technischer ASA-Schlüssel: MaxPersonalTamedDinos. Standard: 0."
+        },
+        {
+          "key": "MaxTamedDinos_SoftTameLimit",
+          "label": "Maximum Gezähmt Dinos Soft Zähmung Begrenzen",
+          "group": "Kreaturen",
+          "valueType": "integer",
+          "defaultValue": "5000",
+          "description": "Legt Maximum Gezähmt Dinos Soft Zähmung Begrenzen als ganze Zahl fest. Technischer ASA-Schlüssel: MaxTamedDinos_SoftTameLimit. Standard: 5000."
+        },
+        {
+          "key": "MaxTamedDinos_SoftTameLimit_CountdownForDeletionDuration",
+          "label": "Maximum Gezähmt Dinos Soft Zähmung Begrenzen Countdown For Deletion Duration",
+          "group": "Kreaturen",
+          "valueType": "integer",
+          "defaultValue": "604800",
+          "description": "Legt Maximum Gezähmt Dinos Soft Zähmung Begrenzen Countdown For Deletion Duration als ganze Zahl fest. Technischer ASA-Schlüssel: MaxTamedDinos_SoftTameLimit_CountdownForDeletionDuration. Standard: 604800."
+        },
+        {
+          "key": "MaxTrainCars",
+          "label": "Maximum Train Cars",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "integer",
+          "defaultValue": "8",
+          "description": "Legt Maximum Train Cars als ganze Zahl fest. Technischer ASA-Schlüssel: MaxTrainCars. Standard: 8."
+        },
+        {
+          "key": "MaxTributeDinos",
+          "label": "Maximum Tribute Dinos",
+          "group": "Kreaturen",
+          "valueType": "integer",
+          "defaultValue": "20",
+          "description": "Legt Maximum Tribute Dinos als ganze Zahl fest. Technischer ASA-Schlüssel: MaxTributeDinos. Standard: 20."
+        },
+        {
+          "key": "MaxTributeItems",
+          "label": "Maximum Tribute Items",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "integer",
+          "defaultValue": "50",
+          "description": "Legt Maximum Tribute Items als ganze Zahl fest. Technischer ASA-Schlüssel: MaxTributeItems. Standard: 50."
+        },
+        {
+          "key": "NonPermanentDiseases",
+          "label": "Non Permanent Diseases",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Non Permanent Diseases. Technischer ASA-Schlüssel: NonPermanentDiseases. Standard: False."
+        },
+        {
+          "key": "OverrideStructurePlatformPrevention",
+          "label": "Override Bauwerk Plattform Sperrzone",
+          "group": "Bauen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Override Bauwerk Plattform Sperrzone. Technischer ASA-Schlüssel: OverrideStructurePlatformPrevention. Standard: False."
+        },
+        {
+          "key": "OxygenSwimSpeedStatMultiplier",
+          "label": "Oxygen Swim Geschwindigkeit Stat Multiplikator",
+          "group": "Balance",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Oxygen Swim Geschwindigkeit Stat Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: OxygenSwimSpeedStatMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "PerPlatformMaxStructuresMultiplier",
+          "label": "Per Plattform Maximum Structures Multiplikator",
+          "group": "Bauen",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Per Plattform Maximum Structures Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: PerPlatformMaxStructuresMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "PlatformSaddleBuildAreaBoundsMultiplier",
+          "label": "Plattform Sattel Build Area Bounds Multiplikator",
+          "group": "Bauen",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Plattform Sattel Build Area Bounds Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: PlatformSaddleBuildAreaBoundsMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "PlayerDamageMultiplier",
+          "label": "Spieler Schaden Multiplikator",
+          "group": "Balance",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Spieler Schaden Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: PlayerDamageMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "PlayerResistanceMultiplier",
+          "label": "Spieler Widerstand Multiplikator",
+          "group": "Balance",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Spieler Widerstand Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: PlayerResistanceMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "PreventDiseases",
+          "label": "Verhindern Diseases",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Verhindern Diseases. Technischer ASA-Schlüssel: PreventDiseases. Standard: False."
+        },
+        {
+          "key": "PreventMateBoost",
+          "label": "Verhindern Paarung Boost",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Verhindern Paarung Boost. Technischer ASA-Schlüssel: PreventMateBoost. Standard: False."
+        },
+        {
+          "key": "PreventOfflinePvPInterval",
+          "label": "Verhindern Offline Pv P Intervall",
+          "group": "Zeit und Intervalle",
+          "valueType": "number",
+          "defaultValue": "0.0",
+          "description": "Legt Verhindern Offline Pv P Intervall als Zahlenwert fest. Technischer ASA-Schlüssel: PreventOfflinePvPInterval. Standard: 0.0."
+        },
+        {
+          "key": "PreventSpawnAnimations",
+          "label": "Verhindern Spawn Animations",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Verhindern Spawn Animations. Technischer ASA-Schlüssel: PreventSpawnAnimations. Standard: False."
+        },
+        {
+          "key": "PvEAllowStructuresAtSupplyDrops",
+          "label": "Pv E Erlauben Structures At Versorgung Drops",
+          "group": "Bauen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Pv E Erlauben Structures At Versorgung Drops. Technischer ASA-Schlüssel: PvEAllowStructuresAtSupplyDrops. Standard: False."
+        },
+        {
+          "key": "PvEDinoDecayPeriodMultiplier",
+          "label": "Pv E Kreaturen Verfall Period Multiplikator",
+          "group": "Kreaturen",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Pv E Kreaturen Verfall Period Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: PvEDinoDecayPeriodMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "PvPDinoDecay",
+          "label": "Pv P Kreaturen Verfall",
+          "group": "Kreaturen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Pv P Kreaturen Verfall. Technischer ASA-Schlüssel: PvPDinoDecay. Standard: False."
+        },
+        {
+          "key": "RaidDinoCharacterFoodDrainMultiplier",
+          "label": "Raid Kreaturen Charakter Nahrung Drain Multiplikator",
+          "group": "Kreaturen",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Raid Kreaturen Charakter Nahrung Drain Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: RaidDinoCharacterFoodDrainMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "RandomSupplyCratePoints",
+          "label": "Zufällig Versorgung Crate Points",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Zufällig Versorgung Crate Points. Technischer ASA-Schlüssel: RandomSupplyCratePoints. Standard: False."
+        },
+        {
+          "key": "RCONServerGameLogBuffer",
+          "label": "RCON Server Game Log Buffer",
+          "group": "Zugriff und Administration",
+          "valueType": "number",
+          "defaultValue": "600.0",
+          "description": "Legt RCON Server Game Log Buffer als Zahlenwert fest. Technischer ASA-Schlüssel: RCONServerGameLogBuffer. Standard: 600.0."
+        },
+        {
+          "key": "ShowFloatingDamageText",
+          "label": "Anzeigen Schwebend Schaden Text",
+          "group": "Balance",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Anzeigen Schwebend Schaden Text. Technischer ASA-Schlüssel: ShowFloatingDamageText. Standard: False."
+        },
+        {
+          "key": "StructurePickupHoldDuration",
+          "label": "Bauwerk Aufheben Halten Duration",
+          "group": "Bauen",
+          "valueType": "number",
+          "defaultValue": "0.5",
+          "description": "Legt Bauwerk Aufheben Halten Duration als Zahlenwert fest. Technischer ASA-Schlüssel: StructurePickupHoldDuration. Standard: 0.5."
+        },
+        {
+          "key": "StructurePreventResourceRadiusMultiplier",
+          "label": "Bauwerk Verhindern Ressource Radius Multiplikator",
+          "group": "Bauen",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Bauwerk Verhindern Ressource Radius Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: StructurePreventResourceRadiusMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "StructureResistanceMultiplier",
+          "label": "Bauwerk Widerstand Multiplikator",
+          "group": "Bauen",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Bauwerk Widerstand Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: StructureResistanceMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "TheMaxStructuresInRange",
+          "label": "The Maximum Structures In Reichweite",
+          "group": "Bauen",
+          "valueType": "integer",
+          "defaultValue": "10500",
+          "description": "Legt The Maximum Structures In Reichweite als ganze Zahl fest. Technischer ASA-Schlüssel: TheMaxStructuresInRange. Standard: 10500."
+        },
+        {
+          "key": "TribeNameChangeCooldown",
+          "label": "Stamm Name Change Abklingzeit",
+          "group": "Zeit und Intervalle",
+          "valueType": "number",
+          "defaultValue": "15.0",
+          "description": "Legt Stamm Name Change Abklingzeit als Zahlenwert fest. Technischer ASA-Schlüssel: TribeNameChangeCooldown. Standard: 15.0."
+        },
+        {
+          "key": "YoungIceFoxDeathCooldown",
+          "label": "Young Ice Fox Death Abklingzeit",
+          "group": "Kreaturen",
+          "valueType": "number",
+          "defaultValue": "3600",
+          "description": "Legt Young Ice Fox Death Abklingzeit als Zahlenwert fest. Technischer ASA-Schlüssel: YoungIceFoxDeathCooldown. Standard: 3600."
+        },
+        {
+          "key": "WorldBossKingKaijuSpawnTime",
+          "label": "Welt Boss King Kaiju Spawn Zeit",
+          "group": "Zeit und Intervalle",
+          "valueType": "string",
+          "description": "Legt Welt Boss King Kaiju Spawn Zeit fest. Technischer ASA-Schlüssel: WorldBossKingKaijuSpawnTime."
+        },
+        {
+          "key": "CrossARKAllowForeignDinoDownloads",
+          "label": "Cross ARK Erlauben Foreign Kreaturen Downloads",
+          "group": "Kreaturen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Cross ARK Erlauben Foreign Kreaturen Downloads. Technischer ASA-Schlüssel: CrossARKAllowForeignDinoDownloads. Standard: False."
+        },
+        {
+          "key": "PreventDownloadDinos",
+          "label": "Verhindern Herunterladen Dinos",
+          "group": "Kreaturen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Verhindern Herunterladen Dinos. Technischer ASA-Schlüssel: PreventDownloadDinos. Standard: False."
+        },
+        {
+          "key": "PreventDownloadItems",
+          "label": "Verhindern Herunterladen Items",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Verhindern Herunterladen Items. Technischer ASA-Schlüssel: PreventDownloadItems. Standard: False."
+        },
+        {
+          "key": "PreventDownloadSurvivors",
+          "label": "Verhindern Herunterladen Survivors",
+          "group": "Transfers",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Verhindern Herunterladen Survivors. Technischer ASA-Schlüssel: PreventDownloadSurvivors. Standard: False."
+        },
+        {
+          "key": "PreventUploadDinos",
+          "label": "Verhindern Hochladen Dinos",
+          "group": "Kreaturen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Verhindern Hochladen Dinos. Technischer ASA-Schlüssel: PreventUploadDinos. Standard: False."
+        },
+        {
+          "key": "PreventUploadItems",
+          "label": "Verhindern Hochladen Items",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Verhindern Hochladen Items. Technischer ASA-Schlüssel: PreventUploadItems. Standard: False."
+        },
+        {
+          "key": "PreventUploadSurvivors",
+          "label": "Verhindern Hochladen Survivors",
+          "group": "Transfers",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Verhindern Hochladen Survivors. Technischer ASA-Schlüssel: PreventUploadSurvivors. Standard: False."
+        },
+        {
+          "key": "BadWordListURL",
+          "label": "Bad Word List URL",
+          "group": "Zugriff und Administration",
+          "valueType": "string",
+          "description": "Legt Bad Word List URL fest. Technischer ASA-Schlüssel: BadWordListURL."
+        },
+        {
+          "key": "BadWordWhiteListURL",
+          "label": "Bad Word White List URL",
+          "group": "Zugriff und Administration",
+          "valueType": "string",
+          "description": "Legt Bad Word White List URL fest. Technischer ASA-Schlüssel: BadWordWhiteListURL."
+        },
+        {
+          "key": "LimitBunkersPerTribe",
+          "label": "Begrenzen Bunkers Per Stamm",
+          "group": "Lost Colony",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Aktiviert oder deaktiviert Begrenzen Bunkers Per Stamm. Technischer ASA-Schlüssel: LimitBunkersPerTribe. Standard: True."
+        },
+        {
+          "key": "LimitBunkersPerTribeNum",
+          "label": "Begrenzen Bunkers Per Stamm Num",
+          "group": "Lost Colony",
+          "valueType": "integer",
+          "defaultValue": "3",
+          "description": "Legt Begrenzen Bunkers Per Stamm Num als ganze Zahl fest. Technischer ASA-Schlüssel: LimitBunkersPerTribeNum. Standard: 3."
+        },
+        {
+          "key": "AllowBunkersInPreventionZones",
+          "label": "Erlauben Bunkers In Sperrzone Zones",
+          "group": "Lost Colony",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Erlauben Bunkers In Sperrzone Zones. Technischer ASA-Schlüssel: AllowBunkersInPreventionZones. Standard: False."
+        },
+        {
+          "key": "AllowRidingDinosInsideBunkers",
+          "label": "Erlauben Reiten Dinos Inside Bunkers",
+          "group": "Lost Colony",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Aktiviert oder deaktiviert Erlauben Reiten Dinos Inside Bunkers. Technischer ASA-Schlüssel: AllowRidingDinosInsideBunkers. Standard: True."
+        },
+        {
+          "key": "AllowBunkerModulesAboveGround",
+          "label": "Erlauben Bunker Modules Above Ground",
+          "group": "Lost Colony",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Erlauben Bunker Modules Above Ground. Technischer ASA-Schlüssel: AllowBunkerModulesAboveGround. Standard: False."
+        },
+        {
+          "key": "AllowDinoAIInsideBunkers",
+          "label": "Erlauben Kreaturen AI Inside Bunkers",
+          "group": "Lost Colony",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Aktiviert oder deaktiviert Erlauben Kreaturen AI Inside Bunkers. Technischer ASA-Schlüssel: AllowDinoAIInsideBunkers. Standard: True."
+        },
+        {
+          "key": "AllowBunkerModulesInPreventionZones",
+          "label": "Erlauben Bunker Modules In Sperrzone Zones",
+          "group": "Lost Colony",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Erlauben Bunker Modules In Sperrzone Zones. Technischer ASA-Schlüssel: AllowBunkerModulesInPreventionZones. Standard: False."
+        },
+        {
+          "key": "MinDistanceBetweenBunkers",
+          "label": "Minimum Abstand Between Bunkers",
+          "group": "Lost Colony",
+          "valueType": "number",
+          "defaultValue": "3000.0",
+          "description": "Legt Minimum Abstand Between Bunkers als Zahlenwert fest. Technischer ASA-Schlüssel: MinDistanceBetweenBunkers. Standard: 3000.0."
+        },
+        {
+          "key": "EnemyAccessBunkerHPThreshold",
+          "label": "Feind Access Bunker HP Schwellenwert",
+          "group": "Lost Colony",
+          "valueType": "number",
+          "defaultValue": "0.25",
+          "description": "Legt Feind Access Bunker HP Schwellenwert als Zahlenwert fest. Technischer ASA-Schlüssel: EnemyAccessBunkerHPThreshold. Standard: 0.25."
+        },
+        {
+          "key": "BunkerUnderHPThresholdDmgMultiplier",
+          "label": "Bunker Under HP Schwellenwert Dmg Multiplikator",
+          "group": "Lost Colony",
+          "valueType": "number",
+          "defaultValue": "0.05",
+          "description": "Legt Bunker Under HP Schwellenwert Dmg Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: BunkerUnderHPThresholdDmgMultiplier. Standard: 0.05."
+        },
+        {
+          "key": "CryoHospitalHoursToRegenHP",
+          "label": "Kryo Hospital Stunden To Regen HP",
+          "group": "Lost Colony",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Kryo Hospital Stunden To Regen HP als Zahlenwert fest. Technischer ASA-Schlüssel: CryoHospitalHoursToRegenHP. Standard: 1.0."
+        },
+        {
+          "key": "CryoHospitalHoursToRegenFood",
+          "label": "Kryo Hospital Stunden To Regen Nahrung",
+          "group": "Lost Colony",
+          "valueType": "number",
+          "defaultValue": "24.0",
+          "description": "Legt Kryo Hospital Stunden To Regen Nahrung als Zahlenwert fest. Technischer ASA-Schlüssel: CryoHospitalHoursToRegenFood. Standard: 24.0."
+        },
+        {
+          "key": "CryoHospitalHoursToDrainTorpor",
+          "label": "Kryo Hospital Stunden To Drain Benommenheit",
+          "group": "Lost Colony",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Kryo Hospital Stunden To Drain Benommenheit als Zahlenwert fest. Technischer ASA-Schlüssel: CryoHospitalHoursToDrainTorpor. Standard: 1.0."
+        },
+        {
+          "key": "CryoHospitalMatingCooldownReduction",
+          "label": "Kryo Hospital Paarung Abklingzeit Reduction",
+          "group": "Lost Colony",
+          "valueType": "number",
+          "defaultValue": "2.0",
+          "description": "Legt Kryo Hospital Paarung Abklingzeit Reduction als Zahlenwert fest. Technischer ASA-Schlüssel: CryoHospitalMatingCooldownReduction. Standard: 2.0."
+        },
+        {
+          "key": "BloodforgeReinforceExtraDurability",
+          "label": "Bloodforge Reinforce Zusätzlich Durability",
+          "group": "Lost Colony",
+          "valueType": "number",
+          "defaultValue": "0.3",
+          "description": "Legt Bloodforge Reinforce Zusätzlich Durability als Zahlenwert fest. Technischer ASA-Schlüssel: BloodforgeReinforceExtraDurability. Standard: 0.3."
+        },
+        {
+          "key": "BloodforgeReinforceResourceCostMultiplier",
+          "label": "Bloodforge Reinforce Ressource Cost Multiplikator",
+          "group": "Lost Colony",
+          "valueType": "number",
+          "defaultValue": "3.0",
+          "description": "Legt Bloodforge Reinforce Ressource Cost Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: BloodforgeReinforceResourceCostMultiplier. Standard: 3.0."
+        },
+        {
+          "key": "BloodforgeReinforceSpeedMultiplier",
+          "label": "Bloodforge Reinforce Geschwindigkeit Multiplikator",
+          "group": "Lost Colony",
+          "valueType": "number",
+          "defaultValue": "0.1",
+          "description": "Legt Bloodforge Reinforce Geschwindigkeit Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: BloodforgeReinforceSpeedMultiplier. Standard: 0.1."
+        },
+        {
+          "key": "MaxActiveOutposts",
+          "label": "Maximum Active Outposts",
+          "group": "Lost Colony",
+          "valueType": "integer",
+          "description": "Legt Maximum Active Outposts als ganze Zahl fest. Technischer ASA-Schlüssel: MaxActiveOutposts."
+        },
+        {
+          "key": "MaxActiveResourceCaches",
+          "label": "Maximum Active Ressource Caches",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "integer",
+          "description": "Legt Maximum Active Ressource Caches als ganze Zahl fest. Technischer ASA-Schlüssel: MaxActiveResourceCaches."
+        },
+        {
+          "key": "MaxActiveCityOutposts",
+          "label": "Maximum Active City Outposts",
+          "group": "Lost Colony",
+          "valueType": "integer",
+          "description": "Legt Maximum Active City Outposts als ganze Zahl fest. Technischer ASA-Schlüssel: MaxActiveCityOutposts."
+        },
+        {
+          "key": "OutpostSigilRewardMultiplier",
+          "label": "Außenposten Sigil Reward Multiplikator",
+          "group": "Lost Colony",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Außenposten Sigil Reward Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: OutpostSigilRewardMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "AdminListURL",
+          "label": "Admin List URL",
+          "group": "Zugriff und Administration",
+          "valueType": "string",
+          "description": "Legt Admin List URL fest. Technischer ASA-Schlüssel: AdminListURL."
+        },
+        {
+          "key": "AutoRestartIntervalSeconds",
+          "label": "Auto Restart Intervall Seconds",
+          "group": "Zeit und Intervalle",
+          "valueType": "number",
+          "description": "Legt Auto Restart Intervall Seconds als Zahlenwert fest. Technischer ASA-Schlüssel: AutoRestartIntervalSeconds."
+        },
+        {
+          "key": "UpdateAllowedCheatersInterval",
+          "label": "Update Allowed Cheaters Intervall",
+          "group": "Zeit und Intervalle",
+          "valueType": "number",
+          "defaultValue": "600.0",
+          "description": "Legt Update Allowed Cheaters Intervall als Zahlenwert fest. Technischer ASA-Schlüssel: UpdateAllowedCheatersInterval. Standard: 600.0."
+        },
+        {
+          "key": "UseCharacterTracker",
+          "label": "Verwenden Charakter Tracker",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert Verwenden Charakter Tracker. Technischer ASA-Schlüssel: UseCharacterTracker. Standard: False."
+        },
+        {
+          "key": "Duration",
+          "label": "Anzeigedauer der Begrüßungsnachricht",
+          "group": "Begrüßungsnachricht",
+          "valueType": "integer",
+          "defaultValue": "20",
+          "description": "Legt Anzeigedauer der Begrüßungsnachricht als ganze Zahl fest. Technischer ASA-Schlüssel: Duration. Standard: 20.",
+          "section": "MessageOfTheDay"
+        },
+        {
+          "key": "Message",
+          "label": "Server-Begrüßungsnachricht",
+          "group": "Begrüßungsnachricht",
+          "valueType": "string",
+          "description": "Legt Server-Begrüßungsnachricht fest. Technischer ASA-Schlüssel: Message.",
+          "section": "MessageOfTheDay"
+        }
       ]
     },
     {
@@ -138,183 +2296,1293 @@
       "format": "ini",
       "section": "/Script/ShooterGame.ShooterGameMode",
       "fields": [
-        { "key": "BabyMatureSpeedMultiplier", "label": "Baby-Wachstumsgeschwindigkeit", "group": "Zucht", "valueType": "number", "defaultValue": "1.0", "minimum": 0.01, "maximum": 1000, "description": "Multiplikator für die Wachstumsgeschwindigkeit von Jungtieren." },
-        { "key": "BabyCuddleIntervalMultiplier", "label": "Prägungsintervall", "group": "Zucht", "valueType": "number", "defaultValue": "1.0", "minimum": 0.001, "maximum": 1000, "description": "Multiplikator für die Zeit zwischen Prägungsaktionen." },
-        { "key": "BabyImprintingStatScaleMultiplier", "label": "Prägungsbonus", "group": "Zucht", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Stärke des Statusbonus durch vollständige Prägung." },
-        { "key": "BabyCuddleGracePeriodMultiplier", "label": "Kulanzzeit für Prägung", "group": "Zucht", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Multiplikator für die Kulanzzeit verpasster Prägungsaktionen." },
-        { "key": "BabyCuddleLoseImprintQualitySpeedMultiplier", "label": "Prägungsverlust", "group": "Zucht", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Geschwindigkeit, mit der Prägungsqualität nach verpassten Aktionen sinkt." },
-        { "key": "EggHatchSpeedMultiplier", "label": "Brutgeschwindigkeit", "group": "Zucht", "valueType": "number", "defaultValue": "1.0", "minimum": 0.01, "maximum": 1000, "description": "Multiplikator für das Ausbrüten von Eiern." },
-        { "key": "MatingIntervalMultiplier", "label": "Paarungsintervall", "group": "Zucht", "valueType": "number", "defaultValue": "1.0", "minimum": 0.001, "maximum": 1000, "description": "Multiplikator für die Wartezeit zwischen Paarungen. Kleinere Werte verkürzen sie." },
-        { "key": "MatingSpeedMultiplier", "label": "Paarungsgeschwindigkeit", "group": "Zucht", "valueType": "number", "defaultValue": "1.0", "minimum": 0.01, "maximum": 1000, "description": "Multiplikator für die Dauer des Paarungsvorgangs." },
-        { "key": "LayEggIntervalMultiplier", "label": "Eiablageintervall", "group": "Zucht", "valueType": "number", "defaultValue": "1.0", "minimum": 0.01, "maximum": 1000, "description": "Multiplikator für die Zeit zwischen unbefruchteten Eiern." },
-        { "key": "CropGrowthSpeedMultiplier", "label": "Pflanzenwachstum", "group": "Landwirtschaft", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator für das Wachstum von Nutzpflanzen." },
-        { "key": "CropDecaySpeedMultiplier", "label": "Pflanzenverfall", "group": "Landwirtschaft", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator für den Verfall von Pflanzen." },
-        { "key": "GlobalSpoilingTimeMultiplier", "label": "Verderbniszeit", "group": "Gegenstände", "valueType": "number", "defaultValue": "1.0", "minimum": 0.01, "maximum": 1000, "description": "Multiplikator für die Haltbarkeit verderblicher Gegenstände." },
-        { "key": "GlobalItemDecompositionTimeMultiplier", "label": "Lebensdauer fallengelassener Gegenstände", "group": "Gegenstände", "valueType": "number", "defaultValue": "1.0", "minimum": 0.01, "maximum": 1000, "description": "Multiplikator für die Zeit bis Bodenbeute verschwindet." },
-        { "key": "GlobalCorpseDecompositionTimeMultiplier", "label": "Leichen-Verfallszeit", "group": "Gegenstände", "valueType": "number", "defaultValue": "1.0", "minimum": 0.01, "maximum": 1000, "description": "Multiplikator für die Zeit bis Leichen verschwinden." },
-        { "key": "ResourceNoReplenishRadiusPlayers", "label": "Ressourcen-Sperrradius um Spieler", "group": "Ressourcen", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Radius um Spieler, in dem Ressourcen nicht erneut erscheinen." },
-        { "key": "ResourceNoReplenishRadiusStructures", "label": "Ressourcen-Sperrradius um Bauwerke", "group": "Ressourcen", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Radius um Bauwerke, in dem Ressourcen nicht erneut erscheinen." },
-        { "key": "KillXPMultiplier", "label": "Erfahrung durch Töten", "group": "Erfahrung", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator für Erfahrung durch getötete Gegner." },
-        { "key": "HarvestXPMultiplier", "label": "Erfahrung durch Sammeln", "group": "Erfahrung", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator für Erfahrung beim Sammeln." },
-        { "key": "CraftXPMultiplier", "label": "Erfahrung durch Herstellen", "group": "Erfahrung", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator für Erfahrung beim Herstellen." },
-        { "key": "GenericXPMultiplier", "label": "Allgemeine Erfahrung", "group": "Erfahrung", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator für allgemeine Erfahrungsquellen." },
-        { "key": "bAllowUnlimitedRespecs", "label": "Unbegrenzte Neuverteilung", "group": "Spieler", "valueType": "boolean", "defaultValue": "False", "description": "Erlaubt die unbegrenzte Neuverteilung von Statuspunkten." },
-        { "key": "bAllowFlyerSpeedLeveling", "label": "Fluggeschwindigkeit levelbar", "group": "Kreaturen", "valueType": "boolean", "defaultValue": "False", "description": "Erlaubt das Verteilen von Statuspunkten auf die Fluggeschwindigkeit gezähmter Flugtiere." },
-        { "key": "bAllowSpeedLeveling", "label": "Bewegungsgeschwindigkeit levelbar", "group": "Spieler", "valueType": "boolean", "defaultValue": "False", "description": "Erlaubt Statuspunkte auf Bewegungsgeschwindigkeit." },
-        { "key": "bDisableStructurePlacementCollision", "label": "Baukollision deaktivieren", "group": "Bauen", "valueType": "boolean", "defaultValue": "False", "description": "Lockert die Kollisionsprüfung beim Platzieren von Bauwerken." },
-        { "key": "bPvEDisableFriendlyFire", "label": "Freundbeschuss im PvE deaktivieren", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "True", "description": "Verhindert Schaden an verbündeten Spielern und Kreaturen im PvE." },
-        { "key": "bUseCorpseLocator", "label": "Leichenmarkierung", "group": "Spieler", "valueType": "boolean", "defaultValue": "True", "description": "Zeigt nach dem Tod eine Markierung für die eigene Leiche." },
-        { "key": "bAllowCustomRecipes", "label": "Eigene Rezepte erlauben", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "True", "description": "Erlaubt Spielern das Erstellen eigener Kochrezepte." },
-        { "key": "CustomRecipeEffectivenessMultiplier", "label": "Wirksamkeit eigener Rezepte", "group": "Spielregeln", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Multiplikator für die Wirkung eigener Rezepte." },
-        { "key": "CustomRecipeSkillMultiplier", "label": "Fertigkeit eigener Rezepte", "group": "Spielregeln", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Einfluss der Herstellungsfertigkeit auf eigene Rezepte." },
-        { "key": "HairGrowthSpeedMultiplier", "label": "Haarwachstum", "group": "Spieler", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 100, "description": "Multiplikator für das Haarwachstum von Charakteren." },
-
-        {"key": "PlayerBaseStatMultipliers[0]", "label": "Gesundheit", "group": "Spieler-Basiswerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator des grundlegenden Spielerwerts Gesundheit."},
-
-        {"key": "PlayerBaseStatMultipliers[1]", "label": "Ausdauer", "group": "Spieler-Basiswerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator des grundlegenden Spielerwerts Ausdauer."},
-
-        {"key": "PlayerBaseStatMultipliers[2]", "label": "Benommenheit", "group": "Spieler-Basiswerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator des grundlegenden Spielerwerts Benommenheit."},
-
-        {"key": "PlayerBaseStatMultipliers[3]", "label": "Sauerstoff", "group": "Spieler-Basiswerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator des grundlegenden Spielerwerts Sauerstoff."},
-
-        {"key": "PlayerBaseStatMultipliers[4]", "label": "Nahrung", "group": "Spieler-Basiswerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator des grundlegenden Spielerwerts Nahrung."},
-
-        {"key": "PlayerBaseStatMultipliers[5]", "label": "Wasser", "group": "Spieler-Basiswerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator des grundlegenden Spielerwerts Wasser."},
-
-        {"key": "PlayerBaseStatMultipliers[6]", "label": "Temperatur", "group": "Spieler-Basiswerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator des grundlegenden Spielerwerts Temperatur."},
-
-        {"key": "PlayerBaseStatMultipliers[7]", "label": "Gewicht", "group": "Spieler-Basiswerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator des grundlegenden Spielerwerts Gewicht."},
-
-        {"key": "PlayerBaseStatMultipliers[8]", "label": "Nahkampfschaden", "group": "Spieler-Basiswerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator des grundlegenden Spielerwerts Nahkampfschaden."},
-
-        {"key": "PlayerBaseStatMultipliers[9]", "label": "Bewegungsgeschwindigkeit", "group": "Spieler-Basiswerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator des grundlegenden Spielerwerts Bewegungsgeschwindigkeit."},
-
-        {"key": "PlayerBaseStatMultipliers[10]", "label": "Resistenz", "group": "Spieler-Basiswerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator des grundlegenden Spielerwerts Temperaturresistenz."},
-
-        {"key": "PlayerBaseStatMultipliers[11]", "label": "Herstellungsfertigkeit", "group": "Spieler-Basiswerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Multiplikator des grundlegenden Spielerwerts Herstellungsfertigkeit."},
-
-        {"key": "PerLevelStatsMultiplier_Player[0]", "label": "Gesundheit", "group": "Spieler-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Gewinn an Gesundheit je gesetztem Spieler-Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_Player[1]", "label": "Ausdauer", "group": "Spieler-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Gewinn an Ausdauer je gesetztem Spieler-Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_Player[2]", "label": "Benommenheit", "group": "Spieler-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Gewinn an Benommenheit je gesetztem Spieler-Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_Player[3]", "label": "Sauerstoff", "group": "Spieler-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Gewinn an Sauerstoff je gesetztem Spieler-Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_Player[4]", "label": "Nahrung", "group": "Spieler-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Gewinn an Nahrung je gesetztem Spieler-Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_Player[5]", "label": "Wasser", "group": "Spieler-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Gewinn an Wasser je gesetztem Spieler-Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_Player[6]", "label": "Temperatur", "group": "Spieler-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Gewinn an Temperatur je gesetztem Spieler-Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_Player[7]", "label": "Gewicht", "group": "Spieler-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Gewinn an Gewicht je gesetztem Spieler-Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_Player[8]", "label": "Nahkampfschaden", "group": "Spieler-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Gewinn an Nahkampfschaden je gesetztem Spieler-Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_Player[9]", "label": "Bewegungsgeschwindigkeit", "group": "Spieler-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Gewinn an Bewegungsgeschwindigkeit je gesetztem Spieler-Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_Player[10]", "label": "Resistenz", "group": "Spieler-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Gewinn an Temperaturresistenz je gesetztem Spieler-Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_Player[11]", "label": "Herstellungsfertigkeit", "group": "Spieler-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Gewinn an Herstellungsfertigkeit je gesetztem Spieler-Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_DinoWild[0]", "label": "Gesundheit", "group": "Wildtier-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Gesundheit wilder Kreaturen je Wildlevel."},
-
-        {"key": "PerLevelStatsMultiplier_DinoWild[1]", "label": "Ausdauer", "group": "Wildtier-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Ausdauer wilder Kreaturen je Wildlevel."},
-
-        {"key": "PerLevelStatsMultiplier_DinoWild[2]", "label": "Benommenheit", "group": "Wildtier-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Benommenheit wilder Kreaturen je Wildlevel."},
-
-        {"key": "PerLevelStatsMultiplier_DinoWild[3]", "label": "Sauerstoff", "group": "Wildtier-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Sauerstoff wilder Kreaturen je Wildlevel."},
-
-        {"key": "PerLevelStatsMultiplier_DinoWild[4]", "label": "Nahrung", "group": "Wildtier-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Nahrung wilder Kreaturen je Wildlevel."},
-
-        {"key": "PerLevelStatsMultiplier_DinoWild[5]", "label": "Wasser", "group": "Wildtier-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Wasser wilder Kreaturen je Wildlevel."},
-
-        {"key": "PerLevelStatsMultiplier_DinoWild[6]", "label": "Temperatur", "group": "Wildtier-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Temperatur wilder Kreaturen je Wildlevel."},
-
-        {"key": "PerLevelStatsMultiplier_DinoWild[7]", "label": "Gewicht", "group": "Wildtier-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Gewicht wilder Kreaturen je Wildlevel."},
-
-        {"key": "PerLevelStatsMultiplier_DinoWild[8]", "label": "Nahkampfschaden", "group": "Wildtier-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Nahkampfschaden wilder Kreaturen je Wildlevel."},
-
-        {"key": "PerLevelStatsMultiplier_DinoWild[9]", "label": "Bewegungsgeschwindigkeit", "group": "Wildtier-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Bewegungsgeschwindigkeit wilder Kreaturen je Wildlevel."},
-
-        {"key": "PerLevelStatsMultiplier_DinoWild[10]", "label": "Resistenz", "group": "Wildtier-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Temperaturresistenz wilder Kreaturen je Wildlevel."},
-
-        {"key": "PerLevelStatsMultiplier_DinoWild[11]", "label": "Herstellungsfertigkeit", "group": "Wildtier-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Herstellungsfertigkeit wilder Kreaturen je Wildlevel."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed[0]", "label": "Gesundheit", "group": "Gezähmte Kreaturen-Levelwerte", "valueType": "number", "defaultValue": "0.2", "minimum": 0, "maximum": 1000, "description": "Gesundheit gezähmter Kreaturen je vergebenem Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed[1]", "label": "Ausdauer", "group": "Gezähmte Kreaturen-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Ausdauer gezähmter Kreaturen je vergebenem Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed[2]", "label": "Benommenheit", "group": "Gezähmte Kreaturen-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Benommenheit gezähmter Kreaturen je vergebenem Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed[3]", "label": "Sauerstoff", "group": "Gezähmte Kreaturen-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Sauerstoff gezähmter Kreaturen je vergebenem Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed[4]", "label": "Nahrung", "group": "Gezähmte Kreaturen-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Nahrung gezähmter Kreaturen je vergebenem Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed[5]", "label": "Wasser", "group": "Gezähmte Kreaturen-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Wasser gezähmter Kreaturen je vergebenem Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed[6]", "label": "Temperatur", "group": "Gezähmte Kreaturen-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Temperatur gezähmter Kreaturen je vergebenem Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed[7]", "label": "Gewicht", "group": "Gezähmte Kreaturen-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Gewicht gezähmter Kreaturen je vergebenem Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed[8]", "label": "Nahkampfschaden", "group": "Gezähmte Kreaturen-Levelwerte", "valueType": "number", "defaultValue": "0.17", "minimum": 0, "maximum": 1000, "description": "Nahkampfschaden gezähmter Kreaturen je vergebenem Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed[9]", "label": "Bewegungsgeschwindigkeit", "group": "Gezähmte Kreaturen-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Bewegungsgeschwindigkeit gezähmter Kreaturen je vergebenem Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed[10]", "label": "Resistenz", "group": "Gezähmte Kreaturen-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Temperaturresistenz gezähmter Kreaturen je vergebenem Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed[11]", "label": "Herstellungsfertigkeit", "group": "Gezähmte Kreaturen-Levelwerte", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Herstellungsfertigkeit gezähmter Kreaturen je vergebenem Statuspunkt."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Add[0]", "label": "Gesundheit", "group": "Zähmungs-Basisbonus", "valueType": "number", "defaultValue": "0.14", "minimum": 0, "maximum": 1000, "description": "Direkter Bonus auf Gesundheit beim Abschluss der Zähmung."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Add[1]", "label": "Ausdauer", "group": "Zähmungs-Basisbonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Direkter Bonus auf Ausdauer beim Abschluss der Zähmung."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Add[2]", "label": "Benommenheit", "group": "Zähmungs-Basisbonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Direkter Bonus auf Benommenheit beim Abschluss der Zähmung."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Add[3]", "label": "Sauerstoff", "group": "Zähmungs-Basisbonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Direkter Bonus auf Sauerstoff beim Abschluss der Zähmung."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Add[4]", "label": "Nahrung", "group": "Zähmungs-Basisbonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Direkter Bonus auf Nahrung beim Abschluss der Zähmung."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Add[5]", "label": "Wasser", "group": "Zähmungs-Basisbonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Direkter Bonus auf Wasser beim Abschluss der Zähmung."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Add[6]", "label": "Temperatur", "group": "Zähmungs-Basisbonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Direkter Bonus auf Temperatur beim Abschluss der Zähmung."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Add[7]", "label": "Gewicht", "group": "Zähmungs-Basisbonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Direkter Bonus auf Gewicht beim Abschluss der Zähmung."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Add[8]", "label": "Nahkampfschaden", "group": "Zähmungs-Basisbonus", "valueType": "number", "defaultValue": "0.14", "minimum": 0, "maximum": 1000, "description": "Direkter Bonus auf Nahkampfschaden beim Abschluss der Zähmung."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Add[9]", "label": "Bewegungsgeschwindigkeit", "group": "Zähmungs-Basisbonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Direkter Bonus auf Bewegungsgeschwindigkeit beim Abschluss der Zähmung."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Add[10]", "label": "Resistenz", "group": "Zähmungs-Basisbonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Direkter Bonus auf Temperaturresistenz beim Abschluss der Zähmung."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Add[11]", "label": "Herstellungsfertigkeit", "group": "Zähmungs-Basisbonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Direkter Bonus auf Herstellungsfertigkeit beim Abschluss der Zähmung."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Affinity[0]", "label": "Gesundheit", "group": "Zähmungseffektivitäts-Bonus", "valueType": "number", "defaultValue": "0.44", "minimum": 0, "maximum": 1000, "description": "Bonus auf Gesundheit abhängig von der erreichten Zähmungseffektivität."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Affinity[1]", "label": "Ausdauer", "group": "Zähmungseffektivitäts-Bonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Bonus auf Ausdauer abhängig von der erreichten Zähmungseffektivität."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Affinity[2]", "label": "Benommenheit", "group": "Zähmungseffektivitäts-Bonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Bonus auf Benommenheit abhängig von der erreichten Zähmungseffektivität."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Affinity[3]", "label": "Sauerstoff", "group": "Zähmungseffektivitäts-Bonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Bonus auf Sauerstoff abhängig von der erreichten Zähmungseffektivität."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Affinity[4]", "label": "Nahrung", "group": "Zähmungseffektivitäts-Bonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Bonus auf Nahrung abhängig von der erreichten Zähmungseffektivität."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Affinity[5]", "label": "Wasser", "group": "Zähmungseffektivitäts-Bonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Bonus auf Wasser abhängig von der erreichten Zähmungseffektivität."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Affinity[6]", "label": "Temperatur", "group": "Zähmungseffektivitäts-Bonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Bonus auf Temperatur abhängig von der erreichten Zähmungseffektivität."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Affinity[7]", "label": "Gewicht", "group": "Zähmungseffektivitäts-Bonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Bonus auf Gewicht abhängig von der erreichten Zähmungseffektivität."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Affinity[8]", "label": "Nahkampfschaden", "group": "Zähmungseffektivitäts-Bonus", "valueType": "number", "defaultValue": "0.44", "minimum": 0, "maximum": 1000, "description": "Bonus auf Nahkampfschaden abhängig von der erreichten Zähmungseffektivität."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Affinity[9]", "label": "Bewegungsgeschwindigkeit", "group": "Zähmungseffektivitäts-Bonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Bonus auf Bewegungsgeschwindigkeit abhängig von der erreichten Zähmungseffektivität."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Affinity[10]", "label": "Resistenz", "group": "Zähmungseffektivitäts-Bonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Bonus auf Temperaturresistenz abhängig von der erreichten Zähmungseffektivität."},
-
-        {"key": "PerLevelStatsMultiplier_DinoTamed_Affinity[11]", "label": "Herstellungsfertigkeit", "group": "Zähmungseffektivitäts-Bonus", "valueType": "number", "defaultValue": "1.0", "minimum": 0, "maximum": 1000, "description": "Bonus auf Herstellungsfertigkeit abhängig von der erreichten Zähmungseffektivität."}
+        {
+          "key": "BabyMatureSpeedMultiplier",
+          "label": "Baby-Wachstumsgeschwindigkeit",
+          "group": "Zucht",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0.01,
+          "maximum": 1000,
+          "description": "Multiplikator für die Wachstumsgeschwindigkeit von Jungtieren."
+        },
+        {
+          "key": "BabyCuddleIntervalMultiplier",
+          "label": "Prägungsintervall",
+          "group": "Zucht",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0.001,
+          "maximum": 1000,
+          "description": "Multiplikator für die Zeit zwischen Prägungsaktionen."
+        },
+        {
+          "key": "BabyImprintingStatScaleMultiplier",
+          "label": "Prägungsbonus",
+          "group": "Zucht",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Stärke des Statusbonus durch vollständige Prägung."
+        },
+        {
+          "key": "BabyCuddleGracePeriodMultiplier",
+          "label": "Kulanzzeit für Prägung",
+          "group": "Zucht",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Multiplikator für die Kulanzzeit verpasster Prägungsaktionen."
+        },
+        {
+          "key": "BabyCuddleLoseImprintQualitySpeedMultiplier",
+          "label": "Prägungsverlust",
+          "group": "Zucht",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Geschwindigkeit, mit der Prägungsqualität nach verpassten Aktionen sinkt."
+        },
+        {
+          "key": "EggHatchSpeedMultiplier",
+          "label": "Brutgeschwindigkeit",
+          "group": "Zucht",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0.01,
+          "maximum": 1000,
+          "description": "Multiplikator für das Ausbrüten von Eiern."
+        },
+        {
+          "key": "MatingIntervalMultiplier",
+          "label": "Paarungsintervall",
+          "group": "Zucht",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0.001,
+          "maximum": 1000,
+          "description": "Multiplikator für die Wartezeit zwischen Paarungen. Kleinere Werte verkürzen sie."
+        },
+        {
+          "key": "MatingSpeedMultiplier",
+          "label": "Paarungsgeschwindigkeit",
+          "group": "Zucht",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0.01,
+          "maximum": 1000,
+          "description": "Multiplikator für die Dauer des Paarungsvorgangs."
+        },
+        {
+          "key": "LayEggIntervalMultiplier",
+          "label": "Eiablageintervall",
+          "group": "Zucht",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0.01,
+          "maximum": 1000,
+          "description": "Multiplikator für die Zeit zwischen unbefruchteten Eiern."
+        },
+        {
+          "key": "CropGrowthSpeedMultiplier",
+          "label": "Pflanzenwachstum",
+          "group": "Landwirtschaft",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator für das Wachstum von Nutzpflanzen."
+        },
+        {
+          "key": "CropDecaySpeedMultiplier",
+          "label": "Pflanzenverfall",
+          "group": "Landwirtschaft",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator für den Verfall von Pflanzen."
+        },
+        {
+          "key": "GlobalSpoilingTimeMultiplier",
+          "label": "Verderbniszeit",
+          "group": "Gegenstände",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0.01,
+          "maximum": 1000,
+          "description": "Multiplikator für die Haltbarkeit verderblicher Gegenstände."
+        },
+        {
+          "key": "GlobalItemDecompositionTimeMultiplier",
+          "label": "Lebensdauer fallengelassener Gegenstände",
+          "group": "Gegenstände",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0.01,
+          "maximum": 1000,
+          "description": "Multiplikator für die Zeit bis Bodenbeute verschwindet."
+        },
+        {
+          "key": "GlobalCorpseDecompositionTimeMultiplier",
+          "label": "Leichen-Verfallszeit",
+          "group": "Gegenstände",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0.01,
+          "maximum": 1000,
+          "description": "Multiplikator für die Zeit bis Leichen verschwinden."
+        },
+        {
+          "key": "ResourceNoReplenishRadiusPlayers",
+          "label": "Ressourcen-Sperrradius um Spieler",
+          "group": "Ressourcen",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Radius um Spieler, in dem Ressourcen nicht erneut erscheinen."
+        },
+        {
+          "key": "ResourceNoReplenishRadiusStructures",
+          "label": "Ressourcen-Sperrradius um Bauwerke",
+          "group": "Ressourcen",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Radius um Bauwerke, in dem Ressourcen nicht erneut erscheinen."
+        },
+        {
+          "key": "KillXPMultiplier",
+          "label": "Erfahrung durch Töten",
+          "group": "Erfahrung",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator für Erfahrung durch getötete Gegner."
+        },
+        {
+          "key": "HarvestXPMultiplier",
+          "label": "Erfahrung durch Sammeln",
+          "group": "Erfahrung",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator für Erfahrung beim Sammeln."
+        },
+        {
+          "key": "CraftXPMultiplier",
+          "label": "Erfahrung durch Herstellen",
+          "group": "Erfahrung",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator für Erfahrung beim Herstellen."
+        },
+        {
+          "key": "GenericXPMultiplier",
+          "label": "Allgemeine Erfahrung",
+          "group": "Erfahrung",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator für allgemeine Erfahrungsquellen."
+        },
+        {
+          "key": "bAllowUnlimitedRespecs",
+          "label": "Unbegrenzte Neuverteilung",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Erlaubt die unbegrenzte Neuverteilung von Statuspunkten."
+        },
+        {
+          "key": "bAllowFlyerSpeedLeveling",
+          "label": "Fluggeschwindigkeit levelbar",
+          "group": "Kreaturen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Erlaubt das Verteilen von Statuspunkten auf die Fluggeschwindigkeit gezähmter Flugtiere."
+        },
+        {
+          "key": "bAllowSpeedLeveling",
+          "label": "Bewegungsgeschwindigkeit levelbar",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Erlaubt Statuspunkte auf Bewegungsgeschwindigkeit."
+        },
+        {
+          "key": "bDisableStructurePlacementCollision",
+          "label": "Baukollision deaktivieren",
+          "group": "Bauen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Lockert die Kollisionsprüfung beim Platzieren von Bauwerken."
+        },
+        {
+          "key": "bPvEDisableFriendlyFire",
+          "label": "Freundbeschuss im PvE deaktivieren",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Verhindert Schaden an verbündeten Spielern und Kreaturen im PvE."
+        },
+        {
+          "key": "bUseCorpseLocator",
+          "label": "Leichenmarkierung",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Zeigt nach dem Tod eine Markierung für die eigene Leiche."
+        },
+        {
+          "key": "bAllowCustomRecipes",
+          "label": "Eigene Rezepte erlauben",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Erlaubt Spielern das Erstellen eigener Kochrezepte."
+        },
+        {
+          "key": "CustomRecipeEffectivenessMultiplier",
+          "label": "Wirksamkeit eigener Rezepte",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Multiplikator für die Wirkung eigener Rezepte."
+        },
+        {
+          "key": "CustomRecipeSkillMultiplier",
+          "label": "Fertigkeit eigener Rezepte",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Einfluss der Herstellungsfertigkeit auf eigene Rezepte."
+        },
+        {
+          "key": "HairGrowthSpeedMultiplier",
+          "label": "Haarwachstum",
+          "group": "Spieler",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Multiplikator für das Haarwachstum von Charakteren."
+        },
+        {
+          "key": "PlayerBaseStatMultipliers[0]",
+          "label": "Gesundheit",
+          "group": "Spieler-Basiswerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator des grundlegenden Spielerwerts Gesundheit."
+        },
+        {
+          "key": "PlayerBaseStatMultipliers[1]",
+          "label": "Ausdauer",
+          "group": "Spieler-Basiswerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator des grundlegenden Spielerwerts Ausdauer."
+        },
+        {
+          "key": "PlayerBaseStatMultipliers[2]",
+          "label": "Benommenheit",
+          "group": "Spieler-Basiswerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator des grundlegenden Spielerwerts Benommenheit."
+        },
+        {
+          "key": "PlayerBaseStatMultipliers[3]",
+          "label": "Sauerstoff",
+          "group": "Spieler-Basiswerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator des grundlegenden Spielerwerts Sauerstoff."
+        },
+        {
+          "key": "PlayerBaseStatMultipliers[4]",
+          "label": "Nahrung",
+          "group": "Spieler-Basiswerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator des grundlegenden Spielerwerts Nahrung."
+        },
+        {
+          "key": "PlayerBaseStatMultipliers[5]",
+          "label": "Wasser",
+          "group": "Spieler-Basiswerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator des grundlegenden Spielerwerts Wasser."
+        },
+        {
+          "key": "PlayerBaseStatMultipliers[6]",
+          "label": "Temperatur",
+          "group": "Spieler-Basiswerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator des grundlegenden Spielerwerts Temperatur."
+        },
+        {
+          "key": "PlayerBaseStatMultipliers[7]",
+          "label": "Gewicht",
+          "group": "Spieler-Basiswerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator des grundlegenden Spielerwerts Gewicht."
+        },
+        {
+          "key": "PlayerBaseStatMultipliers[8]",
+          "label": "Nahkampfschaden",
+          "group": "Spieler-Basiswerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator des grundlegenden Spielerwerts Nahkampfschaden."
+        },
+        {
+          "key": "PlayerBaseStatMultipliers[9]",
+          "label": "Bewegungsgeschwindigkeit",
+          "group": "Spieler-Basiswerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator des grundlegenden Spielerwerts Bewegungsgeschwindigkeit."
+        },
+        {
+          "key": "PlayerBaseStatMultipliers[10]",
+          "label": "Resistenz",
+          "group": "Spieler-Basiswerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator des grundlegenden Spielerwerts Temperaturresistenz."
+        },
+        {
+          "key": "PlayerBaseStatMultipliers[11]",
+          "label": "Herstellungsfertigkeit",
+          "group": "Spieler-Basiswerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Multiplikator des grundlegenden Spielerwerts Herstellungsfertigkeit."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_Player[0]",
+          "label": "Gesundheit",
+          "group": "Spieler-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Gewinn an Gesundheit je gesetztem Spieler-Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_Player[1]",
+          "label": "Ausdauer",
+          "group": "Spieler-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Gewinn an Ausdauer je gesetztem Spieler-Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_Player[2]",
+          "label": "Benommenheit",
+          "group": "Spieler-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Gewinn an Benommenheit je gesetztem Spieler-Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_Player[3]",
+          "label": "Sauerstoff",
+          "group": "Spieler-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Gewinn an Sauerstoff je gesetztem Spieler-Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_Player[4]",
+          "label": "Nahrung",
+          "group": "Spieler-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Gewinn an Nahrung je gesetztem Spieler-Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_Player[5]",
+          "label": "Wasser",
+          "group": "Spieler-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Gewinn an Wasser je gesetztem Spieler-Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_Player[6]",
+          "label": "Temperatur",
+          "group": "Spieler-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Gewinn an Temperatur je gesetztem Spieler-Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_Player[7]",
+          "label": "Gewicht",
+          "group": "Spieler-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Gewinn an Gewicht je gesetztem Spieler-Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_Player[8]",
+          "label": "Nahkampfschaden",
+          "group": "Spieler-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Gewinn an Nahkampfschaden je gesetztem Spieler-Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_Player[9]",
+          "label": "Bewegungsgeschwindigkeit",
+          "group": "Spieler-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Gewinn an Bewegungsgeschwindigkeit je gesetztem Spieler-Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_Player[10]",
+          "label": "Resistenz",
+          "group": "Spieler-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Gewinn an Temperaturresistenz je gesetztem Spieler-Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_Player[11]",
+          "label": "Herstellungsfertigkeit",
+          "group": "Spieler-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Gewinn an Herstellungsfertigkeit je gesetztem Spieler-Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoWild[0]",
+          "label": "Gesundheit",
+          "group": "Wildtier-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Gesundheit wilder Kreaturen je Wildlevel."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoWild[1]",
+          "label": "Ausdauer",
+          "group": "Wildtier-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Ausdauer wilder Kreaturen je Wildlevel."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoWild[2]",
+          "label": "Benommenheit",
+          "group": "Wildtier-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Benommenheit wilder Kreaturen je Wildlevel."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoWild[3]",
+          "label": "Sauerstoff",
+          "group": "Wildtier-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Sauerstoff wilder Kreaturen je Wildlevel."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoWild[4]",
+          "label": "Nahrung",
+          "group": "Wildtier-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Nahrung wilder Kreaturen je Wildlevel."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoWild[5]",
+          "label": "Wasser",
+          "group": "Wildtier-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Wasser wilder Kreaturen je Wildlevel."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoWild[6]",
+          "label": "Temperatur",
+          "group": "Wildtier-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Temperatur wilder Kreaturen je Wildlevel."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoWild[7]",
+          "label": "Gewicht",
+          "group": "Wildtier-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Gewicht wilder Kreaturen je Wildlevel."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoWild[8]",
+          "label": "Nahkampfschaden",
+          "group": "Wildtier-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Nahkampfschaden wilder Kreaturen je Wildlevel."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoWild[9]",
+          "label": "Bewegungsgeschwindigkeit",
+          "group": "Wildtier-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Bewegungsgeschwindigkeit wilder Kreaturen je Wildlevel."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoWild[10]",
+          "label": "Resistenz",
+          "group": "Wildtier-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Temperaturresistenz wilder Kreaturen je Wildlevel."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoWild[11]",
+          "label": "Herstellungsfertigkeit",
+          "group": "Wildtier-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Herstellungsfertigkeit wilder Kreaturen je Wildlevel."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed[0]",
+          "label": "Gesundheit",
+          "group": "Gezähmte Kreaturen-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "0.2",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Gesundheit gezähmter Kreaturen je vergebenem Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed[1]",
+          "label": "Ausdauer",
+          "group": "Gezähmte Kreaturen-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Ausdauer gezähmter Kreaturen je vergebenem Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed[2]",
+          "label": "Benommenheit",
+          "group": "Gezähmte Kreaturen-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Benommenheit gezähmter Kreaturen je vergebenem Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed[3]",
+          "label": "Sauerstoff",
+          "group": "Gezähmte Kreaturen-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Sauerstoff gezähmter Kreaturen je vergebenem Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed[4]",
+          "label": "Nahrung",
+          "group": "Gezähmte Kreaturen-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Nahrung gezähmter Kreaturen je vergebenem Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed[5]",
+          "label": "Wasser",
+          "group": "Gezähmte Kreaturen-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Wasser gezähmter Kreaturen je vergebenem Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed[6]",
+          "label": "Temperatur",
+          "group": "Gezähmte Kreaturen-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Temperatur gezähmter Kreaturen je vergebenem Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed[7]",
+          "label": "Gewicht",
+          "group": "Gezähmte Kreaturen-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Gewicht gezähmter Kreaturen je vergebenem Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed[8]",
+          "label": "Nahkampfschaden",
+          "group": "Gezähmte Kreaturen-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "0.17",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Nahkampfschaden gezähmter Kreaturen je vergebenem Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed[9]",
+          "label": "Bewegungsgeschwindigkeit",
+          "group": "Gezähmte Kreaturen-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Bewegungsgeschwindigkeit gezähmter Kreaturen je vergebenem Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed[10]",
+          "label": "Resistenz",
+          "group": "Gezähmte Kreaturen-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Temperaturresistenz gezähmter Kreaturen je vergebenem Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed[11]",
+          "label": "Herstellungsfertigkeit",
+          "group": "Gezähmte Kreaturen-Levelwerte",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Herstellungsfertigkeit gezähmter Kreaturen je vergebenem Statuspunkt."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Add[0]",
+          "label": "Gesundheit",
+          "group": "Zähmungs-Basisbonus",
+          "valueType": "number",
+          "defaultValue": "0.14",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Direkter Bonus auf Gesundheit beim Abschluss der Zähmung."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Add[1]",
+          "label": "Ausdauer",
+          "group": "Zähmungs-Basisbonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Direkter Bonus auf Ausdauer beim Abschluss der Zähmung."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Add[2]",
+          "label": "Benommenheit",
+          "group": "Zähmungs-Basisbonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Direkter Bonus auf Benommenheit beim Abschluss der Zähmung."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Add[3]",
+          "label": "Sauerstoff",
+          "group": "Zähmungs-Basisbonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Direkter Bonus auf Sauerstoff beim Abschluss der Zähmung."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Add[4]",
+          "label": "Nahrung",
+          "group": "Zähmungs-Basisbonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Direkter Bonus auf Nahrung beim Abschluss der Zähmung."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Add[5]",
+          "label": "Wasser",
+          "group": "Zähmungs-Basisbonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Direkter Bonus auf Wasser beim Abschluss der Zähmung."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Add[6]",
+          "label": "Temperatur",
+          "group": "Zähmungs-Basisbonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Direkter Bonus auf Temperatur beim Abschluss der Zähmung."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Add[7]",
+          "label": "Gewicht",
+          "group": "Zähmungs-Basisbonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Direkter Bonus auf Gewicht beim Abschluss der Zähmung."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Add[8]",
+          "label": "Nahkampfschaden",
+          "group": "Zähmungs-Basisbonus",
+          "valueType": "number",
+          "defaultValue": "0.14",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Direkter Bonus auf Nahkampfschaden beim Abschluss der Zähmung."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Add[9]",
+          "label": "Bewegungsgeschwindigkeit",
+          "group": "Zähmungs-Basisbonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Direkter Bonus auf Bewegungsgeschwindigkeit beim Abschluss der Zähmung."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Add[10]",
+          "label": "Resistenz",
+          "group": "Zähmungs-Basisbonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Direkter Bonus auf Temperaturresistenz beim Abschluss der Zähmung."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Add[11]",
+          "label": "Herstellungsfertigkeit",
+          "group": "Zähmungs-Basisbonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Direkter Bonus auf Herstellungsfertigkeit beim Abschluss der Zähmung."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Affinity[0]",
+          "label": "Gesundheit",
+          "group": "Zähmungseffektivitäts-Bonus",
+          "valueType": "number",
+          "defaultValue": "0.44",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Bonus auf Gesundheit abhängig von der erreichten Zähmungseffektivität."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Affinity[1]",
+          "label": "Ausdauer",
+          "group": "Zähmungseffektivitäts-Bonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Bonus auf Ausdauer abhängig von der erreichten Zähmungseffektivität."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Affinity[2]",
+          "label": "Benommenheit",
+          "group": "Zähmungseffektivitäts-Bonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Bonus auf Benommenheit abhängig von der erreichten Zähmungseffektivität."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Affinity[3]",
+          "label": "Sauerstoff",
+          "group": "Zähmungseffektivitäts-Bonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Bonus auf Sauerstoff abhängig von der erreichten Zähmungseffektivität."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Affinity[4]",
+          "label": "Nahrung",
+          "group": "Zähmungseffektivitäts-Bonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Bonus auf Nahrung abhängig von der erreichten Zähmungseffektivität."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Affinity[5]",
+          "label": "Wasser",
+          "group": "Zähmungseffektivitäts-Bonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Bonus auf Wasser abhängig von der erreichten Zähmungseffektivität."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Affinity[6]",
+          "label": "Temperatur",
+          "group": "Zähmungseffektivitäts-Bonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Bonus auf Temperatur abhängig von der erreichten Zähmungseffektivität."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Affinity[7]",
+          "label": "Gewicht",
+          "group": "Zähmungseffektivitäts-Bonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Bonus auf Gewicht abhängig von der erreichten Zähmungseffektivität."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Affinity[8]",
+          "label": "Nahkampfschaden",
+          "group": "Zähmungseffektivitäts-Bonus",
+          "valueType": "number",
+          "defaultValue": "0.44",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Bonus auf Nahkampfschaden abhängig von der erreichten Zähmungseffektivität."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Affinity[9]",
+          "label": "Bewegungsgeschwindigkeit",
+          "group": "Zähmungseffektivitäts-Bonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Bonus auf Bewegungsgeschwindigkeit abhängig von der erreichten Zähmungseffektivität."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Affinity[10]",
+          "label": "Resistenz",
+          "group": "Zähmungseffektivitäts-Bonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Bonus auf Temperaturresistenz abhängig von der erreichten Zähmungseffektivität."
+        },
+        {
+          "key": "PerLevelStatsMultiplier_DinoTamed_Affinity[11]",
+          "label": "Herstellungsfertigkeit",
+          "group": "Zähmungseffektivitäts-Bonus",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Bonus auf Herstellungsfertigkeit abhängig von der erreichten Zähmungseffektivität."
+        },
+        {
+          "key": "BabyFoodConsumptionSpeedMultiplier",
+          "label": "Jungtier Nahrung Verbrauch Geschwindigkeit Multiplikator",
+          "group": "Zucht",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Jungtier Nahrung Verbrauch Geschwindigkeit Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: BabyFoodConsumptionSpeedMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "BabyImprintAmountMultiplier",
+          "label": "Jungtier Prägung Menge Multiplikator",
+          "group": "Zucht",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Jungtier Prägung Menge Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: BabyImprintAmountMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "bDisableFriendlyFire",
+          "label": "b Deaktivieren Verbündete Fire",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert b Deaktivieren Verbündete Fire. Technischer ASA-Schlüssel: bDisableFriendlyFire. Standard: False."
+        },
+        {
+          "key": "bDisablePhotoMode",
+          "label": "b Deaktivieren Photo Mode",
+          "group": "Anzeige und Komfort",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert b Deaktivieren Photo Mode. Technischer ASA-Schlüssel: bDisablePhotoMode. Standard: False."
+        },
+        {
+          "key": "bDisableWirelessCrafting",
+          "label": "b Deaktivieren Drahtlos Herstellung",
+          "group": "Bauen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert b Deaktivieren Drahtlos Herstellung. Technischer ASA-Schlüssel: bDisableWirelessCrafting. Standard: False."
+        },
+        {
+          "key": "bDisableWirelessCraftingForDinos",
+          "label": "b Deaktivieren Drahtlos Herstellung For Dinos",
+          "group": "Kreaturen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert b Deaktivieren Drahtlos Herstellung For Dinos. Technischer ASA-Schlüssel: bDisableWirelessCraftingForDinos. Standard: False."
+        },
+        {
+          "key": "bDisableWirelessCraftingForPlayers",
+          "label": "b Deaktivieren Drahtlos Herstellung For Players",
+          "group": "Bauen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert b Deaktivieren Drahtlos Herstellung For Players. Technischer ASA-Schlüssel: bDisableWirelessCraftingForPlayers. Standard: False."
+        },
+        {
+          "key": "bDisableWirelessCraftingForStructures",
+          "label": "b Deaktivieren Drahtlos Herstellung For Structures",
+          "group": "Bauen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert b Deaktivieren Drahtlos Herstellung For Structures. Technischer ASA-Schlüssel: bDisableWirelessCraftingForStructures. Standard: False."
+        },
+        {
+          "key": "bIgnoreStructuresPreventionVolumes",
+          "label": "b Ignorieren Structures Sperrzone Volumes",
+          "group": "Bauen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert b Ignorieren Structures Sperrzone Volumes. Technischer ASA-Schlüssel: bIgnoreStructuresPreventionVolumes. Standard: False."
+        },
+        {
+          "key": "bShowCreativeMode",
+          "label": "b Anzeigen Creative Mode",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert b Anzeigen Creative Mode. Technischer ASA-Schlüssel: bShowCreativeMode. Standard: False."
+        },
+        {
+          "key": "bUseDinoLevelUpAnimations",
+          "label": "b Verwenden Kreaturen Level Up Animations",
+          "group": "Kreaturen",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Aktiviert oder deaktiviert b Verwenden Kreaturen Level Up Animations. Technischer ASA-Schlüssel: bUseDinoLevelUpAnimations. Standard: True."
+        },
+        {
+          "key": "bUseSingleplayerSettings",
+          "label": "b Verwenden Singleplayer Settings",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert oder deaktiviert b Verwenden Singleplayer Settings. Technischer ASA-Schlüssel: bUseSingleplayerSettings. Standard: False."
+        },
+        {
+          "key": "CheatTeleportLocations",
+          "label": "Benannte Teleportziele",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "string",
+          "multiline": true,
+          "repeatable": true,
+          "description": "Legt Benannte Teleportziele fest. Technischer ASA-Schlüssel: CheatTeleportLocations. Pro Zeile wird ein eigener gleichnamiger INI-Eintrag gespeichert."
+        },
+        {
+          "key": "ConfigAddNPCSpawnEntriesContainer",
+          "label": "Zusätzliche Kreaturen-Spawns",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "string",
+          "multiline": true,
+          "repeatable": true,
+          "description": "Legt Zusätzliche Kreaturen-Spawns fest. Technischer ASA-Schlüssel: ConfigAddNPCSpawnEntriesContainer. Pro Zeile wird ein eigener gleichnamiger INI-Eintrag gespeichert."
+        },
+        {
+          "key": "CraftingSkillBonusMultiplier",
+          "label": "Herstellung Skill Bonus Multiplikator",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Herstellung Skill Bonus Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: CraftingSkillBonusMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "DestroyTamesOverLevelClamp",
+          "label": "Zerstören Tames Over Level Clamp",
+          "group": "Kreaturen",
+          "valueType": "integer",
+          "defaultValue": "0",
+          "description": "Legt Zerstören Tames Over Level Clamp als ganze Zahl fest. Technischer ASA-Schlüssel: DestroyTamesOverLevelClamp. Standard: 0."
+        },
+        {
+          "key": "ExcludeItemIndices",
+          "label": "Gegenstands-IDs aus Beutekisten ausschließen",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "string",
+          "multiline": true,
+          "repeatable": true,
+          "description": "Legt Gegenstands-IDs aus Beutekisten ausschließen fest. Technischer ASA-Schlüssel: ExcludeItemIndices. Pro Zeile wird ein eigener gleichnamiger INI-Eintrag gespeichert."
+        },
+        {
+          "key": "LimitGeneratorsNum",
+          "label": "Begrenzen Generators Num",
+          "group": "Bauen",
+          "valueType": "integer",
+          "defaultValue": "3",
+          "description": "Legt Begrenzen Generators Num als ganze Zahl fest. Technischer ASA-Schlüssel: LimitGeneratorsNum. Standard: 3."
+        },
+        {
+          "key": "LimitGeneratorsRange",
+          "label": "Begrenzen Generators Reichweite",
+          "group": "Bauen",
+          "valueType": "integer",
+          "defaultValue": "15000",
+          "description": "Legt Begrenzen Generators Reichweite als ganze Zahl fest. Technischer ASA-Schlüssel: LimitGeneratorsRange. Standard: 15000."
+        },
+        {
+          "key": "HarvestResourceItemAmountClassMultipliers",
+          "label": "Erntemenge je Ressourcentyp",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "string",
+          "multiline": true,
+          "repeatable": true,
+          "description": "Legt Erntemenge je Ressourcentyp fest. Technischer ASA-Schlüssel: HarvestResourceItemAmountClassMultipliers. Pro Zeile wird ein eigener gleichnamiger INI-Eintrag gespeichert."
+        },
+        {
+          "key": "LevelExperienceRampOverrides",
+          "label": "Erfahrungsstufen vollständig festlegen",
+          "group": "Erfahrung und Engramme",
+          "valueType": "string",
+          "multiline": true,
+          "description": "Legt Erfahrungsstufen vollständig festlegen fest. Technischer ASA-Schlüssel: LevelExperienceRampOverrides."
+        },
+        {
+          "key": "MaxFallSpeedMultiplier",
+          "label": "Maximum Fall Geschwindigkeit Multiplikator",
+          "group": "Balance",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Maximum Fall Geschwindigkeit Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: MaxFallSpeedMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "OverrideNamedEngramEntries",
+          "label": "Engramme nach Name überschreiben",
+          "group": "Erfahrung und Engramme",
+          "valueType": "string",
+          "multiline": true,
+          "repeatable": true,
+          "description": "Legt Engramme nach Name überschreiben fest. Technischer ASA-Schlüssel: OverrideNamedEngramEntries. Pro Zeile wird ein eigener gleichnamiger INI-Eintrag gespeichert."
+        },
+        {
+          "key": "PhotoModeRangeLimit",
+          "label": "Photo Mode Reichweite Begrenzen",
+          "group": "Anzeige und Komfort",
+          "valueType": "integer",
+          "defaultValue": "3000",
+          "description": "Legt Photo Mode Reichweite Begrenzen als ganze Zahl fest. Technischer ASA-Schlüssel: PhotoModeRangeLimit. Standard: 3000."
+        },
+        {
+          "key": "PoopIntervalMultiplier",
+          "label": "Poop Intervall Multiplikator",
+          "group": "Zeit und Intervalle",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Poop Intervall Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: PoopIntervalMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "PreventBreedingForClassNames",
+          "label": "Zucht für Kreaturenklassen sperren",
+          "group": "Zucht",
+          "valueType": "string",
+          "multiline": true,
+          "repeatable": true,
+          "description": "Legt Zucht für Kreaturenklassen sperren fest. Technischer ASA-Schlüssel: PreventBreedingForClassNames. Pro Zeile wird ein eigener gleichnamiger INI-Eintrag gespeichert."
+        },
+        {
+          "key": "SpecialXPMultiplier",
+          "label": "Special Erfahrung Multiplikator",
+          "group": "Erfahrung und Engramme",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Special Erfahrung Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: SpecialXPMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "TribeTowerBonusMultiplier",
+          "label": "Stamm Tower Bonus Multiplikator",
+          "group": "Balance",
+          "valueType": "number",
+          "defaultValue": "2.0",
+          "description": "Legt Stamm Tower Bonus Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: TribeTowerBonusMultiplier. Standard: 2.0."
+        },
+        {
+          "key": "WildDinoCharacterFoodDrainMultiplier",
+          "label": "Wild Kreaturen Charakter Nahrung Drain Multiplikator",
+          "group": "Kreaturen",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Wild Kreaturen Charakter Nahrung Drain Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: WildDinoCharacterFoodDrainMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "WirelessCraftingRangeOverride",
+          "label": "Drahtlos Herstellung Reichweite Override",
+          "group": "Bauen",
+          "valueType": "integer",
+          "defaultValue": "3000",
+          "description": "Legt Drahtlos Herstellung Reichweite Override als ganze Zahl fest. Technischer ASA-Schlüssel: WirelessCraftingRangeOverride. Standard: 3000."
+        },
+        {
+          "key": "ValgueroMemorialEntries",
+          "label": "Valguero-Gedenkeinträge",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "string",
+          "description": "Legt Valguero-Gedenkeinträge fest. Technischer ASA-Schlüssel: ValgueroMemorialEntries."
+        },
+        {
+          "key": "BaseHexagonRewardMultiplier",
+          "label": "Base Hexagon Reward Multiplikator",
+          "group": "Balance",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Base Hexagon Reward Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: BaseHexagonRewardMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "HexagonCostMultiplier",
+          "label": "Hexagon Cost Multiplikator",
+          "group": "Balance",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Legt Hexagon Cost Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: HexagonCostMultiplier. Standard: 1.0."
+        }
       ]
     }
   ],
-  "persistentPaths": ["ShooterGame/Saved/SavedArks"],
-  "health": { "processRequired": true, "portKeys": ["game", "query"], "staleSaveTransactionPatterns": [] }
+  "persistentPaths": [
+    "ShooterGame/Saved/SavedArks"
+  ],
+  "health": {
+    "processRequired": true,
+    "portKeys": [
+      "game",
+      "query"
+    ],
+    "staleSaveTransactionPatterns": []
+  }
 }
