@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
   "name": "Offizieller BlenkBase-Katalog",
-  "generatedAtUtc": "2026-12-23T08:17:37.212Z",
+  "generatedAtUtc": "2026-12-23T23:29:20.024Z",
   "definitions": [
     {
       "id": "abiotic-factor",
       "displayName": "Abiotic Factor Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.1.2",
       "maturity": "beta",
       "definitionUrl": "definitions/abiotic-factor.json",
-      "sha256": "f6e8b13cb51e006c168eabfd5022094f3a8434fa17e36567a3e3778bc4b9206f",
+      "sha256": "1d2015243a9891eb7293b4e6a11c4a2e3280ff0a0a4b1e995b7d935aba375e7c",
       "notes": "Windows-Koop-Survivalserver mit Weltname, Slots, Server-/Admin-Kennwort und Steam-Query-Unterstützung."
     },
     {
       "id": "ark-survival-ascended",
       "displayName": "ARK: Survival Ascended",
-      "version": "1.3.1",
+      "version": "1.4.1",
       "maturity": "stable",
       "definitionUrl": "definitions/ark-survival-ascended.json",
-      "sha256": "74db222a28ecce2a7547a561fefc153fe4d426610d59617a96c69a44a432e83e",
+      "sha256": "29efdad3f19c0a6ef1803710f6646944a50dc363673a5a0a11644bd8006eb44c",
       "notes": "ARK: Survival Ascended mit Karten-, RCON- und Serverkonfiguration."
     },
     {
@@ -42,100 +42,100 @@
     {
       "id": "arma-reforger",
       "displayName": "Arma Reforger Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "maturity": "beta",
       "definitionUrl": "definitions/arma-reforger.json",
-      "sha256": "7edbf584e93b712b6125bf6777801ad393324db941ab19c859dec0d40d2a12de",
+      "sha256": "4f7bdc12bb491880f0e96b1b4c55b5b11f29856a989c4e296fb143a260d9cde2",
       "notes": "Offizieller Windows-Dedicated-Server mit Szenario-, Crossplay-, Netzwerk-, RCON- und Leistungsprofil."
     },
     {
       "id": "assetto-corsa",
       "displayName": "Assetto Corsa Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "maturity": "beta",
       "definitionUrl": "definitions/assetto-corsa.json",
-      "sha256": "7df9594b6c2056fddd13faa0641a504ce417840c298f344a4a0ddc815eb8623b",
+      "sha256": "e71203e20e66f4dd418252b559994ed8182dcb026580758a3d544984da653a43",
       "notes": "Rennserver mit Strecke, Fahrzeugen, Sessions, Zugangsschutz und eindeutig zugewiesenen Netzwerkports."
     },
     {
       "id": "astroneer",
       "displayName": "ASTRONEER Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "maturity": "beta",
       "definitionUrl": "definitions/astroneer.json",
-      "sha256": "3265c97232146525405c94be1ab5e5040c465f432c6a2071510befa50e7eabdf",
+      "sha256": "a0dd437c90c110a21c4dc30fd390795c08c2ac4d630e8fbc13f90b205a0a15e7",
       "notes": "Astroneer-Koopserver mit instanzgebundenem Save, Slots, Besitzer, Kennwort und Spiel-/Steam-Port."
     },
     {
       "id": "avorion",
       "displayName": "Avorion Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "maturity": "beta",
       "definitionUrl": "definitions/avorion.json",
-      "sha256": "eb16a3500d1e58fccd6076bb408195624068642b2ac51b4dfac58370abf0ce3f",
+      "sha256": "8b9d35a5c6e586d8b24c50e32d9f5683a0714dded9b2282d988341b94a0ba832",
       "notes": "Weltraum-Sandbox-Server mit eigener Galaxie, Steam-Netzwerk, RCON, Schwierigkeit und sicherem Speicherpfad innerhalb der Instanz."
     },
     {
       "id": "black-mesa",
       "displayName": "Black Mesa Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "maturity": "beta",
       "definitionUrl": "definitions/black-mesa.json",
-      "sha256": "4a8052a4ddec979c5a5b5b8d78bef8b2c84a70313cd6f0e13d2fa38669060321",
+      "sha256": "13dca5c4430fffd132bca30fbece97f39a1158581518e44c1f38c2d4097e78dc",
       "notes": "Source-Dedicated-Server für Black Mesa mit Karte, Slots, LAN/Internet, Kennwort, RCON und Serverlogs."
     },
     {
       "id": "colony-survival",
       "displayName": "Colony Survival Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "maturity": "beta",
       "definitionUrl": "definitions/colony-survival.json",
-      "sha256": "884e739f098eef5a54f6069bbfa9919aef85b030bfd59ed872d3b427b06244e2",
+      "sha256": "cd74e03cb99a5123984647f61c7406c34dfb10a6bc7f161b3bfdea66f66d4686",
       "notes": "Kooperativer Kolonie-Server mit eigener Welt, Steam-Liste, Slots und automatischer Portverwaltung."
     },
     {
       "id": "conan-exiles",
       "displayName": "Conan Exiles Dedicated Server",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "maturity": "beta",
       "definitionUrl": "definitions/conan-exiles.json",
-      "sha256": "493e25b1651d0a13d9e9fd050b65daf25e91edd0ee11a71728681997a4e8cbd1",
+      "sha256": "637a6295b9a7d3a8d0417a1cd3416fbfe1c55d12488f83a7bbd145b714166c7d",
       "notes": "Conan-Exiles-Survival-Server mit Karten-, Zugriffs-, PvP-, Fortschritts- und Welteinstellungen."
     },
     {
       "id": "contagion",
       "displayName": "Contagion Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.1.2",
       "maturity": "beta",
       "definitionUrl": "definitions/contagion.json",
-      "sha256": "e415b8075042427e47c4fd1b2c7e91b73111263bc1e5e6da1246eccda7245130",
+      "sha256": "99daba595509f3fcca41992b63d2fe7cabfe689627d0c019da9034964560dcf1",
       "notes": "Contagion-Zombieserver mit Karte, Slots, Schwierigkeitsmodus, RCON, Kennwort und Source-Serverprotokollen."
     },
     {
       "id": "core-keeper",
       "displayName": "Core Keeper Dedicated Server",
-      "version": "1.1.0",
+      "version": "1.2.1",
       "maturity": "beta",
       "definitionUrl": "definitions/core-keeper.json",
-      "sha256": "5f66620c8102072d691a20f0c972d7d47a81420590b43364ed452ac0c76d1c73",
+      "sha256": "af18dffe08729d2398923dbd53e41821a8b243efa41edd5e7fd168996c6a4164",
       "notes": "Kooperativer Core-Keeper-Server mit editierbarer Weltkonfiguration."
     },
     {
       "id": "counter-strike-2",
       "displayName": "Counter-Strike 2 Dedicated Server",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "maturity": "beta",
       "definitionUrl": "definitions/counter-strike-2.json",
-      "sha256": "09cd23a8eb86b4183e043e26d0569f5df3e4f707ed936897bc245f5b7f78fa86",
+      "sha256": "4a3e6ac1b61d281fcbba11182642a507910e94787eba48acb099df904ed0aa4d",
       "notes": "Source-2-Server mit Karten, Spielmodi, RCON, Bots, Rundenregeln, GOTV und Serverbrowser-Einstellungen."
     },
     {
       "id": "craftopia",
       "displayName": "Craftopia Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.1.1",
       "maturity": "beta",
       "definitionUrl": "definitions/craftopia.json",
-      "sha256": "a21526c241bc9dad724f651289e7fafa8d74fb584fc4781b8aec7499c3d1e7c9",
+      "sha256": "52eb741155ac7d0805ddb1872e3738b98b728a56bc113024ea4f5449fb6c0dcd",
       "notes": "Craftopia-Server mit Welt-, Port-, Zugriffs-, Grafik- und Autosave-Konfiguration."
     },
     {
@@ -150,100 +150,100 @@
     {
       "id": "dont-starve-together",
       "displayName": "Don't Starve Together Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "maturity": "beta",
       "definitionUrl": "definitions/dont-starve-together.json",
-      "sha256": "2ae38e8f51c7ce083950eda6762c66b921f29283db7b6fc5f8aeaf8254634a6a",
+      "sha256": "c4ba59a85e0cb876aa3241822b06824eaa2372e212cae5f2cf92657486f6b521",
       "notes": "Klei-Koopserver mit isoliertem Cluster, Oberwelt/Höhlen, Token-, PvP-, Slot- und Pausenkonfiguration."
     },
     {
       "id": "eco",
       "displayName": "Eco Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "maturity": "beta",
       "definitionUrl": "definitions/eco.json",
-      "sha256": "018878234f52361f23ced737f21068986e53f61371c782580e33a257820d380a",
+      "sha256": "3a1dc19154af5733531ca0d07e8fcb5c8b626333207590352a80cf79cffe4c56",
       "notes": "Eco-Server mit Weltname, Slots, Sichtbarkeit, Spiel-/Webport, Passwort und persistenten Config-/Storage-Pfaden."
     },
     {
       "id": "empyrion",
       "displayName": "Empyrion - Galactic Survival Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.1.4",
       "maturity": "beta",
       "definitionUrl": "definitions/empyrion.json",
-      "sha256": "b895651951df12ee07d24264ddbdc95e5be580d043075b7274f8d78684c63b60",
+      "sha256": "34d26ee22460838214607d9bab620f141b3083b33eb39e539c54f4daa86cfb34",
       "notes": "Galaktischer Survival-Server mit Weltname, Szenario, Slots, EAC, Passwort und getrennten Spiel-/Telnet-Ports."
     },
     {
       "id": "enshrouded",
       "displayName": "Enshrouded",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "maturity": "stable",
       "definitionUrl": "definitions/enshrouded.json",
-      "sha256": "a70c7f7fdf952e9993e111dc1c2487839109c8bc5ab0c10440c5aaea25a67d5b",
+      "sha256": "20077d7e62a333e41149eb78c56250e713bccaa1409f4041f11df0292e4c27d8",
       "notes": "Enshrouded Dedicated Server mit aktueller Chat-, Schwierigkeits-, Welt- und Fortschrittskonfiguration."
     },
     {
       "id": "farming-simulator-22",
       "displayName": "Landwirtschafts-Simulator 22",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "maturity": "stable",
       "definitionUrl": "definitions/farming-simulator-22.json",
-      "sha256": "0743bbb702253f903c5a03903d8192967a70150a04604ba3d1f77c7877f14e1a",
+      "sha256": "06f0de58cf3ded199853860ef099ac48cc42c8353f2cf744ecf5db071bda042d",
       "notes": "LS22 Dedicated Server mit ModHub und Mod-Verwaltung."
     },
     {
       "id": "farming-simulator-25",
       "displayName": "Landwirtschafts-Simulator 25",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "maturity": "stable",
       "definitionUrl": "definitions/farming-simulator-25.json",
-      "sha256": "da011edeb64f68293e3c3754fb912f6d4ba0a69a5b396f37285e9e3803ff192d",
+      "sha256": "ca76dbf6137f9d2ba5e9a540ff9b98536f6a85c9d3c76a72ea2a19adcfeb91f2",
       "notes": "LS25 Dedicated Server mit ModHub und Mod-Verwaltung."
     },
     {
       "id": "garrys-mod",
       "displayName": "Garry's Mod Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "maturity": "beta",
       "definitionUrl": "definitions/garrys-mod.json",
-      "sha256": "13b40d759ba8111e0c516d59e96b0b31e9fb0550350bcdb8e0cae34b8bfc1fec",
+      "sha256": "a620239b66449184cf700ee79b82e114615e7e8af13ecb49640a10ccf23f8329",
       "notes": "Garry's-Mod-Server mit SteamCMD, Source-Konfiguration, Workshop-Sammlung und Spielerabfrage."
     },
     {
       "id": "icarus",
       "displayName": "Icarus Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.1.1",
       "maturity": "beta",
       "definitionUrl": "definitions/icarus.json",
-      "sha256": "daa60aff7fe66443aaccca82b914de7c686ad630179c90fff4dc3050a96241d1",
+      "sha256": "6524585ecd0b7f67d56c2892d80facb7807dd60e75a496a3ec44112fe50971c5",
       "notes": "Icarus-Koopserver mit benannter Instanz, Slots, Kennwort, Spiel-/Query-Port und persistentem Unreal-Datenpfad."
     },
     {
       "id": "insurgency-sandstorm",
       "displayName": "Insurgency: Sandstorm Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "maturity": "beta",
       "definitionUrl": "definitions/insurgency-sandstorm.json",
-      "sha256": "af953ab6a39307b0da781e867e6189ea2404972ff94cea5e180382ae126b891b",
+      "sha256": "dc498f270812beaa464da84222a5d4677cf20961f122247d446cbd4471e03d0b",
       "notes": "Sandstorm-Server mit Szenario, Slots, Query, RCON, GSLT, Kennwörtern und grundlegenden Spielregeln."
     },
     {
       "id": "insurgency",
       "displayName": "Insurgency Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "maturity": "beta",
       "definitionUrl": "definitions/insurgency.json",
-      "sha256": "69b67aa238a51fcffd3e9660a285731c514d3a901413eef28f4f04fe0d67b1c7",
+      "sha256": "d31ea347fbfd6106403f5c52012d6f467d4294eee62b9f49904a85e5aa293fef",
       "notes": "Source-Taktikserver für Insurgency 2014 mit Karte, Modus, Slots, Kennwort, RCON, Workshop und Serverlogs."
     },
     {
       "id": "killing-floor-2",
       "displayName": "Killing Floor 2 Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.0.3",
       "maturity": "beta",
       "definitionUrl": "definitions/killing-floor-2.json",
-      "sha256": "3f2ae08f1f66decc4d0b3b9c6e9282e58619e0fe7ddc12fbcb61b1a105ba419e",
+      "sha256": "a28a63424ce11d02d7515a5b10b73b88532c0775b4ab570a982a5ab505d0a333",
       "notes": "Windows-Dedicated-Server mit Karte, Modus, Schwierigkeit, WebAdmin, RCON und Workshop-Vorbereitung."
     },
     {
@@ -258,101 +258,101 @@
     {
       "id": "left-4-dead-2",
       "displayName": "Left 4 Dead 2 Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "maturity": "beta",
       "definitionUrl": "definitions/left-4-dead-2.json",
-      "sha256": "da7eec11419caba6ddd1b26d64ae9c6bf6b20592485f8d74b7ea1753e3b5084c",
+      "sha256": "b372a4726d6b7294f3052473bf3d907c507fdec361814c1fe78f363c4cdfa42e",
       "notes": "Offizieller Source-Dedicated-Server mit Kampagne, Spielmodus, Lobby-, RCON- und Matchregeln."
     },
     {
       "id": "longvinter",
       "displayName": "Longvinter Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "maturity": "beta",
       "definitionUrl": "definitions/longvinter.json",
-      "sha256": "d620901c6954bfc4c899b366cdd5ec11ce266c3db2582be5fc9c6a32f5faaead",
-      "notes": "Longvinter-Inselserver mit Steam-Sichtbarkeit, PvP, Kennwort, MOTD und Zeltregeln."
+      "sha256": "3e152c7d0bf9077d3aedc833e1fe45bd1ec25431e9e5ae51e125180ab715fc1b",
+      "notes": "Longvinter-Inselserver mit EOS-Serverliste, PvP, Kennwort, MOTD, Prestige-, Zelt- und Hardcore-Regeln."
     },
     {
       "id": "minecraft-bedrock",
       "displayName": "Minecraft: Bedrock Edition",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "maturity": "stable",
       "definitionUrl": "definitions/minecraft-bedrock.json",
-      "sha256": "14e112e60a48889c09c7e2e91a384af66bddee662bf88d336624112643d85560",
+      "sha256": "1c6a5910009f45f1a7a06d713a4f20d3b17235d472d017e4097aee27dc4ed8eb",
       "notes": "Offizieller Minecraft Bedrock Dedicated Server für Windows mit Crossplay, deutscher Konfiguration und automatischen Updates."
     },
     {
       "id": "minecraft-java",
       "displayName": "Minecraft: Java Edition",
-      "version": "1.1.0",
+      "version": "1.3.0",
       "maturity": "stable",
       "definitionUrl": "definitions/minecraft-java.json",
-      "sha256": "d3c93020d9cd6d6c1110fb2152b5ed8c58c7f5aa94450bcd2f35f6b236e75d63",
+      "sha256": "9a5094e5573806e0c78d5bfa39c07fcfd16483e6c868d8566432ee62e0ec0903",
       "notes": "Minecraft Java mit Vanilla- und Forge-Auswahl."
     },
     {
       "id": "mordhau",
       "displayName": "MORDHAU Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "maturity": "beta",
       "definitionUrl": "definitions/mordhau.json",
-      "sha256": "45e3b71df17867f239b3bb384943dcdbfe26aef36e71bd953e014797f35d193a",
+      "sha256": "ef64adc2631c573f8cf0dcf6bcc49d6c378a6a3bda3ec3f22b3c055f6c9af9d2",
       "notes": "Mittelalter-Kampfserver mit Kartenwahl, Slots, Kennwörtern, RCON und getrennten Spiel-, Beacon- und Query-Ports."
     },
     {
       "id": "myth-of-empires",
       "displayName": "Myth of Empires Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "maturity": "experimental",
       "definitionUrl": "definitions/myth-of-empires.json",
-      "sha256": "d60c6eadde99a534c7290a15703f12c42b55eb22142024eb801ad5526fea25e8",
+      "sha256": "fedfd7ceb57a050304a23c2732729f382097430f59a2695f77923fe32c1bbd73",
       "notes": "Myth-of-Empires-Privatserver mit Karte, PvE/PvP, Cluster, RCON und administrativen Konten."
     },
     {
       "id": "necesse",
       "displayName": "Necesse Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "maturity": "beta",
       "definitionUrl": "definitions/necesse.json",
-      "sha256": "184625e81ef7d0117b139371dfe2b79b818a88145a9d4f6bcffb220a57c72f6f",
+      "sha256": "744e2aad54f7798a226cbb39df33524f971dd32e91a7407319bb4631f9336cc1",
       "notes": "Necesse-Server mit gebündelter Java-Laufzeit, Welt, Slots, Kennwort, MOTD und lokalem Datenordner."
     },
     {
       "id": "no-more-room-in-hell",
       "displayName": "No More Room in Hell Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "maturity": "beta",
       "definitionUrl": "definitions/no-more-room-in-hell.json",
-      "sha256": "2170cc869366ec813d37d9442e277bcc4d05787c527de0fa2794730003e4c1fe",
+      "sha256": "786e3f2d08c53854e590620fe975040601929ae50f108fd11ab981dff02116dd",
       "notes": "Kooperativer Source-Zombieserver mit Karte, Slots, Schwierigkeit, RCON, Download- und Sprachchatoptionen."
     },
     {
       "id": "palworld",
       "displayName": "Palworld",
-      "version": "1.2.0",
+      "version": "1.4.0",
       "maturity": "stable",
       "definitionUrl": "definitions/palworld.json",
-      "sha256": "96addfd4271efb29ae76ad1037b07e64de8392da26f0f8ae8419bc763a2facf5",
+      "sha256": "bf4966485b2713426381891889e2296fa2e875814e1b8a49ed55590923934697",
       "notes": "Palworld Dedicated Server mit deutscher Vollkonfiguration."
     },
     {
       "id": "pixark",
       "displayName": "PixARK Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "maturity": "experimental",
       "definitionUrl": "definitions/pixark.json",
-      "sha256": "6a705ab01a530697a7d02071304a638f9f9b336080737a3c2f9ed0ebf2e44dba",
+      "sha256": "e55c2d1605993bc7653dee5e83508c1327942ce15b62498e1adcd54be7bc87ab",
       "notes": "PixARK-Server mit Welt, Seed, Slots, Kennwörtern, RCON, Steam-Query und Workshop-Unterstützung."
     },
     {
       "id": "project-zomboid",
       "displayName": "Project Zomboid Dedicated Server",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "maturity": "beta",
       "definitionUrl": "definitions/project-zomboid.json",
-      "sha256": "459a51f6ff9736dd3040801d55036127ca66707654bc27ec9654aa9c9755319f",
-      "notes": "Persistenter Zombie-Survival-Server mit Server-, Workshop- und Spielregelkonfiguration."
+      "sha256": "e03f3336a3d1b2011568feb1c2e29d166a4d38f3fca1be54081455a4e5dbf382",
+      "notes": "Persistenter Zombie-Survival-Server mit nativer Server-, Workshop- und Sandbox-Konfiguration."
     },
     {
       "id": "rfactor-2",
@@ -366,28 +366,28 @@
     {
       "id": "rising-world",
       "displayName": "Rising World Dedicated Server",
-      "version": "1.1.0",
+      "version": "1.2.1",
       "maturity": "beta",
       "definitionUrl": "definitions/rising-world.json",
-      "sha256": "0f1deecd4682f7fd0931162b0c7409de98e0834c58fc5499b016187e58aa39c4",
+      "sha256": "656fa46f7074f96252abf9385b139f42a1bfd0835f55271ffffd15dea1476ec8",
       "notes": "Offizieller Rising-World-Server mit Welt-, Zugriffs- und Spieleinstellungen sowie echter HTTP-Spielerabfrage."
     },
     {
       "id": "rust",
       "displayName": "Rust Dedicated Server",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "maturity": "stable",
       "definitionUrl": "definitions/rust.json",
-      "sha256": "5c8665a8239afd21978469fff2902eb089875ec0ff4514bbba2a65539df49fff",
+      "sha256": "78a16b17e793f5716b0cec7086e954a384a6878d6e69b4c511da09e8b0392466",
       "notes": "Rust-Survival-Server mit RCON, Rust+ und voll wirksamen Starteinstellungen."
     },
     {
       "id": "satisfactory",
       "displayName": "Satisfactory Dedicated Server",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "maturity": "stable",
       "definitionUrl": "definitions/satisfactory.json",
-      "sha256": "97ab0afb9e2a24fe34304eb0b12e9bec9a98cdcba88eb2c2b32da79fed6e1050",
+      "sha256": "4484064baf436060568c67f331dca0fdc989c8add904f804c4d275cbebaecf20",
       "notes": "Automatisierungs- und Fabrikbau-Server mit Leistungs-, Speicher- und Netzwerkeinstellungen."
     },
     {
@@ -402,73 +402,73 @@
     {
       "id": "seven-days-to-die",
       "displayName": "7 Days to Die",
-      "version": "1.1.0",
+      "version": "1.4.0",
       "maturity": "stable",
       "definitionUrl": "definitions/seven-days-to-die.json",
-      "sha256": "83929f589276b085e4ea6e2101d463521213db89c946b44cd297015f4d052a1d",
+      "sha256": "7c3015a5c10a6c1a7733a7edc34c0e8c20a215d0c4698424645c06ffb1e3ef40",
       "notes": "Zombie-Survival-Server mit Welt-, Netzwerk-, Zugriffs- und Spielregelkonfiguration."
     },
     {
       "id": "sons-of-the-forest",
       "displayName": "Sons Of The Forest Dedicated Server",
-      "version": "1.1.0",
+      "version": "1.3.1",
       "maturity": "beta",
       "definitionUrl": "definitions/sons-of-the-forest.json",
-      "sha256": "c22ab338c30ccabdd7e24df9fe7ccadf7280fa30731c7201256e7d824a008e9e",
+      "sha256": "0346b5e9c97b232baa0e2141a9f3f9a9fd07a79ac4f873915730310f959d19fa",
       "notes": "Sons-of-the-Forest-Koop-Server mit vollständiger Basis-, Netzwerk-, Spielstand- und Leistungssteuerung."
     },
     {
       "id": "soulmask",
       "displayName": "Soulmask Dedicated Server",
-      "version": "1.1.0",
+      "version": "1.1.3",
       "maturity": "experimental",
       "definitionUrl": "definitions/soulmask.json",
-      "sha256": "ea9b6881e2bb5ba367641d1455ea43f4cd46d386bc3a894dc4662c25b8bfae15",
+      "sha256": "8b302a6c415543678e52bea3221e7d7fdc5311d91316fd254a23738a29fabb38",
       "notes": "Soulmask-Survival-Server mit wirksamen Start-, Zugriffs-, Speicher- und PvE/PvP-Einstellungen."
     },
     {
       "id": "space-engineers",
       "displayName": "Space Engineers Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.1.1",
       "maturity": "beta",
       "definitionUrl": "definitions/space-engineers.json",
-      "sha256": "2dc325aabf495e2738aa887f28294781ed4d4f13434f5527679fbaa8a71af4ea",
+      "sha256": "5a8ba8ebb072561036f5214ab85900319dc55d3bcbbe447e9a0bb454422adb74",
       "notes": "Offizieller Windows-Server für mehrere isolierte Space-Engineers-Welten mit Steam-Workshop, Welt-, Slot- und Sicherheitskonfiguration."
     },
     {
       "id": "squad",
       "displayName": "Squad Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "maturity": "beta",
       "definitionUrl": "definitions/squad.json",
-      "sha256": "d909d752018b56ef5200feb74915f39a739282d7bc549305f05acf18528b3031",
+      "sha256": "4cbe09b9673ae9c2865de691eb1432ee3ee75743c4721181c5dfa33c4738045a",
       "notes": "Taktik-Shooter-Server mit Layerrotation, Slots, reservierten Plätzen, Adminlisten und getrennten Spiel-/Query-Ports."
     },
     {
       "id": "stationeers",
       "displayName": "Stationeers Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "maturity": "beta",
       "definitionUrl": "definitions/stationeers.json",
-      "sha256": "8adae0c2153ab569c1c6c54d87fb9d5ba754371499f6f5c50ed1b47383bbc638",
+      "sha256": "bd56b6a5c6dcd4617559affc1b7b0b0e181f5edcebb2dd5e5f21094149b6157b",
       "notes": "Stationeers-Server mit Welt, Spielstand, Sichtbarkeit, Slots, Kennwort und Autosave."
     },
     {
       "id": "sven-coop",
       "displayName": "Sven Co-op Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "maturity": "beta",
       "definitionUrl": "definitions/sven-coop.json",
-      "sha256": "2d14e79fdfa6ac294fb5b09eee3cf3dbc703e90ad10f8c21643b199cbcd3b2f0",
+      "sha256": "627f4cda591f0a008368cb63b8057a8bc6e919afa16f75b48f7463cee6e39ea0",
       "notes": "Sven-Co-op-Server mit Karte, Slots, LAN/Internet, Kennwort, RCON, Download- und Friendly-Fire-Optionen."
     },
     {
       "id": "team-fortress-2",
       "displayName": "Team Fortress 2 Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "maturity": "beta",
       "definitionUrl": "definitions/team-fortress-2.json",
-      "sha256": "721aaea2add8992cbaad390d227fc1b9c4f9b7f87b529b16e90e8e59039f9784",
+      "sha256": "51481e282fbbb6145b284a74c464f69411de8909e51eba0071b3a83543320784",
       "notes": "Offizieller Source-Dedicated-Server mit Karten-, Spieler-, RCON-, Download- und Matchregeln."
     },
     {
@@ -483,55 +483,55 @@
     {
       "id": "the-forest",
       "displayName": "The Forest Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.1.1",
       "maturity": "beta",
       "definitionUrl": "definitions/the-forest.json",
-      "sha256": "4658e4a60bdaaa406cdeb4cd870cbb023dbfe3c9194c500e6b195bb6a420a06c",
+      "sha256": "706a04712019a23c78479d402375c4b304abdca1887eb4858c004f87b69368a2",
       "notes": "Koop-Survival-Server mit instanzgebundener Konfiguration, Spielständen und Steam-Ports."
     },
     {
       "id": "the-isle",
       "displayName": "The Isle Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "maturity": "experimental",
       "definitionUrl": "definitions/the-isle.json",
-      "sha256": "1871ae386163c26d8161ca148cdb80e2ba28292de27ec5aa8acc1397726c6e68",
+      "sha256": "f294c89d21aa93a5dae2215e9cd6f052441b9f764f213fcb2de7e70a7438b5bf",
       "notes": "The-Isle-Evrima-Server mit Gateway, Slots, Wetter, Queue, Kennwort und RCON."
     },
     {
       "id": "unturned",
       "displayName": "Unturned Dedicated Server",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "maturity": "beta",
       "definitionUrl": "definitions/unturned.json",
-      "sha256": "640a285f9ad3b05670ba8c10276d3af85e1b2e9eb5e6f27bc1eb8902734b9128",
-      "notes": "Offizieller Unturned-Server mit SteamCMD, Workshop-Unterstützung und deutscher Grundkonfiguration."
+      "sha256": "bf63e80aa9865fdc68415d5b6114ead7698c6c12f208abaf6a583027cbd16458",
+      "notes": "Offizieller Unturned-Server mit vollständiger nativer Konfiguration, deutschen Einstellungen und Steam-Workshop-Unterstützung."
     },
     {
       "id": "v-rising",
       "displayName": "V Rising Dedicated Server",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "maturity": "stable",
       "definitionUrl": "definitions/v-rising.json",
-      "sha256": "9e4f25fa5298f9715d329cdae35ca964251627f8d0e6d070ab244f86630b6d62",
+      "sha256": "4ee7e147a2b46c1aa4b6968bdc6ff914704a418acef4116b3aa7f919861b41ec",
       "notes": "V-Rising-Server mit Host-, Welt-, PvE/PvP-, Fortschritts- und Speichereinstellungen."
     },
     {
       "id": "valheim",
       "displayName": "Valheim Dedicated Server",
-      "version": "1.1.0",
+      "version": "1.2.1",
       "maturity": "stable",
       "definitionUrl": "definitions/valheim.json",
-      "sha256": "fea36454c8496b3493c97d7863881a7c93b4d2ae9ea842d45871b277cfbeb02f",
+      "sha256": "d4fed9542aa0277366359a7bd430515c219b3fbc0264b554cc739f68ed09cf5a",
       "notes": "Kooperativer Viking-Survival-Server mit editierbarer Welt- und Zugriffssteuerung."
     },
     {
       "id": "windrose",
       "displayName": "Windrose",
-      "version": "1.2.0",
+      "version": "1.3.1",
       "maturity": "stable",
       "definitionUrl": "definitions/windrose.json",
-      "sha256": "2e9bdd66531ffbba22b4c713443ad5b928ae1dd8bbf1a4c718f56ba67bfa3cdf",
+      "sha256": "86259f3578443d26d4ff04c8ea523a04fae9c04308286fa4dc31ece2313d4345",
       "notes": "Windrose Dedicated Server."
     }
   ]
