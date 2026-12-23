@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Offizieller BlenkBase-Katalog",
-  "generatedAtUtc": "2026-12-20T16:28:35.513Z",
+  "generatedAtUtc": "2026-12-23T08:16:39.771Z",
   "definitions": [
     {
       "id": "abiotic-factor",
@@ -209,15 +209,6 @@
       "definitionUrl": "definitions/garrys-mod.json",
       "sha256": "13b40d759ba8111e0c516d59e96b0b31e9fb0550350bcdb8e0cae34b8bfc1fec",
       "notes": "Garry's-Mod-Server mit SteamCMD, Source-Konfiguration, Workshop-Sammlung und Spielerabfrage."
-    },
-    {
-      "id": "gefechtsstation",
-      "displayName": "Gefechtsstation",
-      "version": "1.1.0",
-      "maturity": "experimental",
-      "definitionUrl": "definitions/gefechtsstation.json",
-      "sha256": "d10ac47909e8159df5e4fa783e7a7310dde73eb4854a62af10a1981b6534694e",
-      "notes": "Schiffe-versenken-Duell für Android, Browser und Apple-PWA mit serverautoritärem Online-Multiplayer."
     },
     {
       "id": "icarus",
@@ -542,15 +533,6 @@
       "definitionUrl": "definitions/windrose.json",
       "sha256": "2e9bdd66531ffbba22b4c713443ad5b928ae1dd8bbf1a4c718f56ba67bfa3cdf",
       "notes": "Windrose Dedicated Server."
-    },
-    {
-      "id": "wortwelten",
-      "displayName": "Wortex",
-      "version": "1.0.1",
-      "maturity": "experimental",
-      "definitionUrl": "definitions/wortwelten.json",
-      "sha256": "7b35152efb7223f54791368b68938ef763f3a9f56df4b3a835ac1861d062aaf3",
-      "notes": "Stadt, Land, Fluss für Browser, Android und Apple-PWA mit serverautoritärem Online-Multiplayer."
     }
   ]
 }
