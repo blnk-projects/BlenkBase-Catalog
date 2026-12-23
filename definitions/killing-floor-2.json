@@ -2,13 +2,13 @@
   "schemaVersion": 3,
   "id": "killing-floor-2",
   "displayName": "Killing Floor 2 Dedicated Server",
-  "package": { "author": "BLNK Labs", "version": "1.0.0", "homepage": "https://steamdb.info/app/232130/config/" },
+  "package": { "author": "BLNK Labs", "version": "1.0.3", "homepage": "https://steamdb.info/app/232130/config/" },
   "summary": "Windows-Dedicated-Server mit Karte, Modus, Schwierigkeit, WebAdmin, RCON und Workshop-Vorbereitung.",
   "maturity": "beta",
   "tags": ["coop", "shooter", "unreal"],
   "capabilities": ["install", "update", "start", "stop", "configure", "backup", "player-query"],
   "artwork": { "storeAppId": 232090 },
-  "adapters": { "installation": "steamcmd", "lifecycle": "generic-process", "configuration": "catalog-files", "health": "process-and-ports", "population": "steam-a2s", "backup": "persistent-paths", "mods": "none" },
+  "adapters": { "installation": "steamcmd", "lifecycle": "windows-console-signal", "configuration": "catalog-files", "health": "process-and-ports", "population": "steam-a2s", "backup": "persistent-paths", "mods": "none" },
   "installer": { "kind": "steamcmd", "appId": 232130, "anonymous": true, "branch": "public" },
   "process": {
     "executable": "Binaries/Win64/KFServer.exe",
@@ -38,11 +38,11 @@
       "format": "ini",
       "section": "KFGame.KFGameInfo",
       "fields": [
-        { "key": "ServerName", "label": "Servername", "group": "Allgemein", "section": "OnlineSubsystemSteamworks.KFGameEngine", "valueType": "string", "defaultValue": "blnk - Base Killing Floor 2", "description": "Name im Serverbrowser. Standard: blnk - Base Killing Floor 2." },
-        { "key": "ShortName", "label": "Kurzname", "group": "Allgemein", "section": "OnlineSubsystemSteamworks.KFGameEngine", "valueType": "string", "defaultValue": "blnk KF2", "description": "Kurzer Servername für kompakte Anzeigen. Standard: blnk KF2." },
-        { "key": "ServerPassword", "label": "Serverkennwort", "group": "Sicherheit", "section": "Engine.AccessControl", "valueType": "string", "secret": true, "defaultValue": "", "description": "Optionales Kennwort zum Beitreten. Standard: leer." },
+        { "key": "ServerName", "label": "Servername", "group": "Allgemein", "section": "Engine.GameReplicationInfo", "valueType": "string", "defaultValue": "blnk - Base Killing Floor 2", "description": "Name im Serverbrowser. Standard: blnk - Base Killing Floor 2." },
+        { "key": "ShortName", "label": "Kurzname", "group": "Allgemein", "section": "Engine.GameReplicationInfo", "valueType": "string", "defaultValue": "blnk KF2", "description": "Kurzer Servername für kompakte Anzeigen. Standard: blnk KF2." },
+        { "key": "GamePassword", "label": "Serverkennwort", "group": "Sicherheit", "section": "Engine.AccessControl", "valueType": "string", "secret": true, "defaultValue": "", "description": "Optionales Kennwort zum Beitreten. Standard: leer." },
         { "key": "AdminPassword", "label": "Admin-Kennwort", "group": "WebAdmin", "section": "Engine.AccessControl", "valueType": "string", "secret": true, "defaultValue": "Bitte-Aendern-KF2", "description": "Kennwort für WebAdmin und administrative Anmeldung. Vor öffentlichem Betrieb ändern." },
-        { "key": "MaxPlayers", "label": "Maximale Spieler", "group": "Allgemein", "section": "Engine.GameInfo", "valueType": "integer", "defaultValue": "6", "minimum": 1, "maximum": 12, "description": "Maximal gleichzeitig verbundene Spieler. Das Basisspiel ist auf sechs ausgelegt; Standard: 6." },
+        { "key": "MaxPlayers", "label": "Maximale Spieler", "group": "Allgemein", "section": "Engine.GameInfo", "valueType": "integer", "defaultValue": "6", "minimum": 1, "maximum": 12, "description": "Spielerlimit der Basiskonfiguration. Die tatsächlich verfügbare Spielerzahl hängt vom Spielmodus ab; reguläres Survival meldet sechs Plätze." },
         { "key": "bDisableTeamCollision", "label": "Teamkollision deaktivieren", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "false", "description": "Deaktiviert Kollisionen zwischen Teammitgliedern. Standard: Nein." },
         { "key": "bDisableFriendlyFire", "label": "Teambeschuss deaktivieren", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "true", "description": "Verhindert Schaden an Teammitgliedern. Standard: Ja." },
         { "key": "GameLength", "label": "Spiellänge", "group": "Match", "valueType": "integer", "defaultValue": "1", "choices": [{ "value": "0", "label": "Kurz" }, { "value": "1", "label": "Mittel" }, { "value": "2", "label": "Lang" }], "description": "Länge eines Survival-Matches. Standard: Mittel." },
@@ -51,12 +51,12 @@
       ]
     },
     {
-      "path": "KFGame/Config/PCServer-KFWeb.ini",
+      "path": "KFGame/Config/KFWeb.ini",
       "label": "WebAdmin",
       "format": "ini",
       "section": "IpDrv.WebServer",
       "fields": [
-        { "key": "bEnabled", "label": "WebAdmin aktiv", "group": "WebAdmin", "valueType": "boolean", "defaultValue": "true", "description": "Aktiviert die integrierte Webadministration. Standard in BlenkBase: Ja." },
+        { "key": "bEnabled", "label": "WebAdmin aktiv", "group": "WebAdmin", "valueType": "boolean", "defaultValue": "false", "description": "Aktiviert die integrierte Webadministration. Erfordert ein eigenes Admin-Kennwort. Standard: Nein." },
         { "key": "ListenPort", "label": "WebAdmin-Port", "group": "WebAdmin", "valueType": "integer", "portKey": "webadmin", "minimum": 1, "maximum": 65535, "description": "TCP-Port der Webadministration. BlenkBase weist ihn automatisch zu." }
       ]
     }

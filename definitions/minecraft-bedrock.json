@@ -4,7 +4,7 @@
   "displayName": "Minecraft: Bedrock Edition",
   "package": {
     "author": "blnk Base",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "homepage": "https://www.minecraft.net/en-us/download/server/bedrock",
     "license": "Minecraft EULA"
   },
@@ -21,7 +21,7 @@
     "lifecycle": "stdin-command",
     "configuration": "catalog-files",
     "health": "process-and-ports",
-    "population": "minecraft-bedrock-status",
+    "population": "minecraft-bedrock-console",
     "backup": "persistent-paths",
     "mods": "none"
   },
@@ -36,7 +36,7 @@
   },
   "ports": [
     { "key": "game", "protocol": "udp", "preferred": 19132 },
-    { "key": "game-v6", "protocol": "udp", "preferred": 19133, "offsetFrom": "game", "offset": 1 }
+    { "key": "signal", "protocol": "tcp", "preferred": 19132, "offsetFrom": "game", "offset": 0 }
   ],
   "configurationFiles": [
     {
@@ -45,8 +45,10 @@
       "format": "properties",
       "fields": [
         { "key": "server-name", "label": "Servername", "group": "Allgemein", "valueType": "string", "defaultValue": "blnk Base Bedrock Server", "description": "Name, der in der Bedrock-Serverliste erscheint. Standard: blnk Base Bedrock Server." },
-        { "key": "server-port", "label": "Spiel-Port (IPv4)", "group": "Netzwerk", "valueType": "integer", "portKey": "game", "minimum": 1, "maximum": 65535, "description": "UDP-Port für IPv4-Spielverbindungen. Standard: 19132." },
-        { "key": "server-portv6", "label": "Spiel-Port (IPv6)", "group": "Netzwerk", "valueType": "integer", "portKey": "game-v6", "minimum": 1, "maximum": 65535, "description": "UDP-Port für IPv6-Spielverbindungen. Standard: 19133." },
+        { "key": "server-port", "label": "Signalisierungsport (TCP)", "group": "Netzwerk", "valueType": "integer", "portKey": "signal", "minimum": 1, "maximum": 65535, "description": "TCP-Port für den Verbindungsaufbau aktueller Bedrock-Server. Standard: 19132." },
+        { "key": "server-udp-ports", "label": "Spielverkehr (UDP)", "group": "Netzwerk", "valueType": "integer", "portKey": "game", "minimum": 1, "maximum": 65535, "description": "Gemeinsamer UDP-Port für den WebRTC-Spielverkehr. Base verwaltet einen einzelnen lokalen Port; Standard: 19132." },
+        { "key": "server-ip", "label": "Lokale Signalisierungsadresse", "group": "Netzwerk", "valueType": "string", "defaultValue": "", "description": "Optionale lokale IPv4- oder IPv6-Adresse für den TCP-Signalisierungsdienst. Leer verwendet alle Schnittstellen." },
+        { "key": "server-public-ip", "label": "Öffentliche Serveradresse", "group": "Netzwerk", "valueType": "string", "defaultValue": "", "description": "Öffentliche IPv4- oder IPv6-Adresse ohne Port, wenn der Internetzugang über NAT oder Portweiterleitung erfolgt. Leer verwendet die lokalen Adressen." },
         { "key": "max-players", "label": "Maximale Spieler", "group": "Spieler", "valueType": "integer", "defaultValue": "10", "minimum": 1, "maximum": 1000, "description": "Maximale Anzahl gleichzeitig verbundener Spieler. Standard: 10." },
         { "key": "gamemode", "label": "Standard-Spielmodus", "group": "Welt", "valueType": "string", "defaultValue": "survival", "choices": [{ "value": "survival", "label": "Überleben" }, { "value": "creative", "label": "Kreativ" }, { "value": "adventure", "label": "Abenteuer" }], "description": "Spielmodus für neue Spieler. Standard: Überleben." },
         { "key": "force-gamemode", "label": "Spielmodus erzwingen", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "false", "description": "Setzt Spieler bei jedem Beitritt auf den eingestellten Standard-Spielmodus. Standard: Nein." },
@@ -66,7 +68,7 @@
         { "key": "texturepack-required", "label": "Ressourcenpakete erzwingen", "group": "Ressourcenpakete", "valueType": "boolean", "defaultValue": "false", "description": "Spieler müssen die Ressourcenpakete der Welt akzeptieren. Standard: Nein." },
         { "key": "compression-threshold", "label": "Kompressionsgrenze (Bytes)", "group": "Netzwerk", "valueType": "integer", "defaultValue": "1", "minimum": 0, "maximum": 65535, "description": "Pakete ab dieser Größe werden komprimiert. 0 komprimiert alles. Standard: 1." },
         { "key": "compression-algorithm", "label": "Kompressionsverfahren", "group": "Netzwerk", "valueType": "string", "defaultValue": "zlib", "choices": [{ "value": "zlib", "label": "Zlib" }, { "value": "snappy", "label": "Snappy" }], "description": "Netzwerkkompression des Servers. Standard: Zlib." },
-        { "key": "enable-lan-visibility", "label": "LAN-Ankündigung", "group": "Netzwerk", "valueType": "boolean", "defaultValue": "false", "description": "Veröffentlicht den Server im lokalen Netzwerk. In blnk Base standardmäßig Nein, damit mehrere Instanzen nicht zusätzlich die Standardports 19132/19133 belegen." },
+        { "key": "enable-lan-visibility", "label": "LAN-Ankündigung", "group": "Netzwerk", "valueType": "boolean", "defaultValue": "false", "description": "Antwortet auf lokale Serversuche auf Port 7551. Bei mehreren Base-Instanzen standardmäßig deaktiviert." },
         { "key": "server-authoritative-movement", "label": "Serverseitige Bewegungsprüfung", "group": "Sicherheit", "valueType": "string", "defaultValue": "server-auth", "choices": [{ "value": "client-auth", "label": "Client entscheidet" }, { "value": "server-auth", "label": "Server entscheidet" }, { "value": "server-auth-with-rewind", "label": "Server mit Rückspulung" }], "description": "Legt fest, wie Spielerbewegungen geprüft werden. Standard: Server entscheidet." },
         { "key": "player-movement-score-threshold", "label": "Bewegungsfehler-Grenzwert", "group": "Sicherheit", "valueType": "integer", "defaultValue": "20", "minimum": 1, "maximum": 10000, "description": "Anzahl auffälliger Bewegungen vor einer Korrektur. Standard: 20." },
         { "key": "player-movement-distance-threshold", "label": "Bewegungsabweichung", "group": "Sicherheit", "valueType": "number", "defaultValue": "0.3", "minimum": 0, "maximum": 100, "description": "Tolerierte Positionsabweichung zwischen Client und Server. Standard: 0,3." },
@@ -106,5 +108,5 @@
     "development_resource_packs",
     "development_skin_packs"
   ],
-  "health": { "processRequired": true, "portKeys": ["game"] }
+  "health": { "processRequired": true, "portKeys": ["signal"] }
 }

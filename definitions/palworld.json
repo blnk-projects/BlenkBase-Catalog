@@ -2,9 +2,9 @@
   "schemaVersion": 3,
   "id": "palworld",
   "displayName": "Palworld",
-  "package": { "author": "blnk Base", "version": "1.2.0" },
-  "summary": "Palworld Dedicated Server mit deutscher Vollkonfiguration.", "maturity": "stable", "tags": ["survival", "coop"], "capabilities": ["install", "update", "start", "stop", "configure", "backup", "player-query"], "artwork": { "storeAppId": 1623730 },
-  "adapters": { "installation": "steamcmd", "lifecycle": "rcon-source", "configuration": "palworld", "health": "process-and-ports", "population": "palworld", "backup": "persistent-paths", "mods": "none" },
+  "package": { "author": "blnk Base", "version": "1.4.0" },
+  "summary": "Palworld Dedicated Server mit deutscher Vollkonfiguration.", "maturity": "stable", "tags": ["survival", "coop"], "capabilities": ["install", "update", "start", "stop", "configure", "backup", "player-query", "mods"], "artwork": { "storeAppId": 1623730 },
+  "adapters": { "installation": "steamcmd", "lifecycle": "rcon-source", "configuration": "palworld", "health": "process-and-ports", "population": "palworld", "backup": "persistent-paths", "mods": "steam-workshop" },
   "installer": {
     "kind": "steamcmd",
     "appId": 2394010,
@@ -85,7 +85,139 @@
         { "key": "bIsShowJoinLeftMessage", "label": "Beitritts- und Verlassenmeldungen", "group": "Allgemein", "valueType": "boolean", "description": "Zeigt im Spiel Meldungen an, wenn Spieler beitreten oder den Server verlassen." },
         { "key": "bIsUseBackupSaveData", "label": "Palworld-eigene Weltbackups", "group": "Speichern", "valueType": "boolean", "description": "Aktiviert zusätzlich zu BlenkBase die interne Backup-Funktion von Palworld. Dies erhöht die Datenträgerlast." },
         { "key": "ChatPostLimitPerMinute", "label": "Chatnachrichten pro Minute", "group": "Allgemein", "valueType": "integer", "minimum": 1, "maximum": 1000, "description": "Maximale Anzahl Chatnachrichten eines Spielers pro Minute." },
-        { "key": "CrossplayPlatforms", "label": "Erlaubte Plattformen", "group": "Zugriff", "valueType": "string", "choices": [{ "value": "(Steam)", "label": "Nur Steam" }, { "value": "(Steam,Xbox)", "label": "Steam und Xbox" }, { "value": "(Steam,Xbox,PS5,Mac)", "label": "Steam, Xbox, PlayStation 5 und Mac" }], "description": "Legt fest, von welchen Plattformen Spieler beitreten dürfen." },
+        {
+          "key": "CrossplayPlatforms",
+          "label": "Erlaubte Plattformen",
+          "group": "Zugriff",
+          "valueType": "string",
+          "choices": [
+            {
+              "value": "(Steam,Xbox,PS5,Mac,Epic)",
+              "label": "Steam, Xbox, PlayStation 5, Mac, Epic Games"
+            },
+            {
+              "value": "(Mac)",
+              "label": "Mac"
+            },
+            {
+              "value": "(PS5)",
+              "label": "PlayStation 5"
+            },
+            {
+              "value": "(Epic)",
+              "label": "Epic Games"
+            },
+            {
+              "value": "(Steam)",
+              "label": "Steam"
+            },
+            {
+              "value": "(Xbox)",
+              "label": "Xbox"
+            },
+            {
+              "value": "(Mac,Epic)",
+              "label": "Mac, Epic Games"
+            },
+            {
+              "value": "(PS5,Epic)",
+              "label": "PlayStation 5, Epic Games"
+            },
+            {
+              "value": "(Steam,Xbox)",
+              "label": "Steam, Xbox"
+            },
+            {
+              "value": "(Steam,Epic)",
+              "label": "Steam, Epic Games"
+            },
+            {
+              "value": "(PS5,Mac)",
+              "label": "PlayStation 5, Mac"
+            },
+            {
+              "value": "(Xbox,Epic)",
+              "label": "Xbox, Epic Games"
+            },
+            {
+              "value": "(Steam,PS5)",
+              "label": "Steam, PlayStation 5"
+            },
+            {
+              "value": "(Xbox,Mac)",
+              "label": "Xbox, Mac"
+            },
+            {
+              "value": "(Steam,Mac)",
+              "label": "Steam, Mac"
+            },
+            {
+              "value": "(Xbox,PS5)",
+              "label": "Xbox, PlayStation 5"
+            },
+            {
+              "value": "(PS5,Mac,Epic)",
+              "label": "PlayStation 5, Mac, Epic Games"
+            },
+            {
+              "value": "(Xbox,Mac,Epic)",
+              "label": "Xbox, Mac, Epic Games"
+            },
+            {
+              "value": "(Steam,Mac,Epic)",
+              "label": "Steam, Mac, Epic Games"
+            },
+            {
+              "value": "(Steam,Xbox,Mac)",
+              "label": "Steam, Xbox, Mac"
+            },
+            {
+              "value": "(Xbox,PS5,Epic)",
+              "label": "Xbox, PlayStation 5, Epic Games"
+            },
+            {
+              "value": "(Steam,Xbox,PS5)",
+              "label": "Steam, Xbox, PlayStation 5"
+            },
+            {
+              "value": "(Steam,Xbox,Epic)",
+              "label": "Steam, Xbox, Epic Games"
+            },
+            {
+              "value": "(Xbox,PS5,Mac)",
+              "label": "Xbox, PlayStation 5, Mac"
+            },
+            {
+              "value": "(Steam,PS5,Epic)",
+              "label": "Steam, PlayStation 5, Epic Games"
+            },
+            {
+              "value": "(Steam,PS5,Mac)",
+              "label": "Steam, PlayStation 5, Mac"
+            },
+            {
+              "value": "(Steam,Xbox,PS5,Epic)",
+              "label": "Steam, Xbox, PlayStation 5, Epic Games"
+            },
+            {
+              "value": "(Xbox,PS5,Mac,Epic)",
+              "label": "Xbox, PlayStation 5, Mac, Epic Games"
+            },
+            {
+              "value": "(Steam,Xbox,PS5,Mac)",
+              "label": "Steam, Xbox, PlayStation 5, Mac"
+            },
+            {
+              "value": "(Steam,Xbox,Mac,Epic)",
+              "label": "Steam, Xbox, Mac, Epic Games"
+            },
+            {
+              "value": "(Steam,PS5,Mac,Epic)",
+              "label": "Steam, PlayStation 5, Mac, Epic Games"
+            }
+          ],
+          "description": "Lege fest, von welchen Plattformen Spieler beitreten dürfen. Die Auswahl enthält sämtliche Kombinationen der fünf Plattformen aus der aktuellen nativen Standardkonfiguration."
+        },
         { "key": "bAllowEnhanceStat_Attack", "label": "Statuspunkte in Angriff", "group": "Charakter", "valueType": "boolean", "description": "Erlaubt das Verteilen von Statuspunkten auf Angriff." },
         { "key": "bAllowEnhanceStat_Health", "label": "Statuspunkte in Lebenspunkte", "group": "Charakter", "valueType": "boolean", "description": "Erlaubt das Verteilen von Statuspunkten auf Lebenspunkte." },
         { "key": "bAllowEnhanceStat_Stamina", "label": "Statuspunkte in Ausdauer", "group": "Charakter", "valueType": "boolean", "description": "Erlaubt das Verteilen von Statuspunkten auf Ausdauer." },
@@ -115,7 +247,20 @@
         { "key": "MonsterFarmActionSpeedRate", "label": "Weide-Produktionsgeschwindigkeit", "group": "Pals", "valueType": "number", "minimum": 0, "maximum": 10, "description": "Multiplikator für die Gegenstandsproduktion durch Pals auf der Weide." },
         { "key": "SupplyDropSpan", "label": "Meteoriten- und Versorgungskapsel-Intervall", "group": "Welt", "valueType": "number", "minimum": 1, "maximum": 100000, "description": "Zeit in Minuten zwischen Meteoriten- beziehungsweise Versorgungskapsel-Ereignissen." },
         { "key": "RespawnPenaltyDurationThreshold", "label": "Schwelle für Wiederbelebungsstrafe", "group": "Überleben", "valueType": "number", "minimum": 0, "maximum": 86400, "description": "Überlebenszeit in Sekunden, ab der beim nächsten Tod die Wiederbelebungsstrafe angewendet wird." },
-        { "key": "RespawnPenaltyTimeScale", "label": "Multiplikator Wiederbelebungsstrafe", "group": "Überleben", "valueType": "number", "minimum": 0, "maximum": 100, "description": "Multiplikator für die Wiederbelebungs-Wartezeit." }
+        { "key": "RespawnPenaltyTimeScale", "label": "Multiplikator Wiederbelebungsstrafe", "group": "Überleben", "valueType": "number", "minimum": 0, "maximum": 100, "description": "Multiplikator für die Wiederbelebungs-Wartezeit." },
+        { "key": "bEnablePlayerToPlayerDamage", "label": "Schaden zwischen Spielern", "group": "PvP", "valueType": "boolean", "description": "Aktiviert Schaden zwischen Spielern. Für PvP zusammen mit bIsPvP und bEnableDefenseOtherGuildPlayer erforderlich." },
+        { "key": "bEnableAimAssistPad", "label": "Zielhilfe für Controller", "group": "Kampf", "valueType": "boolean", "description": "Aktiviert die Zielhilfe bei Steuerung per Controller." },
+        { "key": "bInvisibleOtherGuildBaseCampAreaFX", "label": "Basisgrenzen anderer Gilden ausblenden", "group": "Bauen", "valueType": "boolean", "description": "Blendet die Grenzen fremder Basislager aus. Bei deaktivierter Option werden sie angezeigt." },
+        { "key": "PublicPort", "label": "Öffentlicher Port", "group": "Zugriff", "valueType": "integer", "description": "Extern bekanntgegebener Port für Community-Server. Er verändert den tatsächlichen Spielport nicht.", "minimum": 1, "maximum": 65535 },
+        { "key": "PublicIP", "label": "Öffentliche IP-Adresse", "group": "Zugriff", "valueType": "string", "quoted": true, "description": "IP-Adresse, die für die Anzeige als Community-Server extern bekanntgegeben wird. Leer lassen, wenn keine explizite Angabe erfolgen soll." },
+        { "key": "FishingDifficultyRate", "label": "Schwierigkeit beim Angeln", "group": "Ressourcen", "valueType": "number", "minimum": 0.1, "maximum": 1.0, "description": "Schwierigkeitsrate des Angelns. Zulässiger Bereich 0,1 bis 1,0." },
+        { "key": "DenyTechnologyList", "label": "Gesperrte Technologien", "group": "Bauen", "valueType": "string", "quoted": false, "description": "Liste gesperrter Technologien in Tupel-Syntax mit in Anführungszeichen gesetzten Technologie-IDs, z. B. (\"PALBOX\",\"RepairBench\"). Leer bedeutet keine Sperren." },
+        { "key": "bDisplayPvPItemNumOnWorldMap_BaseCamp", "label": "PvP-Gegenstandsanzahl der Basislager auf Weltkarte anzeigen", "group": "PvP", "valueType": "boolean", "description": "Zeigt die Anzahl der PvP-Spezialgegenstände in den Basislagern auf der Weltkarte." },
+        { "key": "bDisplayPvPItemNumOnWorldMap_Player", "label": "PvP-Gegenstandsanzahl der Spieler auf Weltkarte anzeigen", "group": "PvP", "valueType": "boolean", "description": "Zeigt Spielerpositionen und die Anzahl ihrer PvP-Spezialgegenstände auf der Weltkarte." },
+        { "key": "bAdditionalDropItemWhenPlayerKillingInPvPMode", "label": "Zusätzlicher Drop bei Spielertötung im PvP", "group": "PvP", "valueType": "boolean", "description": "Aktiviert einen zusätzlichen Gegenstandsdrop, wenn im PvP-Modus ein Spieler getötet wird." },
+        { "key": "AdditionalDropItemWhenPlayerKillingInPvPMode", "label": "Zusätzlicher Drop-Gegenstand im PvP", "group": "PvP", "valueType": "string", "quoted": true, "description": "Gegenstands-ID des zusätzlichen Drops, wenn im PvP-Modus ein Spieler getötet wird." },
+        { "key": "AdditionalDropItemNumWhenPlayerKillingInPvPMode", "label": "Anzahl zusätzlicher Drop-Gegenstände im PvP", "group": "PvP", "valueType": "integer", "minimum": 0, "description": "Anzahl des zusätzlichen Drop-Gegenstands, wenn im PvP-Modus ein Spieler getötet wird. Nicht negativ." },
+        { "key": "bAllowEnemyCampSpawnNearBaseCamp", "label": "Feindlager nahe Basislagern erlauben", "group": "Welt", "valueType": "boolean", "description": "Erlaubt das Erscheinen feindlicher Lager in der Nähe von Basislagern." }
       ]
     }
   ],

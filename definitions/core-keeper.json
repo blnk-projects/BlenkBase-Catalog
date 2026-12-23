@@ -1,19 +1,39 @@
 {
   "schemaVersion": 3, "id": "core-keeper", "displayName": "Core Keeper Dedicated Server", "summary": "Kooperativer Core-Keeper-Server mit editierbarer Weltkonfiguration.", "maturity": "beta", "tags": ["survival", "coop"],
-  "package": { "author": "blnk Base", "version": "1.1.0" },
-  "capabilities": ["install", "update", "start", "stop", "configure", "backup"], "artwork": { "storeAppId": 1621690 },
-  "adapters": { "installation": "steamcmd", "lifecycle": "generic-process", "configuration": "catalog-files", "health": "process-and-ports", "population": "none", "backup": "persistent-paths", "mods": "none" },
+  "package": { "author": "blnk Base", "version": "1.2.1" },
+  "capabilities": ["install", "update", "start", "stop", "configure", "backup", "player-query"], "artwork": { "storeAppId": 1621690 },
+  "adapters": { "installation": "steamcmd", "lifecycle": "windows-taskkill", "configuration": "catalog-files", "health": "process-and-ports", "population": "core-keeper-log", "backup": "persistent-paths", "mods": "none" },
   "installer": { "kind": "steamcmd", "appId": 1963720, "anonymous": true },
-  "process": { "executable": "CoreKeeperServer.exe", "workingDirectory": ".", "startupSettingsFile": "blenkbase-startup.json", "arguments": ["-batchmode", "-logfile", "CoreKeeperServer.log", "-datapath", "{{instance.root}}/data", "-world", "{{setting.WorldSlot}}", "-worldname", "{{setting.WorldName}}", "-worldseed", "{{setting.WorldSeed}}", "-maxplayers", "{{setting.MaxPlayers}}", "-gamemode", "{{setting.GameMode}}", "-season", "{{setting.Season}}", "-port", "{{port.game}}"], "conditionalArguments": [{ "setting": "Password", "omitValues": [""], "arguments": ["-password", "{{setting.Password}}"] }], "consoleLogFiles": ["CoreKeeperServer.log"], "stopCommand": "quit", "stopTimeoutSeconds": 45 },
+  "process": { "executable": "CoreKeeperServer.exe", "workingDirectory": ".", "startupSettingsFile": "blenkbase-startup.json", "arguments": ["-batchmode", "-logfile", "CoreKeeperServer.log", "-datapath", "{{instance.root}}/data", "-world", "{{setting.WorldSlot}}", "-worldname", "{{setting.WorldName}}", "-maxplayers", "{{setting.MaxPlayers}}", "-worldmode", "{{setting.GameMode}}"], "conditionalArguments": [
+    { "setting": "DirectConnections", "omitValues": ["false"], "arguments": ["-port", "{{port.game}}"] },
+    { "setting": "WorldSeed", "omitValues": [""], "arguments": ["-worldseed", "{{setting.WorldSeed}}"] },
+    { "setting": "HashedWorldSeed", "omitValues": [""], "arguments": ["-hashedworldseed", "{{setting.HashedWorldSeed}}"] },
+    { "setting": "Season", "omitValues": [""], "arguments": ["-season", "{{setting.Season}}"] },
+    { "setting": "Password", "omitValues": [""], "arguments": ["-password", "{{setting.Password}}"] },
+    { "setting": "GameId", "omitValues": [""], "arguments": ["-gameid", "{{setting.GameId}}"] },
+    { "setting": "BindIP", "omitValues": [""], "arguments": ["-ip", "{{setting.BindIP}}"] },
+    { "setting": "AllowedPlatform", "omitValues": [""], "arguments": ["-allowonlyplatform", "{{setting.AllowedPlatform}}"] },
+    { "setting": "GuestMode", "omitValues": [], "arguments": ["-guestmode", "{{setting.GuestMode}}"] },
+    { "setting": "ContentBundles", "omitValues": [""], "arguments": ["-activatecontent", "{{setting.ContentBundles}}"] },
+    { "setting": "ActivateAllContent", "omitValues": ["false"], "arguments": ["-activateallcontent"] }
+  ], "consoleLogFiles": ["CoreKeeperServer.log"], "stopTimeoutSeconds": 45 },
   "ports": [{ "key": "game", "protocol": "udp", "preferred": 27015 }],
   "configurationFiles": [{ "path": "blenkbase-startup.json", "label": "Server und Welt", "format": "json", "fields": [
     { "key": "WorldName", "label": "Weltname", "group": "Welt", "valueType": "string", "defaultValue": "BlenkBase", "description": "Anzeigename der Welt. Standard: BlenkBase." },
-    { "key": "WorldSlot", "label": "Welt-Slot", "group": "Welt", "valueType": "integer", "defaultValue": "0", "minimum": 0, "maximum": 99, "description": "Nummer des gespeicherten Weltslots. Standard: 0." },
-    { "key": "WorldSeed", "label": "Welt-Seed", "group": "Welt", "valueType": "integer", "defaultValue": "0", "minimum": 0, "maximum": 2147483647, "description": "Seed für eine neue Welt. 0 lässt den Server einen Seed wählen. Standard: 0." },
+    { "key": "WorldSlot", "label": "Welt-Slot", "group": "Welt", "valueType": "integer", "defaultValue": "0", "minimum": 0, "maximum": 29, "description": "Nummer des gespeicherten Weltslots. Standard: 0." },
+    { "key": "WorldSeed", "label": "Welt-Seed", "group": "Welt", "valueType": "string", "defaultValue": "", "description": "Beliebiger Text als Seed für eine neue Welt. Leer lässt den Server einen Seed wählen." },
+    { "key": "HashedWorldSeed", "label": "Numerischer Seed-Hash", "group": "Welt", "valueType": "string", "defaultValue": "", "description": "Optionaler numerischer Seed-Hash von 0 bis 4294967295. Wird verwendet, wenn der Welt-Seed leer ist." },
     { "key": "MaxPlayers", "label": "Maximale Spieler", "group": "Allgemein", "valueType": "integer", "defaultValue": "8", "minimum": 1, "maximum": 100, "description": "Maximale Zahl gleichzeitiger Spieler. Standard: 8." },
-    { "key": "Password", "label": "Serverkennwort", "group": "Sicherheit", "valueType": "string", "secret": true, "defaultValue": "", "description": "Optionales Kennwort zum Beitreten. Leer bedeutet kein Kennwort. Standard: leer." },
+    { "key": "Password", "label": "Serverkennwort", "group": "Sicherheit", "valueType": "string", "secret": true, "defaultValue": "", "description": "Kennwort für Direktverbindungen (maximal 28 Zeichen). Leer lässt das Spiel ein Kennwort generieren." },
     { "key": "GameMode", "label": "Spielmodus", "group": "Spielregeln", "valueType": "integer", "defaultValue": "0", "choices": [{ "value": "0", "label": "Normal" }, { "value": "1", "label": "Schwer" }, { "value": "2", "label": "Kreativ" }, { "value": "4", "label": "Gelegenheitsmodus" }], "description": "Regelsatz für neu erstellte Welten. Standard: Normal." },
-    { "key": "Season", "label": "Saison", "group": "Welt", "valueType": "integer", "defaultValue": "0", "choices": [{ "value": "0", "label": "Normal/Automatisch" }, { "value": "1", "label": "Ostern" }, { "value": "2", "label": "Halloween" }, { "value": "3", "label": "Weihnachten" }], "description": "Erzwingt eine saisonale Veranstaltung. Standard: Normal/Automatisch." }
+    { "key": "Season", "label": "Saison", "group": "Welt", "valueType": "integer", "defaultValue": "0", "choices": [{ "value": "0", "label": "Normal/Automatisch" }, { "value": "1", "label": "Ostern" }, { "value": "2", "label": "Halloween" }, { "value": "3", "label": "Weihnachten" }, { "value": "4", "label": "Valentinstag" }, { "value": "5", "label": "Jubiläum" }, { "value": "6", "label": "Kirschblüte" }, { "value": "7", "label": "Mond-Neujahr" }, { "value": "8", "label": "Keine Saison" }], "description": "Erzwingt eine saisonale Veranstaltung. Standard: Automatisch." },
+    { "key": "GuestMode", "label": "Gastmodus", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "false", "description": "Spieler ohne Administratorrechte können die Welt im Gastmodus nicht verändern." },
+    { "key": "GameId", "label": "Spiel-ID", "group": "Sicherheit", "valueType": "string", "secret": true, "defaultValue": "", "description": "Optionale Beitritts-ID mit 15–28 alphanumerischen Zeichen, ohne Y, y, x, 0 oder O. Die Spiel-ID gewährt Zugang zur Welt." },
+    { "key": "DirectConnections", "label": "Direktverbindungen und Crossplay", "group": "Netzwerk", "valueType": "boolean", "defaultValue": "true", "description": "Erlaubt Direktverbindungen über den zugewiesenen UDP-Port. Deaktiviert nutzt der Server das Steam-Relay." },
+    { "key": "BindIP", "label": "Lokale Bind-Adresse", "group": "Netzwerk", "valueType": "string", "defaultValue": "", "description": "Optionale lokale IP-Adresse für Direktverbindungen. Leer verwendet die Spielvorgabe." },
+    { "key": "AllowedPlatform", "label": "Zugelassene Plattform", "group": "Netzwerk", "valueType": "string", "defaultValue": "", "choices": [{"value":"","label":"Alle"},{"value":"Steam","label":"Steam"},{"value":"Epic","label":"Epic"},{"value":"Microsoft","label":"Microsoft"},{"value":"GOG","label":"GOG"}], "description": "Beschränkt bei Direktverbindungen den Beitritt auf die ausgewählte Plattform." },
+    { "key": "ContentBundles", "label": "Inhaltspakete aktivieren", "group": "Welt", "valueType": "string", "defaultValue": "", "description": "Kommagetrennte native Pakete: AbioticFactor, BiomeStatues, DaveTheDiver, GiantCicadaBossDungeon, GuaranteedOases, LegendaryScepterDungeon, MossBiomeDungeons, NatureBiomeCicadas. Die Aktivierung in der Welt ist dauerhaft." },
+    { "key": "ActivateAllContent", "label": "Alle Inhaltspakete aktivieren", "group": "Welt", "valueType": "boolean", "defaultValue": "false", "description": "Aktiviert dauerhaft alle verfügbaren Inhaltspakete in dieser Welt." }
   ]}],
   "persistentPaths": ["data"], "health": { "processRequired": true, "portKeys": ["game"] }
 }

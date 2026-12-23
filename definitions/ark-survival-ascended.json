@@ -4,7 +4,7 @@
   "displayName": "ARK: Survival Ascended",
   "package": {
     "author": "blnk Base",
-    "version": "1.3.1"
+    "version": "1.4.1"
   },
   "summary": "ARK: Survival Ascended mit Karten-, RCON- und Serverkonfiguration.",
   "maturity": "stable",
@@ -217,6 +217,11 @@
         "arguments": [
           "-MULTIHOME"
         ]
+      },
+      {
+        "setting": "CliMULTIHOMEAddress",
+        "omitValues": [""],
+        "arguments": ["-MULTIHOME={{setting.CliMULTIHOMEAddress}}"]
       },
       {
         "setting": "CliNoBattlEye",
@@ -1056,6 +1061,14 @@
           "valueType": "boolean",
           "defaultValue": "False",
           "description": "Schaltet den ASA-Startparameter -ForceIgnoreSingleplayerSpawnRangeCheck ein. Nur verwenden, wenn dessen Wirkung beabsichtigt ist."
+        },
+        {
+          "key": "CliMULTIHOMEAddress",
+          "label": "Multihome-Bindungsadresse",
+          "group": "Erweiterter Serverstart",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Konkrete lokale IPv4-Adresse für Multihome. Leer lässt den bisherigen Start unverändert."
         }
       ]
     },
@@ -2287,6 +2300,38 @@
           "valueType": "string",
           "description": "Legt Server-Begrüßungsnachricht fest. Technischer ASA-Schlüssel: Message.",
           "section": "MessageOfTheDay"
+        },
+        {
+          "key": "CustomDynamicConfigUrl",
+          "label": "URL für dynamische Konfiguration",
+          "group": "Weitere ASA-Einstellungen",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Adresse der extern bereitgestellten DynamicConfig-Datei. Nur bei aktivierter dynamischer Konfiguration verwenden."
+        },
+        {
+          "key": "StructureDamageMultiplier",
+          "label": "Bauwerksschaden",
+          "group": "Bauen",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Multiplikator für den von Bauwerken verursachten Schaden. Standard: 1,0."
+        },
+        {
+          "key": "AllowVariantDinoPacks",
+          "label": "Kreaturenvarianten im Rudel zulassen",
+          "group": "Kreaturen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Erlaubt unterschiedlichen Varianten derselben Kreaturenart, gemeinsam Rudel- und Gruppeneffekte auszulösen. Standard: Nein."
+        },
+        {
+          "key": "ClampItemStats",
+          "label": "Gegenstandswerte begrenzen",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Aktiviert die Begrenzung über ItemStatClamps in Game.ini. Versionsabhängig, die Wirkung in ASA muss bei Bedarf im Spiel geprüft werden. Standard: Nein."
         }
       ]
     },
@@ -3570,6 +3615,149 @@
           "valueType": "number",
           "defaultValue": "1.0",
           "description": "Legt Hexagon Cost Multiplikator als Zahlenwert fest. Technischer ASA-Schlüssel: HexagonCostMultiplier. Standard: 1.0."
+        },
+        {
+          "key": "bAllowUnclaimDinos",
+          "label": "Gezähmte Kreaturen freigeben",
+          "group": "Kreaturen",
+          "valueType": "boolean",
+          "defaultValue": "True",
+          "description": "Erlaubt das Freigeben gezähmter Kreaturen durch Spieler. Standard: Ja."
+        },
+        {
+          "key": "bPassiveDefensesDamageRiderlessDinos",
+          "label": "Passive Verteidigung gegen reiterlose Kreaturen",
+          "group": "Kreaturen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Erlaubt beispielsweise Stachelwänden, Kreaturen ohne Reiter zu beschädigen. Standard: Nein."
+        },
+        {
+          "key": "WildDinoTorporDrainMultiplier",
+          "label": "Benommenheitsabbau wilder Kreaturen",
+          "group": "Kreaturen",
+          "valueType": "number",
+          "defaultValue": "1.0",
+          "description": "Multiplikator für die Geschwindigkeit, mit der wilde Kreaturen Benommenheit verlieren. Standard: 1,0."
+        },
+        {
+          "key": "ConfigOverrideItemCraftingCosts",
+          "label": "Herstellungskosten überschreiben",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "string",
+          "multiline": true,
+          "repeatable": true,
+          "description": "Native Werte mit Gegenstandsklasse und benötigten Ressourcen. Jeder Listeneintrag wird als eigene INI-Zeile gespeichert."
+        },
+        {
+          "key": "ConfigOverrideItemMaxQuantity",
+          "label": "Stapelgrößen je Gegenstand überschreiben",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "string",
+          "multiline": true,
+          "repeatable": true,
+          "description": "Native Werte mit Gegenstandsklasse, Quantity und MaxItemQuantity. Jeder Listeneintrag wird als eigene INI-Zeile gespeichert."
+        },
+        {
+          "key": "ConfigOverrideNPCSpawnEntriesContainer",
+          "label": "Kreaturen-Spawncontainer überschreiben",
+          "group": "Kreaturen",
+          "valueType": "string",
+          "multiline": true,
+          "repeatable": true,
+          "description": "Native Werte mit Containerklasse, Spawn-Einträgen und Spawn-Limits. Jeder Listeneintrag wird als eigene INI-Zeile gespeichert."
+        },
+        {
+          "key": "ConfigOverrideSupplyCrateItems",
+          "label": "Inhalte von Beutekisten überschreiben",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "string",
+          "multiline": true,
+          "repeatable": true,
+          "description": "Native Werte mit Kistenklasse und ItemSets. Jeder Listeneintrag wird als eigene INI-Zeile gespeichert."
+        },
+        {
+          "key": "NPCReplacements",
+          "label": "Kreaturen ersetzen",
+          "group": "Kreaturen",
+          "valueType": "string",
+          "multiline": true,
+          "repeatable": true,
+          "description": "Native Werte mit FromClassName und ToClassName. Jeder Listeneintrag wird als eigene INI-Zeile gespeichert."
+        },
+        {
+          "key": "OverridePlayerLevelEngramPoints",
+          "label": "Engrammpunkte pro Spielerstufe",
+          "group": "Erfahrung und Engramme",
+          "valueType": "string",
+          "multiline": true,
+          "repeatable": true,
+          "description": "Eine Ganzzahl je Spielerstufe, beginnend mit Stufe 1, in aufsteigender Reihenfolge. Jeder Listeneintrag wird als eigene INI-Zeile gespeichert."
+        },
+        {
+          "key": "PreventTransferForClassNames",
+          "label": "Kreaturentransfers nach Klasse sperren",
+          "group": "Transfers",
+          "valueType": "string",
+          "multiline": true,
+          "repeatable": true,
+          "description": "Ein technischer Kreaturenklassenname in Anführungszeichen je Zeile. Jeder Listeneintrag wird als eigene INI-Zeile gespeichert."
+        },
+        {
+          "key": "ItemStatClamps[0]",
+          "label": "Wertbegrenzung: Allgemeine Qualität",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "integer",
+          "description": "Native Obergrenze für diesen Gegenstandswert. Erfordert ClampItemStats; Wirkung versionsabhängig."
+        },
+        {
+          "key": "ItemStatClamps[1]",
+          "label": "Wertbegrenzung: Rüstung",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "integer",
+          "description": "Native Obergrenze für diesen Gegenstandswert. Erfordert ClampItemStats; Wirkung versionsabhängig."
+        },
+        {
+          "key": "ItemStatClamps[2]",
+          "label": "Wertbegrenzung: Maximale Haltbarkeit",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "integer",
+          "description": "Native Obergrenze für diesen Gegenstandswert. Erfordert ClampItemStats; Wirkung versionsabhängig."
+        },
+        {
+          "key": "ItemStatClamps[3]",
+          "label": "Wertbegrenzung: Waffenschaden in Prozent",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "integer",
+          "description": "Native Obergrenze für diesen Gegenstandswert. Erfordert ClampItemStats; Wirkung versionsabhängig."
+        },
+        {
+          "key": "ItemStatClamps[4]",
+          "label": "Wertbegrenzung: Magazingröße",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "integer",
+          "description": "Native Obergrenze für diesen Gegenstandswert. Erfordert ClampItemStats; Wirkung versionsabhängig."
+        },
+        {
+          "key": "ItemStatClamps[5]",
+          "label": "Wertbegrenzung: Kälteisolierung",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "integer",
+          "description": "Native Obergrenze für diesen Gegenstandswert. Erfordert ClampItemStats; Wirkung versionsabhängig."
+        },
+        {
+          "key": "ItemStatClamps[6]",
+          "label": "Wertbegrenzung: Gewicht",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "integer",
+          "description": "Native Obergrenze für diesen Gegenstandswert. Erfordert ClampItemStats; Wirkung versionsabhängig."
+        },
+        {
+          "key": "ItemStatClamps[7]",
+          "label": "Wertbegrenzung: Hitzeisolierung",
+          "group": "Ressourcen und Gegenstände",
+          "valueType": "integer",
+          "description": "Native Obergrenze für diesen Gegenstandswert. Erfordert ClampItemStats; Wirkung versionsabhängig."
         }
       ]
     }

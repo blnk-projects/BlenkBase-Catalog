@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3, "id": "no-more-room-in-hell", "displayName": "No More Room in Hell Dedicated Server",
-  "package": { "author": "BLNK Labs", "version": "1.0.0", "homepage": "https://wiki.nomoreroominhell.com/Dedicated_Server_Setup" },
+  "package": { "author": "BLNK Labs", "version": "1.0.1", "homepage": "https://wiki.nomoreroominhell.com/Dedicated_Server_Setup" },
   "summary": "Kooperativer Source-Zombieserver mit Karte, Slots, Schwierigkeit, RCON, Download- und Sprachchatoptionen.",
   "maturity": "beta", "tags": ["horror", "coop", "source"], "capabilities": ["install", "update", "start", "stop", "configure", "backup", "player-query"],
-  "artwork": { "storeAppId": 224260 }, "adapters": { "installation": "steamcmd", "lifecycle": "stdin-command", "configuration": "catalog-files", "health": "process-and-ports", "population": "steam-a2s", "backup": "persistent-paths", "mods": "none" },
+  "artwork": { "storeAppId": 224260 }, "adapters": { "installation": "steamcmd", "lifecycle": "windows-console-quit", "configuration": "catalog-files", "health": "process-and-ports", "population": "steam-a2s", "backup": "persistent-paths", "mods": "none" },
   "installer": { "kind": "steamcmd", "appId": 317670, "anonymous": true, "branch": "public" },
   "process": { "executable": "srcds.exe", "workingDirectory": ".", "startupSettingsFile": "nmrih/cfg/blenkbase-startup.json", "arguments": ["-console", "-game", "nmrih", "-port", "{{port.game}}", "+maxplayers", "{{setting.MaxPlayers}}", "+map", "{{setting.Map}}", "+exec", "server.cfg"], "consoleLogFiles": ["nmrih/logs/*.log"], "stopCommand": "quit", "stopTimeoutSeconds": 30 },
   "ports": [{ "key": "game", "protocol": "udp", "preferred": 27015 }],

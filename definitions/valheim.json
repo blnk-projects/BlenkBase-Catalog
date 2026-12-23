@@ -1,12 +1,12 @@
 {
   "schemaVersion": 3, "id": "valheim", "displayName": "Valheim Dedicated Server", "summary": "Kooperativer Viking-Survival-Server mit editierbarer Welt- und Zugriffssteuerung.", "maturity": "stable", "tags": ["survival", "coop"],
-  "package": { "author": "blnk Base", "version": "1.1.0" },
+  "package": { "author": "blnk Base", "version": "1.2.1" },
   "capabilities": ["install", "update", "start", "stop", "configure", "backup", "player-query"], "artwork": { "storeAppId": 892970 },
-  "adapters": { "installation": "steamcmd", "lifecycle": "generic-process", "configuration": "catalog-files", "health": "process-and-ports", "population": "steam-a2s", "backup": "persistent-paths", "mods": "none" },
+  "adapters": { "installation": "steamcmd", "lifecycle": "windows-console-signal", "configuration": "catalog-files", "health": "process-and-ports", "population": "steam-a2s", "backup": "persistent-paths", "mods": "none" },
   "installer": { "kind": "steamcmd", "appId": 896660, "anonymous": true },
   "process": {
     "executable": "valheim_server.exe", "workingDirectory": ".", "startupSettingsFile": "blenkbase-startup.json",
-    "arguments": ["-nographics", "-batchmode", "-name", "{{setting.ServerName}}", "-port", "{{port.game}}", "-world", "{{setting.WorldName}}", "-password", "{{setting.Password}}", "-savedir", "{{instance.root}}/data", "-public", "{{setting.Public}}", "-saveinterval", "{{setting.SaveInterval}}", "-backups", "{{setting.Backups}}", "-backupshort", "{{setting.BackupShort}}", "-backuplong", "{{setting.BackupLong}}", "-instanceid", "{{setting.InstanceId}}", "{{setting.CrossplayArgument}}"],
+    "arguments": ["-nographics", "-batchmode", "-logFile", "{{instance.root}}/data/console.log", "-name", "{{setting.ServerName}}", "-port", "{{port.game}}", "-world", "{{setting.WorldName}}", "-password", "{{setting.Password}}", "-savedir", "{{instance.root}}/data", "-public", "{{setting.Public}}", "-saveinterval", "{{setting.SaveInterval}}", "-backups", "{{setting.Backups}}", "-backupshort", "{{setting.BackupShort}}", "-backuplong", "{{setting.BackupLong}}", "-instanceid", "{{setting.InstanceId}}", "{{setting.CrossplayArgument}}"],
     "conditionalArguments": [
       { "setting": "WorldPreset", "omitValues": [""], "arguments": ["-preset", "{{setting.WorldPreset}}"] },
       { "setting": "CombatModifier", "omitValues": [""], "arguments": ["-modifier", "combat", "{{setting.CombatModifier}}"] },
@@ -19,7 +19,7 @@
       { "setting": "PassiveMobsKey", "omitValues": [""], "arguments": ["-setkey", "{{setting.PassiveMobsKey}}"] },
       { "setting": "NoMapKey", "omitValues": [""], "arguments": ["-setkey", "{{setting.NoMapKey}}"] }
     ],
-    "consoleLogFiles": ["data/console.log"], "stopCommand": "shutdown", "stopTimeoutSeconds": 60
+    "consoleLogFiles": ["data/console.log"], "stopTimeoutSeconds": 60
   },
   "ports": [{ "key": "game", "protocol": "udp", "preferred": 2456 }, { "key": "query", "protocol": "udp", "preferred": 2457, "offsetFrom": "game", "offset": 1 }],
   "configurationFiles": [{ "path": "blenkbase-startup.json", "label": "Server und Welt", "format": "json", "fields": [
@@ -35,14 +35,26 @@
     { "key": "ResourceModifier", "label": "Ressourcenmenge", "group": "Weltregeln", "valueType": "string", "defaultValue": "", "choices": [{ "value": "", "label": "Nicht überschreiben" }, { "value": "muchless", "label": "Viel weniger" }, { "value": "less", "label": "Weniger" }, { "value": "more", "label": "Mehr" }, { "value": "muchmore", "label": "Viel mehr" }, { "value": "most", "label": "Maximum" }], "description": "Ändert die erhaltene Ressourcenmenge. Standard: nicht überschreiben." },
     { "key": "RaidModifier", "label": "Überfallhäufigkeit", "group": "Weltregeln", "valueType": "string", "defaultValue": "", "choices": [{ "value": "", "label": "Nicht überschreiben" }, { "value": "none", "label": "Keine" }, { "value": "muchless", "label": "Viel seltener" }, { "value": "less", "label": "Seltener" }, { "value": "more", "label": "Häufiger" }, { "value": "muchmore", "label": "Viel häufiger" }], "description": "Steuert die Häufigkeit gegnerischer Überfälle. Standard: nicht überschreiben." },
     { "key": "PortalModifier", "label": "Portalregeln", "group": "Weltregeln", "valueType": "string", "defaultValue": "", "choices": [{ "value": "", "label": "Nicht überschreiben" }, { "value": "casual", "label": "Entspannt" }, { "value": "hard", "label": "Schwer" }, { "value": "veryhard", "label": "Sehr schwer" }], "description": "Bestimmt, welche Gegenstände durch Portale transportiert werden dürfen. Standard: nicht überschreiben." },
-    { "key": "NoBuildCostKey", "label": "Bauen ohne Materialkosten", "group": "Sonderregeln", "valueType": "string", "defaultValue": "", "choices": [{ "value": "", "label": "Nein" }, { "value": "nobuildcost", "label": "Ja" }], "description": "Aktiviert Bauen und Herstellen ohne Materialkosten. Standard: Nein." },
-    { "key": "PlayerEventsKey", "label": "Spielerabhängige Ereignisse", "group": "Sonderregeln", "valueType": "string", "defaultValue": "", "choices": [{ "value": "", "label": "Nein" }, { "value": "playerevents", "label": "Ja" }], "description": "Ereignisse orientieren sich am Fortschritt der anwesenden Spieler. Standard: Nein." },
-    { "key": "PassiveMobsKey", "label": "Passive Gegner", "group": "Sonderregeln", "valueType": "string", "defaultValue": "", "choices": [{ "value": "", "label": "Nein" }, { "value": "passivemobs", "label": "Ja" }], "description": "Kreaturen greifen nicht von sich aus an. Standard: Nein." },
-    { "key": "NoMapKey", "label": "Karte deaktivieren", "group": "Sonderregeln", "valueType": "string", "defaultValue": "", "choices": [{ "value": "", "label": "Nein" }, { "value": "nomap", "label": "Ja" }], "description": "Deaktiviert die Weltkarte. Standard: Nein." },
+    { "key": "NoBuildCostKey", "label": "Bauen ohne Materialkosten", "group": "Sonderregeln", "valueType": "string", "defaultValue": "", "choices": [{ "value": "", "label": "Weltwert beibehalten" }, { "value": "nobuildcost", "label": "Aktivieren" }], "description": "Aktiviert Bauen und Herstellen ohne Materialkosten. Zum Zurücksetzen zuvor aktiver Sonderregeln ein gewünschtes Welt-Preset anwenden und weitere Modifikatoren erneut auswählen." },
+    { "key": "PlayerEventsKey", "label": "Spielerabhängige Ereignisse", "group": "Sonderregeln", "valueType": "string", "defaultValue": "", "choices": [{ "value": "", "label": "Weltwert beibehalten" }, { "value": "playerevents", "label": "Aktivieren" }], "description": "Ereignisse orientieren sich am Fortschritt der anwesenden Spieler. Ein leeres Feld belässt die Regel der bestehenden Welt. Zum Zurücksetzen ein Welt-Preset anwenden." },
+    { "key": "PassiveMobsKey", "label": "Passive Gegner", "group": "Sonderregeln", "valueType": "string", "defaultValue": "", "choices": [{ "value": "", "label": "Weltwert beibehalten" }, { "value": "passivemobs", "label": "Aktivieren" }], "description": "Kreaturen greifen nicht von sich aus an. Ein leeres Feld belässt die Regel der bestehenden Welt. Zum Zurücksetzen ein Welt-Preset anwenden." },
+    { "key": "NoMapKey", "label": "Karte deaktivieren", "group": "Sonderregeln", "valueType": "string", "defaultValue": "", "choices": [{ "value": "", "label": "Weltwert beibehalten" }, { "value": "nomap", "label": "Aktivieren" }], "description": "Deaktiviert die Weltkarte. Ein leeres Feld belässt die Regel der bestehenden Welt. Zum Zurücksetzen ein Welt-Preset anwenden." },
     { "key": "SaveInterval", "label": "Speicherintervall", "group": "Spielstand", "valueType": "integer", "defaultValue": "1800", "minimum": 60, "maximum": 7200, "description": "Sekunden zwischen Welt-Sicherungen. Valheim-Standard: 1800." },
     { "key": "Backups", "label": "Anzahl Welt-Backups", "group": "Spielstand", "valueType": "integer", "defaultValue": "4", "minimum": 1, "maximum": 50, "description": "Anzahl automatisch aufbewahrter Welt-Backups. Standard: 4." },
     { "key": "BackupShort", "label": "Kurzes Backup-Intervall", "group": "Spielstand", "valueType": "integer", "defaultValue": "7200", "minimum": 300, "maximum": 86400, "description": "Sekunden zwischen den häufigen Backups. Standard: 7200." },
     { "key": "BackupLong", "label": "Langes Backup-Intervall", "group": "Spielstand", "valueType": "integer", "defaultValue": "43200", "minimum": 3600, "maximum": 604800, "description": "Sekunden zwischen langfristigen Backups. Standard: 43200." }
-  ]}],
+  ]}, {
+    "path": "data/adminlist.txt", "label": "Administratoren", "format": "platform-id-list", "fields": [
+      { "key": "AdminPlatformIds", "label": "Plattform-Benutzer-IDs", "group": "Administration", "valueType": "string", "multiline": true, "defaultValue": "", "description": "Vergibt Administratorrechte im Spiel. Eine Plattform-Benutzer-ID pro Zeile, zum Beispiel Steam_76561198000000001. Groß- und Kleinschreibung beachten." }
+    ]
+  }, {
+    "path": "data/bannedlist.txt", "label": "Gesperrte Spieler", "format": "platform-id-list", "fields": [
+      { "key": "BannedPlatformIds", "label": "Plattform-Benutzer-IDs", "group": "Zugriff", "valueType": "string", "multiline": true, "defaultValue": "", "description": "Gesperrte Spieler dürfen nicht beitreten. Eine Plattform-Benutzer-ID pro Zeile." }
+    ]
+  }, {
+    "path": "data/permittedlist.txt", "label": "Erlaubte Spieler", "format": "platform-id-list", "fields": [
+      { "key": "PermittedPlatformIds", "label": "Plattform-Benutzer-IDs", "group": "Zugriff", "valueType": "string", "multiline": true, "defaultValue": "", "description": "Ist die Liste gefüllt, dürfen ausschließlich eingetragene Spieler beitreten. Leer lässt den Zugriff ohne diese zusätzliche Einschränkung zu." }
+    ]
+  }],
   "persistentPaths": ["data"], "health": { "processRequired": true, "portKeys": ["game", "query"] }
 }

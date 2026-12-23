@@ -4,7 +4,7 @@
   "displayName": "Garry's Mod Dedicated Server",
   "package": {
     "author": "BLNK Labs",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "homepage": "https://wiki.facepunch.com/gmod/Downloading_a_Dedicated_Server"
   },
   "summary": "Garry's-Mod-Server mit SteamCMD, Source-Konfiguration, Workshop-Sammlung und Spielerabfrage.",
@@ -14,7 +14,7 @@
   "artwork": { "storeAppId": 4000 },
   "adapters": {
     "installation": "steamcmd",
-    "lifecycle": "stdin-command",
+    "lifecycle": "windows-console-quit",
     "configuration": "catalog-files",
     "health": "process-and-ports",
     "population": "steam-a2s",

@@ -4,34 +4,74 @@
   "displayName": "Unturned Dedicated Server",
   "package": {
     "author": "BLNK Labs",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "homepage": "https://docs.smartlydressedgames.com/en/latest/servers/steamcmd.html"
   },
-  "summary": "Offizieller Unturned-Server mit SteamCMD, Workshop-Unterstützung und deutscher Grundkonfiguration.",
+  "summary": "Offizieller Unturned-Server mit vollständiger nativer Konfiguration, deutschen Einstellungen und Steam-Workshop-Unterstützung.",
   "maturity": "beta",
-  "tags": ["survival", "zombies", "workshop"],
-  "capabilities": ["install", "update", "start", "stop", "configure", "backup", "player-query", "mods"],
-  "artwork": { "storeAppId": 304930 },
+  "tags": [
+    "survival",
+    "zombies",
+    "workshop"
+  ],
+  "capabilities": [
+    "install",
+    "update",
+    "start",
+    "stop",
+    "configure",
+    "backup",
+    "player-query",
+    "mods"
+  ],
+  "artwork": {
+    "storeAppId": 304930
+  },
   "adapters": {
     "installation": "steamcmd",
-    "lifecycle": "stdin-command",
+    "lifecycle": "windows-console-shutdown",
     "configuration": "catalog-files",
     "health": "process-and-ports",
     "population": "steam-a2s",
     "backup": "persistent-paths",
     "mods": "steam-workshop"
   },
-  "installer": { "kind": "steamcmd", "appId": 1110390, "anonymous": true, "branch": "public" },
+  "installer": {
+    "kind": "steamcmd",
+    "appId": 1110390,
+    "anonymous": true,
+    "branch": "public"
+  },
   "process": {
     "executable": "Unturned.exe",
     "workingDirectory": ".",
-    "arguments": ["-batchmode", "-nographics", "+InternetServer/BlenkBase"],
-    "consoleLogFiles": ["Servers/BlenkBase/Logs/*.log"],
+    "arguments": [
+      "-batchmode",
+      "-nographics",
+      "{{setting.OfflineFlag}}",
+      "{{setting.LogConfigFlag}}",
+      "+{{setting.NetworkMode}}/BlenkBase"
+    ],
+    "consoleLogFiles": [
+      "Logs/Server_BlenkBase.log"
+    ],
     "stopCommand": "shutdown",
-    "stopTimeoutSeconds": 45
+    "stopTimeoutSeconds": 45,
+    "startupSettingsFile": "blenkbase-unturned-startup.json"
   },
   "ports": [
-    { "key": "game", "protocol": "udp", "preferred": 27015 }
+    {
+      "key": "game",
+      "protocol": "udp",
+      "preferred": 27015
+    },
+    {
+      "key": "gameTransport",
+      "offset": 1,
+      "protocol": "udp",
+      "preferred": 27016,
+      "offsetFrom": "game"
+    }
   ],
   "configurationFiles": [
     {
@@ -67,14 +107,14 @@
         },
         {
           "key": "Port",
-          "label": "Spielport",
+          "label": "Basis- und Abfrageport",
           "group": "Netzwerk",
           "valueType": "integer",
           "minimum": 1,
           "maximum": 65535,
           "portKey": "game",
           "defaultValue": "27015",
-          "description": "Wird von der automatischen Portverwaltung gesetzt. Standard: 27015/UDP."
+          "description": "UDP-Abfrageport; der Spielverkehr verwendet den direkt folgenden UDP-Port. Beide Ports werden von Base gemeinsam reserviert."
         },
         {
           "key": "Mode",
@@ -83,9 +123,18 @@
           "valueType": "string",
           "defaultValue": "Normal",
           "choices": [
-            { "value": "Easy", "label": "Einfach" },
-            { "value": "Normal", "label": "Normal" },
-            { "value": "Hard", "label": "Schwer" }
+            {
+              "value": "Easy",
+              "label": "Einfach"
+            },
+            {
+              "value": "Normal",
+              "label": "Normal"
+            },
+            {
+              "value": "Hard",
+              "label": "Schwer"
+            }
           ],
           "description": "Grundlegender Schwierigkeitsgrad. Standard: Normal."
         },
@@ -96,10 +145,22 @@
           "valueType": "string",
           "defaultValue": "Both",
           "choices": [
-            { "value": "First", "label": "Nur Ego-Perspektive" },
-            { "value": "Third", "label": "Nur Drittperson" },
-            { "value": "Both", "label": "Beides" },
-            { "value": "Vehicle", "label": "Drittperson nur in Fahrzeugen" }
+            {
+              "value": "First",
+              "label": "Nur Ego-Perspektive"
+            },
+            {
+              "value": "Third",
+              "label": "Nur Drittperson"
+            },
+            {
+              "value": "Both",
+              "label": "Beides"
+            },
+            {
+              "value": "Vehicle",
+              "label": "Drittperson nur in Fahrzeugen"
+            }
           ],
           "description": "Erlaubte Kameraperspektive. Standard: Beides."
         },
@@ -111,20 +172,2894 @@
           "secret": true,
           "description": "Optionales Kennwort. Leer bedeutet: öffentlich zugänglich."
         },
-        { "key": "Owner", "label": "Serverbesitzer (Steam64-ID)", "group": "Administration", "valueType": "string", "defaultValue": "0", "description": "Steam64-ID des Serverbesitzers. 0 bedeutet: nicht gesetzt." },
-        { "key": "Welcome", "label": "Willkommensnachricht", "group": "Kommunikation", "valueType": "string", "defaultValue": "Willkommen auf dem blnk - Base Server!", "description": "Nachricht, die Spielern beim Beitritt angezeigt wird." },
-        { "key": "Queue_Size", "label": "Warteschlangengröße", "group": "Spieler", "valueType": "integer", "defaultValue": "8", "minimum": 0, "maximum": 1000, "description": "Maximale Zahl wartender Spieler. Standard: 8." },
-        { "key": "Timeout", "label": "Verbindungs-Timeout (Sekunden)", "group": "Netzwerk", "valueType": "integer", "defaultValue": "600", "minimum": 30, "maximum": 3600, "description": "Zeit bis eine nicht mehr reagierende Verbindung getrennt wird. Standard: 600 Sekunden." },
-        { "key": "Max_Ping", "label": "Maximaler Ping", "group": "Netzwerk", "valueType": "integer", "defaultValue": "750", "minimum": 0, "maximum": 5000, "description": "Spieler über diesem Ping werden getrennt. 0 deaktiviert die Grenze. Standard: 750 ms." },
-        { "key": "Cheats", "label": "Cheats und Adminbefehle", "group": "Administration", "valueType": "string", "defaultValue": "Disabled", "choices": [{ "value": "Disabled", "label": "Nein" }, { "value": "Enabled", "label": "Ja" }], "description": "Aktiviert Cheat- und erweiterte Adminbefehle. Standard: Nein." },
-        { "key": "VAC_Secure", "label": "Valve Anti-Cheat", "group": "Sicherheit", "valueType": "string", "defaultValue": "Enabled", "choices": [{ "value": "Enabled", "label": "Ja" }, { "value": "Disabled", "label": "Nein" }], "description": "Aktiviert VAC. Standard und Empfehlung: Ja." },
-        { "key": "BattlEye_Secure", "label": "BattlEye", "group": "Sicherheit", "valueType": "string", "defaultValue": "Enabled", "choices": [{ "value": "Enabled", "label": "Ja" }, { "value": "Disabled", "label": "Nein" }], "description": "Aktiviert BattlEye. Standard und Empfehlung: Ja." },
-        { "key": "Hide_Admins", "label": "Administratoren verbergen", "group": "Datenschutz", "valueType": "string", "defaultValue": "Disabled", "choices": [{ "value": "Enabled", "label": "Ja" }, { "value": "Disabled", "label": "Nein" }], "description": "Verbirgt Administratorstatus in der Spielerliste. Standard: Nein." },
-        { "key": "Cycle", "label": "Tageszyklus", "group": "Welt", "valueType": "string", "defaultValue": "3600", "description": "Dauer bzw. Zykluswert für Tag und Nacht gemäß Unturned-Serverlogik. Standard: 3600." },
-        { "key": "Loadout", "label": "Startausrüstung", "group": "Spieler", "valueType": "string", "defaultValue": "", "description": "Optionale Loadout-Angabe im offiziellen Unturned-Format. Standard: leer." }
+        {
+          "key": "Owner",
+          "label": "Serverbesitzer (Steam64-ID)",
+          "group": "Administration",
+          "valueType": "string",
+          "defaultValue": "0",
+          "description": "Steam64-ID des Serverbesitzers. 0 bedeutet: nicht gesetzt."
+        },
+        {
+          "key": "Welcome",
+          "label": "Willkommensnachricht",
+          "group": "Kommunikation",
+          "valueType": "string",
+          "defaultValue": "Willkommen auf dem blnk - Base Server!",
+          "description": "Nachricht, die Spielern beim Beitritt angezeigt wird."
+        },
+        {
+          "key": "Queue_Size",
+          "label": "Warteschlangengröße",
+          "group": "Spieler",
+          "valueType": "integer",
+          "defaultValue": "8",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Maximale Zahl wartender Spieler. Standard: 8."
+        },
+        {
+          "key": "Cheats",
+          "label": "Cheats und Adminbefehle",
+          "group": "Administration",
+          "valueType": "boolean",
+          "defaultValue": "false",
+          "description": "Aktiviert Cheat- und erweiterte Adminbefehle. Standard: Nein."
+        },
+        {
+          "key": "Hide_Admins",
+          "label": "Administratoren verbergen",
+          "group": "Datenschutz",
+          "valueType": "boolean",
+          "defaultValue": "false",
+          "description": "Verbirgt Administratorstatus in der Spielerliste. Standard: Nein."
+        },
+        {
+          "key": "Cycle",
+          "label": "Tageszyklus",
+          "group": "Welt",
+          "valueType": "integer",
+          "defaultValue": "3600",
+          "description": "Länge eines vollständigen Tag-Nacht-Zyklus in Sekunden.",
+          "minimum": 1
+        },
+        {
+          "key": "Loadout",
+          "label": "Startausrüstung",
+          "group": "Spieler",
+          "valueType": "string",
+          "defaultValue": "",
+          "description": "Optionale Loadout-Angabe im offiziellen Unturned-Format. Standard: leer."
+        },
+        {
+          "key": "PvE",
+          "label": "PvE aktivieren",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "defaultValue": "false",
+          "description": "Deaktiviert Kämpfe zwischen Spielern."
+        },
+        {
+          "key": "Whitelisted",
+          "label": "Nur zugelassene Spieler",
+          "group": "Zugriff",
+          "valueType": "boolean",
+          "defaultValue": "false",
+          "description": "Erlaubt ausschließlich berechtigten Spielern den Beitritt."
+        },
+        {
+          "key": "Gold",
+          "label": "Nur Gold-Mitglieder",
+          "group": "Zugriff",
+          "valueType": "boolean",
+          "defaultValue": "false",
+          "description": "Beschränkt den Zutritt auf Spieler mit Gold-Mitgliedschaft."
+        },
+        {
+          "key": "Filter",
+          "label": "Spielernamen filtern",
+          "group": "Zugriff",
+          "valueType": "boolean",
+          "defaultValue": "false",
+          "description": "Filtert Spielernamen, die nicht aus englischen Buchstaben und Zahlen bestehen."
+        },
+        {
+          "key": "Sync",
+          "label": "Spielstände synchronisieren",
+          "group": "Spielstand",
+          "valueType": "boolean",
+          "defaultValue": "false",
+          "description": "Erlaubt Spielern, gespeicherte Daten zwischen deinen Servern zu teilen."
+        },
+        {
+          "key": "Bind",
+          "label": "Lokale Bind-Adresse",
+          "group": "Netzwerk",
+          "valueType": "string",
+          "description": "Optionale lokale IP-Adresse, an die sich der Spielserver bindet."
+        },
+        {
+          "key": "GameMode",
+          "label": "Spielmodus-Klasse",
+          "group": "Welt",
+          "valueType": "string",
+          "description": "Optionaler interner Klassenname eines Spielmodus. Bei leerem Wert verwendet das Spiel den vorgesehenen Modus."
+        }
+      ]
+    },
+    {
+      "path": "Servers/BlenkBase/Config.txt",
+      "label": "Spielregeln und Serverkonfiguration",
+      "format": "unturned-config",
+      "fields": [
+        {
+          "key": "Browser.Icon",
+          "label": "Symbol-URL",
+          "group": "Serverbrowser",
+          "valueType": "string",
+          "description": "URL eines 64x64-Bildes, das oben links im Server-Lobbymenü angezeigt wird."
+        },
+        {
+          "key": "Browser.Thumbnail",
+          "label": "Vorschaubild-URL",
+          "group": "Serverbrowser",
+          "valueType": "string",
+          "description": "URL eines 32x32-Bildes, das in der Serverliste angezeigt wird."
+        },
+        {
+          "key": "Browser.Desc_Hint",
+          "label": "Kurzbeschreibung (Lobby)",
+          "group": "Serverbrowser",
+          "valueType": "string",
+          "description": "Kurze Beschreibung unter dem Servernamen im Server-Lobbymenü."
+        },
+        {
+          "key": "Browser.Desc_Full",
+          "label": "Ausführliche Beschreibung",
+          "group": "Serverbrowser",
+          "valueType": "string",
+          "description": "Lange Beschreibung unten rechts im Server-Lobbymenü."
+        },
+        {
+          "key": "Browser.Desc_Server_List",
+          "label": "Kurzbeschreibung (Serverliste)",
+          "group": "Serverbrowser",
+          "valueType": "string",
+          "description": "Kurze Beschreibung unter dem Servernamen in der Serverliste."
+        },
+        {
+          "key": "Browser.Login_Token",
+          "label": "Steam-Server-Anmeldetoken",
+          "group": "Serverbrowser",
+          "valueType": "string",
+          "description": "Optionales Game Server Login Token für die Anmeldung eines Servers bei Steam. Der gespeicherte Wert wird verdeckt.",
+          "secret": true
+        },
+        {
+          "key": "Browser.BookmarkHost",
+          "label": "Lesezeichen-Host",
+          "group": "Serverbrowser",
+          "valueType": "string",
+          "description": "IP-Adresse, DNS-Name oder Webadresse (für eine GET-Anfrage), die für den Server beworben wird."
+        },
+        {
+          "key": "Browser.Is_Using_Anycast_Proxy",
+          "label": "Anycast-Proxy verwendet",
+          "group": "Serverbrowser",
+          "valueType": "boolean",
+          "description": "Wenn aktiviert, warnt die Server-Lobby, dass der Ping im Spiel höher sein kann als angezeigt.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Browser.Monetization",
+          "label": "Monetarisierung",
+          "group": "Serverbrowser",
+          "valueType": "string",
+          "description": "Wie der Server monetarisiert wird (falls überhaupt).",
+          "defaultValue": "Unspecified",
+          "choices": [
+            {
+              "value": "Unspecified",
+              "label": "Nicht angegeben"
+            },
+            {
+              "value": "Any",
+              "label": "Beliebig"
+            },
+            {
+              "value": "None",
+              "label": "Keine"
+            },
+            {
+              "value": "NonGameplay",
+              "label": "Ohne Spielvorteile"
+            },
+            {
+              "value": "Monetized",
+              "label": "Monetarisiert"
+            }
+          ]
+        },
+        {
+          "key": "Browser.Links",
+          "label": "Links",
+          "group": "Serverbrowser",
+          "valueType": "string",
+          "description": "Schaltflächen im Serverbrowser. Native Liste in eckigen Klammern; pro Eintrag ein Block mit Message und URL.",
+          "multiline": true
+        },
+        {
+          "key": "Server.VAC_Secure",
+          "label": "VAC aktiviert",
+          "group": "Serverbetrieb",
+          "valueType": "boolean",
+          "description": "Ob Valve Anti-Cheat aktiviert wird.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Server.Max_Ping_Milliseconds",
+          "label": "Maximaler Ping (ms)",
+          "group": "Serverbetrieb",
+          "valueType": "integer",
+          "description": "Spieler mit einem höheren Ping als diesem Wert werden gekickt.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "750"
+        },
+        {
+          "key": "Server.Timeout_Queue_Seconds",
+          "label": "Warteschlangen-Timeout (s)",
+          "group": "Serverbetrieb",
+          "valueType": "number",
+          "description": "Zeitlimit in Sekunden für Spieler in der Warteschlange vor dem Beitritt, von denen keine Nachricht mehr empfangen wurde.",
+          "defaultValue": "15"
+        },
+        {
+          "key": "Server.Timeout_Game_Seconds",
+          "label": "Spiel-Timeout (s)",
+          "group": "Serverbetrieb",
+          "valueType": "number",
+          "description": "Zeitlimit in Sekunden für Spieler auf dem Server, von denen keine Nachricht mehr empfangen wurde.",
+          "defaultValue": "30"
+        },
+        {
+          "key": "Server.Max_Packets_Per_Second",
+          "label": "Max. Pakete pro Sekunde",
+          "group": "Serverbetrieb",
+          "valueType": "number",
+          "description": "Maximale Anzahl Pakete pro Sekunde (laut Name; keine Beschreibung vorhanden).",
+          "defaultValue": "0"
+        },
+        {
+          "key": "Server.Join_Rate_Limit_Window_Seconds",
+          "label": "Beitritts-Ratenlimit-Fenster (s)",
+          "group": "Serverbetrieb",
+          "valueType": "number",
+          "description": "Zeitfenster in Sekunden für das Ratenlimit, wenn Verbindungsbereit-Nachrichten mehr als zweimal vom selben Client empfangen werden.",
+          "defaultValue": "40"
+        },
+        {
+          "key": "Server.Bad_Packet_Rate_Limit_Window_Seconds",
+          "label": "Fehlerpaket-Ratenlimit-Fenster (s)",
+          "group": "Serverbetrieb",
+          "valueType": "number",
+          "description": "Zeitfenster in Sekunden, in dem fehlerhafte (möglicherweise legitime) Pakete gegen den Schwellenwert gezählt werden.",
+          "defaultValue": "2.5"
+        },
+        {
+          "key": "Server.Bad_Packet_Rate_Limit_Threshold",
+          "label": "Fehlerpaket-Schwellenwert",
+          "group": "Serverbetrieb",
+          "valueType": "integer",
+          "description": "Anzahl fehlerhafter (möglicherweise legitimer) Pakete innerhalb des Zeitfensters, ab deren Überschreitung das Ratenlimit greift.",
+          "minimum": -2147483648,
+          "maximum": 2147483647,
+          "defaultValue": "10"
+        },
+        {
+          "key": "Server.Rate_Limit_Kick_Threshold",
+          "label": "Ratenlimit-Kick-Schwellenwert",
+          "group": "Serverbetrieb",
+          "valueType": "integer",
+          "description": "Anzahl Aufrufe einer ratenbegrenzten Methode innerhalb des Abklingzeitfensters, ab der gekickt wird.",
+          "minimum": -2147483648,
+          "maximum": 2147483647,
+          "defaultValue": "10"
+        },
+        {
+          "key": "Server.Max_Clients_With_Same_IP_Address",
+          "label": "Max. Clients pro IP-Adresse",
+          "group": "Serverbetrieb",
+          "valueType": "integer",
+          "description": "Nur wirksam, wenn Fake IP deaktiviert ist. Begrenzt die Anzahl der Clients mit derselben IP-Adresse beim Verbinden.",
+          "minimum": -2147483648,
+          "maximum": 2147483647,
+          "defaultValue": "64"
+        },
+        {
+          "key": "Server.Max_Clients_With_Same_IP_Address_Log_Warnings",
+          "label": "IP-Limit-Ablehnungen protokollieren",
+          "group": "Serverbetrieb",
+          "valueType": "boolean",
+          "description": "Ob Ablehnungen durch Max_Clients_With_Same_IP_Address in der Befehlsausgabe protokolliert werden.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Server.Fake_Lag_Threshold_Seconds",
+          "label": "Fake-Lag-Schwelle (s)",
+          "group": "Serverbetrieb",
+          "valueType": "number",
+          "description": "Schwellenwert in Sekunden für die Fake-Lag-Erkennung; normalerweise empfängt der Server mehrere Eingabepakete pro Sekunde.",
+          "defaultValue": "3"
+        },
+        {
+          "key": "Server.Fake_Lag_Log_Warnings",
+          "label": "Fake-Lag-Warnungen protokollieren",
+          "group": "Serverbetrieb",
+          "valueType": "boolean",
+          "description": "Ob die Fake-Lag-Erkennung in der Befehlsausgabe protokolliert. Fehlalarme sind möglich.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Server.Fake_Lag_Damage_Penalty_Multiplier",
+          "label": "Fake-Lag-Schadensmultiplikator",
+          "group": "Serverbetrieb",
+          "valueType": "number",
+          "description": "PvP-Schadensmultiplikator während einer Fake-Lag-Strafe.",
+          "defaultValue": "0.1"
+        },
+        {
+          "key": "Server.Enable_Kick_Input_Spam",
+          "label": "Kick bei Eingabe-Spam",
+          "group": "Serverbetrieb",
+          "valueType": "boolean",
+          "description": "Ob Spieler gekickt werden, wenn gehäufte Aufrufe von askInput erkannt werden.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Server.Enable_Kick_Input_Timeout",
+          "label": "Kick bei Eingabe-Timeout",
+          "group": "Serverbetrieb",
+          "valueType": "boolean",
+          "description": "Ob Spieler gekickt werden, wenn sie lange keine Eingaben senden.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Server.Enable_Scheduled_Shutdown",
+          "label": "Geplantes Herunterfahren",
+          "group": "Serverbetrieb",
+          "valueType": "boolean",
+          "description": "Ob der Server zu einer konfigurierten Zeit automatisch herunterfährt.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Server.Scheduled_Shutdown_Time",
+          "label": "Zeitpunkt für geplantes Herunterfahren",
+          "group": "Serverbetrieb",
+          "valueType": "string",
+          "description": "Wann der Server herunterfährt, wenn Enable_Scheduled_Shutdown aktiviert ist.",
+          "defaultValue": "1:30 am"
+        },
+        {
+          "key": "Server.Scheduled_Shutdown_Warnings",
+          "label": "Warnungen vor geplantem Herunterfahren",
+          "group": "Serverbetrieb",
+          "valueType": "string",
+          "description": "Warnungen „Herunterfahren wegen geplanter Wartung“ in diesen Intervallen senden. Native Liste in eckigen Klammern mit jeweils einer Stunden:Minuten:Sekunden-Angabe pro Zeile.",
+          "multiline": true
+        },
+        {
+          "key": "Server.Enable_Update_Shutdown",
+          "label": "Herunterfahren bei Update",
+          "group": "Serverbetrieb",
+          "valueType": "boolean",
+          "description": "Ob der Server automatisch herunterfährt, wenn eine neue Version erkannt wird.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Server.Update_Steam_Beta_Name",
+          "label": "Steam-Beta-Zweig für Updates",
+          "group": "Serverbetrieb",
+          "valueType": "string",
+          "description": "Wenn Enable_Update_Shutdown aktiviert ist, wird dieser Steam-Zweig auf Updates geprüft.",
+          "defaultValue": "public"
+        },
+        {
+          "key": "Server.Update_Shutdown_Warnings",
+          "label": "Warnungen vor Update-Herunterfahren",
+          "group": "Serverbetrieb",
+          "valueType": "string",
+          "description": "Warnungen „Herunterfahren wegen Update“ in diesen Intervallen senden. Native Liste in eckigen Klammern mit jeweils einer Stunden:Minuten:Sekunden-Angabe pro Zeile.",
+          "multiline": true
+        },
+        {
+          "key": "Server.Chat_Always_Use_Rich_Text",
+          "label": "Chat immer mit Rich Text",
+          "group": "Serverbetrieb",
+          "valueType": "boolean",
+          "description": "Ob Standard-Textchatnachrichten immer Rich Text verwenden.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Server.Validate_EconInfo_Hash",
+          "label": "EconInfo-Hash prüfen",
+          "group": "Serverbetrieb",
+          "valueType": "boolean",
+          "description": "Ob der Server den Hash von EconInfo.json prüft.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Server.Use_FakeIP",
+          "label": "Fake IP verwenden",
+          "group": "Serverbetrieb",
+          "valueType": "boolean",
+          "description": "Ob Fake IP verwendet wird; siehe offizielle Dokumentation von Smartly Dressed Games.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Server.Reset_Vehicles_Outside_Horizontal_Distance",
+          "label": "Fahrzeug-Reset-Distanz (horizontal)",
+          "group": "Serverbetrieb",
+          "valueType": "number",
+          "description": "Wenn größer als null, werden Fahrzeuge mit XZ-Position außerhalb dieses Schwellenwerts zurückgesetzt.",
+          "defaultValue": "40000"
+        },
+        {
+          "key": "Server.BattlEye_Secure",
+          "label": "BattlEye aktiviert",
+          "group": "Serverbetrieb",
+          "valueType": "boolean",
+          "description": "Ob BattlEye Anti-Cheat aktiviert wird.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "UnityEvents.Allow_Server_Messages",
+          "label": "Server-Nachrichten erlauben",
+          "group": "Ereignisse und Befehle",
+          "valueType": "boolean",
+          "description": "Ob ServerTextChatMessenger Nachrichten senden darf.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "UnityEvents.Allow_Server_Commands",
+          "label": "Server-Befehle erlauben",
+          "group": "Ereignisse und Befehle",
+          "valueType": "boolean",
+          "description": "Ob ServerTextChatMessenger Befehle ausführen darf.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "UnityEvents.Allow_Client_Messages",
+          "label": "Client-Nachrichten erlauben",
+          "group": "Ereignisse und Befehle",
+          "valueType": "boolean",
+          "description": "Ob ClientTextChatMessenger Nachrichten senden darf.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "UnityEvents.Allow_Client_Commands",
+          "label": "Client-Befehle erlauben",
+          "group": "Ereignisse und Befehle",
+          "valueType": "boolean",
+          "description": "Ob ClientTextChatMessenger Befehle ausführen darf.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Items.Spawn_Chance",
+          "label": "Item-Spawn-Anteil",
+          "group": "Gegenstände",
+          "valueType": "number",
+          "description": "Anteil [0 bis 1] der zu verwendenden Item-Spawns.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "0.35",
+            "Normal": "0.35",
+            "Hard": "0.15"
+          }
+        },
+        {
+          "key": "Items.Despawn_Dropped_Time",
+          "label": "Despawn-Zeit abgelegter Items",
+          "group": "Gegenstände",
+          "valueType": "number",
+          "description": "Zeit in Sekunden, bis ein von einem Spieler fallengelassenes Item entfernt wird.",
+          "defaultValue": "600"
+        },
+        {
+          "key": "Items.Despawn_Natural_Time",
+          "label": "Despawn-Zeit gespawnter Items",
+          "group": "Gegenstände",
+          "valueType": "number",
+          "description": "Zeit in Sekunden, bis ein natürlich gespawntes Item entfernt wird.",
+          "defaultValue": "900"
+        },
+        {
+          "key": "Items.Respawn_Time",
+          "label": "Item-Respawn-Zeit",
+          "group": "Gegenstände",
+          "valueType": "number",
+          "description": "Wartezeit für das Nachspawnen von Items, wenn weniger als die Zielanzahl an Items vorhanden ist.",
+          "modeDefaults": {
+            "Easy": "50",
+            "Normal": "100",
+            "Hard": "150"
+          }
+        },
+        {
+          "key": "Items.Quality_Full_Chance",
+          "label": "Chance auf volle Qualität",
+          "group": "Gegenstände",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit [0 bis 1], dass ein Item mit maximaler Qualität spawnt.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "0.1",
+            "Normal": "0.1",
+            "Hard": "0.01"
+          }
+        },
+        {
+          "key": "Items.Quality_Multiplier",
+          "label": "Qualitätsmultiplikator",
+          "group": "Gegenstände",
+          "valueType": "number",
+          "description": "Spawnt ein Item nicht mit maximaler Qualität, wird die zufällige Qualität mit diesem Faktor skaliert.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Items.Gun_Bullets_Full_Chance",
+          "label": "Chance auf volle Waffenmunition",
+          "group": "Gegenstände",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit [0 bis 1], dass eine Schusswaffe mit voller Munition spawnt.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "0.1",
+            "Normal": "0.05",
+            "Hard": "0.025"
+          }
+        },
+        {
+          "key": "Items.Gun_Bullets_Multiplier",
+          "label": "Multiplikator Waffenmunition",
+          "group": "Gegenstände",
+          "valueType": "number",
+          "description": "Spawnt eine Schusswaffe nicht mit voller Munition, wird die zufällige Menge mit diesem Faktor skaliert.",
+          "modeDefaults": {
+            "Easy": "1",
+            "Normal": "0.25",
+            "Hard": "0.1"
+          }
+        },
+        {
+          "key": "Items.Magazine_Bullets_Full_Chance",
+          "label": "Chance auf volle Magazine",
+          "group": "Gegenstände",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit [0 bis 1], dass Magazine mit voller Munition spawnen.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "0.1",
+            "Normal": "0.05",
+            "Hard": "0.025"
+          }
+        },
+        {
+          "key": "Items.Magazine_Bullets_Multiplier",
+          "label": "Multiplikator Magazinmunition",
+          "group": "Gegenstände",
+          "valueType": "number",
+          "description": "Spawnt ein Magazin nicht mit voller Munition, wird die zufällige Menge mit diesem Faktor skaliert.",
+          "modeDefaults": {
+            "Easy": "1",
+            "Normal": "0.5",
+            "Hard": "0.25"
+          }
+        },
+        {
+          "key": "Items.Crate_Bullets_Full_Chance",
+          "label": "Chance auf volle Nicht-Magazine",
+          "group": "Gegenstände",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit [0 bis 1], dass Nicht-Magazine mit voller Menge spawnen.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "0.1",
+            "Normal": "0.05",
+            "Hard": "0.025"
+          }
+        },
+        {
+          "key": "Items.Crate_Bullets_Multiplier",
+          "label": "Multiplikator Nicht-Magazine",
+          "group": "Gegenstände",
+          "valueType": "number",
+          "description": "Spawnt ein Nicht-Magazin nicht mit voller Menge, wird die zufällige Menge mit diesem Faktor skaliert.",
+          "modeDefaults": {
+            "Easy": "1",
+            "Normal": "1",
+            "Hard": "0.75"
+          }
+        },
+        {
+          "key": "Items.Has_Durability",
+          "label": "Item-Haltbarkeit",
+          "group": "Gegenstände",
+          "valueType": "boolean",
+          "description": "Ursprüngliche Option zum Deaktivieren der Item-Qualität. Bei false spawnen Items mit 100 % Qualität.",
+          "modeDefaults": {
+            "Easy": "false",
+            "Normal": "true",
+            "Hard": "true"
+          }
+        },
+        {
+          "key": "Items.Food_Spawns_At_Full_Quality",
+          "label": "Nahrung mit voller Qualität",
+          "group": "Gegenstände",
+          "valueType": "boolean",
+          "description": "Nahrungsspezifischer Ersatz für Has_Durability. Bei true spawnt Nahrung mit 100 % Qualität.",
+          "modeDefaults": {
+            "Easy": "true",
+            "Normal": "false",
+            "Hard": "false"
+          }
+        },
+        {
+          "key": "Items.Water_Spawns_At_Full_Quality",
+          "label": "Wasser mit voller Qualität",
+          "group": "Gegenstände",
+          "valueType": "boolean",
+          "description": "Wasserspezifischer Ersatz für Has_Durability. Bei true spawnt Wasser mit 100 % Qualität.",
+          "modeDefaults": {
+            "Easy": "true",
+            "Normal": "false",
+            "Hard": "false"
+          }
+        },
+        {
+          "key": "Items.Clothing_Spawns_At_Full_Quality",
+          "label": "Kleidung mit voller Qualität",
+          "group": "Gegenstände",
+          "valueType": "boolean",
+          "description": "Kleidungsspezifischer Ersatz für Has_Durability. Bei true spawnt Kleidung mit 100 % Qualität.",
+          "modeDefaults": {
+            "Easy": "true",
+            "Normal": "false",
+            "Hard": "false"
+          }
+        },
+        {
+          "key": "Items.Weapons_Spawn_At_Full_Quality",
+          "label": "Waffen mit voller Qualität",
+          "group": "Gegenstände",
+          "valueType": "boolean",
+          "description": "Waffenspezifischer Ersatz für Has_Durability. Bei true spawnen Waffen mit 100 % Qualität.",
+          "modeDefaults": {
+            "Easy": "true",
+            "Normal": "false",
+            "Hard": "false"
+          }
+        },
+        {
+          "key": "Items.Default_Spawns_At_Full_Quality",
+          "label": "Standard: volle Qualität",
+          "group": "Gegenstände",
+          "valueType": "boolean",
+          "description": "Rückfallwert für Items, die in keine der anderen Kategorien passen.",
+          "modeDefaults": {
+            "Easy": "true",
+            "Normal": "false",
+            "Hard": "false"
+          }
+        },
+        {
+          "key": "Items.Clothing_Has_Durability",
+          "label": "Kleidungshaltbarkeit",
+          "group": "Gegenstände",
+          "valueType": "boolean",
+          "description": "Kleidungsspezifischer Ersatz für Has_Durability; steuert, ob Kleidung Haltbarkeit besitzt.",
+          "modeDefaults": {
+            "Easy": "false",
+            "Normal": "true",
+            "Hard": "true"
+          }
+        },
+        {
+          "key": "Items.Weapons_Have_Durability",
+          "label": "Waffenhaltbarkeit",
+          "group": "Gegenstände",
+          "valueType": "boolean",
+          "description": "Ersatz für Has_Durability bei Nahkampf- und Schusswaffen; steuert, ob Waffen Haltbarkeit besitzen.",
+          "modeDefaults": {
+            "Easy": "false",
+            "Normal": "true",
+            "Hard": "true"
+          }
+        },
+        {
+          "key": "Vehicles.Decay_Time",
+          "label": "Verfallszeit Fahrzeuge",
+          "group": "Fahrzeuge",
+          "valueType": "number",
+          "description": "Sekunden, die ein Fahrzeug vernachlässigt sein kann, bevor es Schaden nimmt.",
+          "defaultValue": "604800"
+        },
+        {
+          "key": "Vehicles.Decay_Damage_Per_Second",
+          "label": "Verfallsschaden pro Sekunde",
+          "group": "Fahrzeuge",
+          "valueType": "number",
+          "description": "Schaden pro Sekunde, nachdem ein Fahrzeug länger als Decay_Time Sekunden vernachlässigt wurde.",
+          "defaultValue": "0.1"
+        },
+        {
+          "key": "Vehicles.Has_Battery_Chance",
+          "label": "Chance auf Batterie",
+          "group": "Fahrzeuge",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit [0 bis 1], dass ein Fahrzeug mit Batterie spawnt.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "1",
+            "Normal": "0.8",
+            "Hard": "0.25"
+          }
+        },
+        {
+          "key": "Vehicles.Min_Battery_Charge",
+          "label": "Minimale Batterieladung",
+          "group": "Fahrzeuge",
+          "valueType": "number",
+          "description": "Minimale Anfangsladung [0 bis 1], wenn mit Batterie gespawnt wird.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "0.8",
+            "Normal": "0.5",
+            "Hard": "0.1"
+          }
+        },
+        {
+          "key": "Vehicles.Max_Battery_Charge",
+          "label": "Maximale Batterieladung",
+          "group": "Fahrzeuge",
+          "valueType": "number",
+          "description": "Maximale Anfangsladung [0 bis 1], wenn mit Batterie gespawnt wird.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "1",
+            "Normal": "0.75",
+            "Hard": "0.3"
+          }
+        },
+        {
+          "key": "Vehicles.Has_Tire_Chance",
+          "label": "Chance auf Reifen",
+          "group": "Fahrzeuge",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit [0 bis 1] pro Rad, mit einem Reifen zu spawnen.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "1",
+            "Normal": "0.85",
+            "Hard": "0.7"
+          }
+        },
+        {
+          "key": "Vehicles.Respawn_Time",
+          "label": "Fahrzeug-Respawn-Zeit",
+          "group": "Fahrzeuge",
+          "valueType": "number",
+          "description": "Zeit in Sekunden nach Explosion oder Feststecken unter Wasser, bevor das Fahrzeug respawnt.",
+          "defaultValue": "300"
+        },
+        {
+          "key": "Vehicles.Unlocked_After_Seconds_In_Safezone",
+          "label": "Entsperrung in Safezone",
+          "group": "Fahrzeuge",
+          "valueType": "number",
+          "description": "Zeit in Sekunden, die ein abgeschlossenes Fahrzeug leer in der Safezone stehen kann, bevor es entsperrt wird.",
+          "defaultValue": "3600"
+        },
+        {
+          "key": "Vehicles.Armor_Multiplier",
+          "label": "Panzerungsmultiplikator",
+          "group": "Fahrzeuge",
+          "valueType": "number",
+          "description": "Skaliert den Schaden, den Fahrzeuge erhalten. Beispiel: 0,5 halbiert den Schaden.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Vehicles.Child_Explosion_Armor_Multiplier",
+          "label": "Multiplikator abgeschirmte Explosion",
+          "group": "Fahrzeuge",
+          "valueType": "number",
+          "description": "Skaliert den Schaden am Fahrzeug, wenn eine angebrachte Barrikade eine Explosion abschirmt.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Vehicles.Gun_Lowcal_Damage_Multiplier",
+          "label": "Schaden leichte Schusswaffen",
+          "group": "Fahrzeuge",
+          "valueType": "number",
+          "description": "Skaliert den Fahrzeugschaden durch Schusswaffen, die keine „Heavy Weapon“ sind.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Vehicles.Gun_Highcal_Damage_Multiplier",
+          "label": "Schaden schwere Schusswaffen",
+          "group": "Fahrzeuge",
+          "valueType": "number",
+          "description": "Skaliert den Fahrzeugschaden durch Schusswaffen vom Typ „Heavy Weapon“.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Vehicles.Melee_Damage_Multiplier",
+          "label": "Nahkampfschaden",
+          "group": "Fahrzeuge",
+          "valueType": "number",
+          "description": "Skaliert den Fahrzeugschaden durch Nahkampfwaffen und Fäuste.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Vehicles.Melee_Repair_Multiplier",
+          "label": "Reparaturmultiplikator",
+          "group": "Fahrzeuge",
+          "valueType": "number",
+          "description": "Skaliert die durch Nahkampf-Items wie den Blowtorch wiederhergestellten HP.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Vehicles.Max_Instances_Tiny",
+          "label": "Max. Fahrzeuge (Tiny)",
+          "group": "Fahrzeuge",
+          "valueType": "integer",
+          "description": "Maximale Anzahl natürlich gespawnter Fahrzeuge auf Levels der Größe „Tiny“.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "4"
+        },
+        {
+          "key": "Vehicles.Max_Instances_Small",
+          "label": "Max. Fahrzeuge (Small)",
+          "group": "Fahrzeuge",
+          "valueType": "integer",
+          "description": "Maximale Anzahl natürlich gespawnter Fahrzeuge auf Levels der Größe „Small“.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "8"
+        },
+        {
+          "key": "Vehicles.Max_Instances_Medium",
+          "label": "Max. Fahrzeuge (Medium)",
+          "group": "Fahrzeuge",
+          "valueType": "integer",
+          "description": "Maximale Anzahl natürlich gespawnter Fahrzeuge auf Levels der Größe „Medium“.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "16"
+        },
+        {
+          "key": "Vehicles.Max_Instances_Large",
+          "label": "Max. Fahrzeuge (Large)",
+          "group": "Fahrzeuge",
+          "valueType": "integer",
+          "description": "Maximale Anzahl natürlich gespawnter Fahrzeuge auf Levels der Größe „Large“.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "32"
+        },
+        {
+          "key": "Vehicles.Max_Instances_Insane",
+          "label": "Max. Fahrzeuge (Insane)",
+          "group": "Fahrzeuge",
+          "valueType": "integer",
+          "description": "Maximale Anzahl natürlich gespawnter Fahrzeuge auf Levels der Größe „Insane“.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "64"
+        },
+        {
+          "key": "Vehicles.Min_Natural_Vehicles",
+          "label": "Min. natürliche Fahrzeuge",
+          "group": "Fahrzeuge",
+          "valueType": "integer",
+          "description": "Mindestanzahl natürlicher Fahrzeuge, d. h. Fahrzeuge, die vom Level gespawnt wurden.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "16"
+        },
+        {
+          "key": "Zombies.Spawn_Chance",
+          "label": "Zombie-Spawnanteil",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Anteil [0 bis 1] der zu verwendenden Zombie-Spawnpunkte.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "0.2",
+            "Normal": "0.25",
+            "Hard": "0.3"
+          }
+        },
+        {
+          "key": "Zombies.Loot_Chance",
+          "label": "Zombie-Lootchance",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit [0 bis 1], dass ein Zombie ein Item fallen lässt, abgesehen von bestimmten Ausnahmefällen.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "0.55",
+            "Normal": "0.5",
+            "Hard": "0.3"
+          }
+        },
+        {
+          "key": "Zombies.Crawler_Chance",
+          "label": "Crawler-Chance",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit [0 bis 1], dass ein Zombie als Crawler spawnt.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "0",
+            "Normal": "0.15",
+            "Hard": "0.125"
+          }
+        },
+        {
+          "key": "Zombies.Sprinter_Chance",
+          "label": "Sprinter-Chance",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit (Wert 0 bis 1), dass ein Zombie als Sprinter spawnt.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "0",
+            "Normal": "0.15",
+            "Hard": "0.175"
+          }
+        },
+        {
+          "key": "Zombies.Flanker_Chance",
+          "label": "Flanker-Chance",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit (Wert 0 bis 1), dass ein Zombie als Flanker spawnt.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "0",
+            "Normal": "0.025",
+            "Hard": "0.05"
+          }
+        },
+        {
+          "key": "Zombies.Burner_Chance",
+          "label": "Burner-Chance",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit (Wert 0 bis 1), dass ein Zombie als Burner spawnt.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "0",
+            "Normal": "0.025",
+            "Hard": "0.05"
+          }
+        },
+        {
+          "key": "Zombies.Acid_Chance",
+          "label": "Säurespucker-Chance",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit (Wert 0 bis 1), dass ein Zombie als Säurespucker spawnt.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "0",
+            "Normal": "0.025",
+            "Hard": "0.05"
+          }
+        },
+        {
+          "key": "Zombies.Boss_Electric_Chance",
+          "label": "Elektro-Boss-Chance",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit (Wert 0 bis 1), dass ein Zombie als Elektro-Boss spawnt.",
+          "minimum": 0,
+          "maximum": 1,
+          "defaultValue": "0"
+        },
+        {
+          "key": "Zombies.Boss_Wind_Chance",
+          "label": "Stampf-Boss-Chance",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit (Wert 0 bis 1), dass ein Zombie als Boss mit Bodenstampf-Angriff spawnt.",
+          "minimum": 0,
+          "maximum": 1,
+          "defaultValue": "0"
+        },
+        {
+          "key": "Zombies.Boss_Fire_Chance",
+          "label": "Feuer-Boss-Chance",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit (Wert 0 bis 1), dass ein Zombie als feuerspeiender Boss spawnt.",
+          "minimum": 0,
+          "maximum": 1,
+          "defaultValue": "0"
+        },
+        {
+          "key": "Zombies.Spirit_Chance",
+          "label": "Geist-Chance",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit (Wert 0 bis 1), dass ein Zombie als Geist spawnt.",
+          "minimum": 0,
+          "maximum": 1,
+          "defaultValue": "0"
+        },
+        {
+          "key": "Zombies.DL_Red_Volatile_Chance",
+          "label": "Rote-Volatile-Chance",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit (Wert 0 bis 1), dass ein Zombie als roter Dying-Light-Volatile spawnt.",
+          "minimum": 0,
+          "maximum": 1,
+          "defaultValue": "0"
+        },
+        {
+          "key": "Zombies.DL_Blue_Volatile_Chance",
+          "label": "Blaue-Volatile-Chance",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit (Wert 0 bis 1), dass ein Zombie als blauer Dying-Light-Volatile spawnt.",
+          "minimum": 0,
+          "maximum": 1,
+          "defaultValue": "0"
+        },
+        {
+          "key": "Zombies.Boss_Elver_Stomper_Chance",
+          "label": "Elver-Endboss-Chance",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit (Wert 0 bis 1), dass ein Zombie als Endboss von Elver spawnt.",
+          "minimum": 0,
+          "maximum": 1,
+          "defaultValue": "0"
+        },
+        {
+          "key": "Zombies.Boss_Kuwait_Chance",
+          "label": "Kuwait-Endboss-Chance",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit (Wert 0 bis 1), dass ein Zombie als Endboss von Kuwait spawnt.",
+          "minimum": 0,
+          "maximum": 1,
+          "defaultValue": "0"
+        },
+        {
+          "key": "Zombies.Respawn_Day_Time",
+          "label": "Respawn-Zeit Standard",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Zeit in Sekunden, bis ein toter Zombie standardmäßig respawnt.",
+          "defaultValue": "360"
+        },
+        {
+          "key": "Zombies.Respawn_Night_Time",
+          "label": "Respawn-Zeit Vollmond",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Zeit in Sekunden, bis ein toter Zombie während des Vollmonds respawnt.",
+          "defaultValue": "30"
+        },
+        {
+          "key": "Zombies.Respawn_Beacon_Time",
+          "label": "Respawn-Zeit Horden-Beacon",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Zeit in Sekunden, bis ein toter Zombie während eines Horden-Beacons respawnt.",
+          "defaultValue": "0"
+        },
+        {
+          "key": "Zombies.Quest_Boss_Respawn_Interval",
+          "label": "Quest-Boss-Respawn-Intervall",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Minimale Zeit in Sekunden zwischen Boss-Zombie-Spawns für Spieler, die Quests erledigen.",
+          "defaultValue": "600"
+        },
+        {
+          "key": "Zombies.Damage_Multiplier",
+          "label": "Schadensmultiplikator",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Skaliert den von Zombies verursachten Schaden. Beispiel: 2.0 verdoppelt ihn.",
+          "modeDefaults": {
+            "Easy": "0.75",
+            "Normal": "1",
+            "Hard": "1.5"
+          }
+        },
+        {
+          "key": "Zombies.Armor_Multiplier",
+          "label": "Rüstungsmultiplikator",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Skaliert den von Zombies erlittenen Schaden. Beispiel: 0.5 halbiert ihn.",
+          "modeDefaults": {
+            "Easy": "1.25",
+            "Normal": "1",
+            "Hard": "0.75"
+          }
+        },
+        {
+          "key": "Zombies.Backstab_Multiplier",
+          "label": "Rückenangriff-Multiplikator",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Skaliert den Schaden, den Zombies bei Angriffen von hinten erleiden.",
+          "defaultValue": "1.25"
+        },
+        {
+          "key": "Zombies.NonHeadshot_Armor_Multiplier",
+          "label": "Multiplikator ohne Kopftreffer",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Waffenschaden-Multiplikator gegen Körper, Arme und Beine. Nützlich für reine Kopfschuss-Spielweise.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Zombies.Beacon_Experience_Multiplier",
+          "label": "EP-Multiplikator Horden-Beacon",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Skaliert die EP für das Töten eines Zombies während eines Horden-Beacons.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Zombies.Full_Moon_Experience_Multiplier",
+          "label": "EP-Multiplikator Vollmond",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Skaliert die EP für das Töten eines Zombies während des Vollmonds.",
+          "defaultValue": "2"
+        },
+        {
+          "key": "Zombies.Min_Drops",
+          "label": "Min. Beute",
+          "group": "Zombies",
+          "valueType": "integer",
+          "description": "Minimale Anzahl Beute-Drops normaler Zombies (weder Mega noch Boss).",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "1"
+        },
+        {
+          "key": "Zombies.Max_Drops",
+          "label": "Max. Beute",
+          "group": "Zombies",
+          "valueType": "integer",
+          "description": "Maximale Anzahl Beute-Drops normaler Zombies (weder Mega noch Boss).",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "1"
+        },
+        {
+          "key": "Zombies.Min_Mega_Drops",
+          "label": "Min. Mega-Beute",
+          "group": "Zombies",
+          "valueType": "integer",
+          "description": "Minimale Anzahl Beute-Drops von Mega-Zombies (keine Bosse).",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "5"
+        },
+        {
+          "key": "Zombies.Max_Mega_Drops",
+          "label": "Max. Mega-Beute",
+          "group": "Zombies",
+          "valueType": "integer",
+          "description": "Maximale Anzahl Beute-Drops von Mega-Zombies (keine Bosse).",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "5"
+        },
+        {
+          "key": "Zombies.Min_Boss_Drops",
+          "label": "Min. Boss-Beute",
+          "group": "Zombies",
+          "valueType": "integer",
+          "description": "Minimale Anzahl Beute-Drops von Boss-Zombies.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "8"
+        },
+        {
+          "key": "Zombies.Max_Boss_Drops",
+          "label": "Max. Boss-Beute",
+          "group": "Zombies",
+          "valueType": "integer",
+          "description": "Maximale Anzahl Beute-Drops von Boss-Zombies.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "10"
+        },
+        {
+          "key": "Zombies.Slow_Movement",
+          "label": "Langsame Bewegung",
+          "group": "Zombies",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, sind alle Zombies etwas langsamer und leichter zu entkommen.",
+          "modeDefaults": {
+            "Easy": "true",
+            "Normal": "false",
+            "Hard": "false"
+          }
+        },
+        {
+          "key": "Zombies.Can_Stun",
+          "label": "Betäubbar",
+          "group": "Zombies",
+          "valueType": "boolean",
+          "description": "Wenn deaktiviert, kann nichts Zombies betäuben, was Kämpfe erschwert.",
+          "modeDefaults": {
+            "Easy": "true",
+            "Normal": "true",
+            "Hard": "false"
+          }
+        },
+        {
+          "key": "Zombies.Only_Critical_Stuns",
+          "label": "Nur kritische Betäubung",
+          "group": "Zombies",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, können nur bestimmte Waffen und Angriffe Zombies betäuben (z. B. Rückenangriffe).",
+          "modeDefaults": {
+            "Easy": "false",
+            "Normal": "false",
+            "Hard": "true"
+          }
+        },
+        {
+          "key": "Zombies.Weapons_Use_Player_Damage",
+          "label": "Waffen nutzen PvP-Schaden",
+          "group": "Zombies",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, verwenden Angriffe auf Zombies die PvP-Schadenswerte der Waffe.",
+          "modeDefaults": {
+            "Easy": "false",
+            "Normal": "false",
+            "Hard": "true"
+          }
+        },
+        {
+          "key": "Zombies.Can_Target_Barricades",
+          "label": "Barrikaden angreifen",
+          "group": "Zombies",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, greifen Zombies Barrikaden an, die ihren Weg blockieren.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Zombies.Can_Target_Structures",
+          "label": "Strukturen angreifen",
+          "group": "Zombies",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, greifen Zombies Strukturen an, die ihren Weg blockieren.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Zombies.Can_Target_Vehicles",
+          "label": "Fahrzeuge angreifen",
+          "group": "Zombies",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, greifen Zombies Fahrzeuge an, die ihren Weg blockieren.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Zombies.Can_Target_Objects",
+          "label": "Objekte angreifen",
+          "group": "Zombies",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, greifen Zombies Level-Objekte (z. B. Zäune) an, die ihren Weg blockieren.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Zombies.Beacon_Max_Rewards",
+          "label": "Max. Beacon-Belohnungen",
+          "group": "Zombies",
+          "valueType": "integer",
+          "description": "Wenn größer als null: maximale Anzahl Gegenstände, die ein Horden-Beacon droppen kann.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "0"
+        },
+        {
+          "key": "Zombies.Beacon_Max_Participants",
+          "label": "Max. Beacon-Teilnehmer",
+          "group": "Zombies",
+          "valueType": "integer",
+          "description": "Wenn größer als null: maximale Spielerzahl für die Beute-Skalierung des Horden-Beacons.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "0"
+        },
+        {
+          "key": "Zombies.Beacon_Rewards_Multiplier",
+          "label": "Beacon-Belohnungsmultiplikator",
+          "group": "Zombies",
+          "valueType": "number",
+          "description": "Skaliert die Gesamtzahl der Horden-Beacon-Drops; wird vor Beacon_Max_Rewards angewendet.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Animals.Respawn_Time",
+          "label": "Respawn-Zeit",
+          "group": "Tiere",
+          "valueType": "number",
+          "description": "Zeit in Sekunden, bis ein totes Tier respawnt.",
+          "defaultValue": "180"
+        },
+        {
+          "key": "Animals.Damage_Multiplier",
+          "label": "Schadensmultiplikator",
+          "group": "Tiere",
+          "valueType": "number",
+          "description": "Skaliert den von Tieren verursachten Schaden. Beispiel: 2.0 verdoppelt ihn.",
+          "modeDefaults": {
+            "Easy": "0.75",
+            "Normal": "1",
+            "Hard": "1.5"
+          }
+        },
+        {
+          "key": "Animals.Armor_Multiplier",
+          "label": "Rüstungsmultiplikator",
+          "group": "Tiere",
+          "valueType": "number",
+          "description": "Skaliert den von Tieren erlittenen Schaden. Beispiel: 0.5 halbiert ihn.",
+          "modeDefaults": {
+            "Easy": "1.25",
+            "Normal": "1",
+            "Hard": "0.75"
+          }
+        },
+        {
+          "key": "Animals.Max_Instances_Tiny",
+          "label": "Max. Tiere (Tiny)",
+          "group": "Tiere",
+          "valueType": "integer",
+          "description": "Maximale Anzahl an Tieren auf Karten der Größe „Tiny“.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "4"
+        },
+        {
+          "key": "Animals.Max_Instances_Small",
+          "label": "Max. Tiere (Small)",
+          "group": "Tiere",
+          "valueType": "integer",
+          "description": "Maximale Anzahl an Tieren auf Karten der Größe „Small“.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "8"
+        },
+        {
+          "key": "Animals.Max_Instances_Medium",
+          "label": "Max. Tiere (Medium)",
+          "group": "Tiere",
+          "valueType": "integer",
+          "description": "Maximale Anzahl an Tieren auf Karten der Größe „Medium“.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "16"
+        },
+        {
+          "key": "Animals.Max_Instances_Large",
+          "label": "Max. Tiere (Large)",
+          "group": "Tiere",
+          "valueType": "integer",
+          "description": "Maximale Anzahl an Tieren auf Karten der Größe „Large“.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "32"
+        },
+        {
+          "key": "Animals.Max_Instances_Insane",
+          "label": "Max. Tiere (Insane)",
+          "group": "Tiere",
+          "valueType": "integer",
+          "description": "Maximale Anzahl an Tieren auf Karten der Größe „Insane“.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "64"
+        },
+        {
+          "key": "Animals.Weapons_Use_Player_Damage",
+          "label": "Spielerschaden gegen Tiere",
+          "group": "Tiere",
+          "valueType": "boolean",
+          "description": "Wenn aktiviert, verwenden Angriffe auf Tiere die PvP-Schadenswerte der Waffe.",
+          "modeDefaults": {
+            "Easy": "false",
+            "Normal": "false",
+            "Hard": "true"
+          }
+        },
+        {
+          "key": "Barricades.Decay_Time",
+          "label": "Verfallszeit Barrikaden",
+          "group": "Barrikaden",
+          "valueType": "integer",
+          "description": "Zeit in Sekunden seit dem letzten Spielen des Besitzers bzw. der Gruppe, bevor Barrikaden verfallen.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "604800"
+        },
+        {
+          "key": "Barricades.Armor_Lowtier_Multiplier",
+          "label": "Schadensmultiplikator Rüstungsstufe Niedrig",
+          "group": "Barrikaden",
+          "valueType": "number",
+          "description": "Skaliert den Schaden, den Barrikaden mit „Armor Tier: Low“ erleiden.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Barricades.Armor_Hightier_Multiplier",
+          "label": "Schadensmultiplikator Rüstungsstufe Hoch",
+          "group": "Barrikaden",
+          "valueType": "number",
+          "description": "Skaliert den Schaden, den Barrikaden mit „Armor Tier: High“ erleiden.",
+          "defaultValue": "0.5"
+        },
+        {
+          "key": "Barricades.Gun_Lowcal_Damage_Multiplier",
+          "label": "Schaden durch leichte Schusswaffen",
+          "group": "Barrikaden",
+          "valueType": "number",
+          "description": "Skaliert den Schaden an Barrikaden durch Schusswaffen, die keine „Heavy Weapon“ sind.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Barricades.Gun_Highcal_Damage_Multiplier",
+          "label": "Schaden durch schwere Schusswaffen",
+          "group": "Barrikaden",
+          "valueType": "number",
+          "description": "Skaliert den Schaden an Barrikaden durch Schusswaffen vom Typ „Heavy Weapon“.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Barricades.Melee_Damage_Multiplier",
+          "label": "Nahkampfschaden",
+          "group": "Barrikaden",
+          "valueType": "number",
+          "description": "Skaliert den Schaden an Barrikaden durch Nahkampfwaffen und Fäuste.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Barricades.Melee_Repair_Multiplier",
+          "label": "Reparaturmultiplikator Nahkampf",
+          "group": "Barrikaden",
+          "valueType": "number",
+          "description": "Skaliert die durch Nahkampfgegenstände wie den Schweißbrenner wiederhergestellten HP.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Barricades.Allow_Item_Placement_On_Vehicle",
+          "label": "Bauen auf Fahrzeugen erlauben",
+          "group": "Barrikaden",
+          "valueType": "boolean",
+          "description": "Legt fest, ob Spieler auf ihren Fahrzeugen bauen dürfen.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Barricades.Allow_Trap_Placement_On_Vehicle",
+          "label": "Fallen auf Fahrzeugen erlauben",
+          "group": "Barrikaden",
+          "valueType": "boolean",
+          "description": "Legt fest, ob Spieler Fallen (z. B. Stacheldraht) auf ihren Fahrzeugen bauen dürfen.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Barricades.Max_Item_Distance_From_Hull",
+          "label": "Max. Bauabstand zum Fahrzeug",
+          "group": "Barrikaden",
+          "valueType": "number",
+          "description": "Größter Abstand zu den Collidern, in dem ein Spieler einen Gegenstand auf sein Fahrzeug bauen kann.",
+          "defaultValue": "64"
+        },
+        {
+          "key": "Barricades.Max_Trap_Distance_From_Hull",
+          "label": "Max. Fallenabstand zum Fahrzeug",
+          "group": "Barrikaden",
+          "valueType": "number",
+          "description": "Größter Abstand zu den Collidern, in dem ein Spieler eine Falle (z. B. Stacheldraht) auf sein Fahrzeug bauen kann.",
+          "defaultValue": "16"
+        },
+        {
+          "key": "Structures.Decay_Time",
+          "label": "Verfallszeit Strukturen",
+          "group": "Bauwerke",
+          "valueType": "integer",
+          "description": "Zeit in Sekunden seit dem letzten Spielen des Besitzers bzw. der Gruppe, bevor Strukturen verfallen.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "604800"
+        },
+        {
+          "key": "Structures.Armor_Lowtier_Multiplier",
+          "label": "Schadensmultiplikator Rüstungsstufe Niedrig",
+          "group": "Bauwerke",
+          "valueType": "number",
+          "description": "Skaliert den Schaden, den Strukturen mit „Armor Tier: Low“ erleiden.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Structures.Armor_Hightier_Multiplier",
+          "label": "Schadensmultiplikator Rüstungsstufe Hoch",
+          "group": "Bauwerke",
+          "valueType": "number",
+          "description": "Skaliert den Schaden, den Strukturen mit „Armor Tier: High“ erleiden.",
+          "defaultValue": "0.5"
+        },
+        {
+          "key": "Structures.Gun_Lowcal_Damage_Multiplier",
+          "label": "Schaden durch leichte Schusswaffen",
+          "group": "Bauwerke",
+          "valueType": "number",
+          "description": "Skaliert den Schaden an Strukturen durch Schusswaffen, die keine „Heavy Weapon“ sind.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Structures.Gun_Highcal_Damage_Multiplier",
+          "label": "Schaden durch schwere Schusswaffen",
+          "group": "Bauwerke",
+          "valueType": "number",
+          "description": "Skaliert den Schaden an Strukturen durch Schusswaffen vom Typ „Heavy Weapon“.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Structures.Melee_Damage_Multiplier",
+          "label": "Nahkampfschaden",
+          "group": "Bauwerke",
+          "valueType": "number",
+          "description": "Skaliert den Schaden an Strukturen durch Nahkampfwaffen und Fäuste.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Structures.Melee_Repair_Multiplier",
+          "label": "Reparaturmultiplikator Nahkampf",
+          "group": "Bauwerke",
+          "valueType": "number",
+          "description": "Skaliert die durch Nahkampfgegenstände wie den Schweißbrenner wiederhergestellten HP.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Players.Health_Default",
+          "label": "Start-Gesundheit",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Gesundheit, mit der Spieler spawnen. [0 bis 100]",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "100"
+        },
+        {
+          "key": "Players.Health_Regen_Min_Food",
+          "label": "Mindestnahrung für Regeneration",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Spieler müssen mehr Nahrung als diesen Wert haben, damit die Gesundheitsregeneration beginnt.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "90"
+        },
+        {
+          "key": "Players.Health_Regen_Min_Water",
+          "label": "Mindestwasser für Regeneration",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Spieler müssen mehr Wasser als diesen Wert haben, damit die Gesundheitsregeneration beginnt.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "90"
+        },
+        {
+          "key": "Players.Health_Regen_Ticks",
+          "label": "Ticks Gesundheitsregeneration",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Bestimmt, wie schnell sich die Gesundheit bei ausreichend Nahrung und Wasser regeneriert.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "60"
+        },
+        {
+          "key": "Players.Food_Default",
+          "label": "Start-Nahrung",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Nahrung, mit der Spieler spawnen. [0 bis 100]",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "modeDefaults": {
+            "Easy": "100",
+            "Normal": "100",
+            "Hard": "85"
+          }
+        },
+        {
+          "key": "Players.Food_Use_Ticks",
+          "label": "Ticks Nahrungsverbrauch",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Bestimmt, wie schnell die Nahrungsanzeige sinkt. Niedrigere Werte verbrauchen Nahrung schneller, höhere langsamer.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "modeDefaults": {
+            "Easy": "350",
+            "Normal": "300",
+            "Hard": "250"
+          }
+        },
+        {
+          "key": "Players.Food_Damage_Ticks",
+          "label": "Ticks Verhungern",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Bestimmt, wie schnell Spieler verhungern. Niedrigere Werte töten den Spieler schneller.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "15"
+        },
+        {
+          "key": "Players.Water_Default",
+          "label": "Start-Wasser",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Wasser, mit dem Spieler spawnen. [0 bis 100]",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "modeDefaults": {
+            "Easy": "100",
+            "Normal": "100",
+            "Hard": "85"
+          }
+        },
+        {
+          "key": "Players.Water_Use_Ticks",
+          "label": "Ticks Wasserverbrauch",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Bestimmt, wie schnell die Wasseranzeige sinkt. Niedrigere Werte verbrauchen Wasser schneller.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "modeDefaults": {
+            "Easy": "320",
+            "Normal": "270",
+            "Hard": "220"
+          }
+        },
+        {
+          "key": "Players.Water_Damage_Ticks",
+          "label": "Ticks Verdursten",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Bestimmt, wie schnell Spieler verdursten. Niedrigere Werte töten den Spieler schneller.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "20"
+        },
+        {
+          "key": "Players.Virus_Default",
+          "label": "Start-Immunität",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Immunität, mit der Spieler spawnen. [0 bis 100]",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "100"
+        },
+        {
+          "key": "Players.Virus_Infect",
+          "label": "Infektionsschwelle",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Liegt die Immunität unter diesem Wert, beginnt sie allmählich zu sinken.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "50"
+        },
+        {
+          "key": "Players.Virus_Use_Ticks",
+          "label": "Ticks Immunitätsverlust",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Bestimmt, wie schnell die Immunität unterhalb von Virus_Infect sinkt.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "125"
+        },
+        {
+          "key": "Players.Virus_Damage_Ticks",
+          "label": "Ticks Tod bei null Immunität",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Bestimmt, wie schnell Spieler bei null Immunität sterben. Niedrigere Werte töten den Spieler schneller.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "25"
+        },
+        {
+          "key": "Players.Leg_Regen_Ticks",
+          "label": "Ticks Beinheilung",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Bestimmt, wie schnell gebrochene Beine automatisch heilen. Abhängig von Can_Fix_Legs.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "750"
+        },
+        {
+          "key": "Players.Bleed_Damage_Ticks",
+          "label": "Ticks Blutungsschaden",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Bestimmt, wie häufig Spieler beim Bluten Gesundheit verlieren. Niedrigere Werte töten den Spieler schneller.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "10"
+        },
+        {
+          "key": "Players.Bleed_Regen_Ticks",
+          "label": "Ticks Blutungsheilung",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Bestimmt, wie schnell Blutungen automatisch heilen. Abhängig von Can_Stop_Bleeding.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "750"
+        },
+        {
+          "key": "Players.Armor_Multiplier",
+          "label": "Schadensmultiplikator Spieler",
+          "group": "Spieler",
+          "valueType": "number",
+          "description": "Skaliert den Schaden, den Spieler erleiden. Beispiel: 0,5 halbiert den Schaden.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Players.Experience_Multiplier",
+          "label": "EP-Multiplikator",
+          "group": "Spieler",
+          "valueType": "number",
+          "description": "Skaliert die durch alle Aktivitäten erhaltenen Erfahrungspunkte.",
+          "modeDefaults": {
+            "Easy": "1.5",
+            "Normal": "1",
+            "Hard": "1.5"
+          }
+        },
+        {
+          "key": "Players.Detect_Radius_Multiplier",
+          "label": "Multiplikator Entdeckungsradius",
+          "group": "Spieler",
+          "valueType": "number",
+          "description": "Skaliert den Radius, in dem Zombies und Tiere den Spieler entdecken.",
+          "modeDefaults": {
+            "Easy": "0.5",
+            "Normal": "1",
+            "Hard": "1.25"
+          }
+        },
+        {
+          "key": "Players.Ray_Aggressor_Distance",
+          "label": "Aggressor-Distanz",
+          "group": "Spieler",
+          "valueType": "number",
+          "description": "Wie nah ein Angriff an einem Spieler sein muss, um als aggressiv zu gelten.",
+          "defaultValue": "8"
+        },
+        {
+          "key": "Players.Lose_Skills_PvP",
+          "label": "Erhaltene Fertigkeiten (PvP)",
+          "group": "Spieler",
+          "valueType": "number",
+          "description": "Anteil [0 bis 1] der Fertigkeitsstufen, der beim Tod durch einen anderen Spieler erhalten bleibt.",
+          "minimum": 0,
+          "maximum": 1,
+          "defaultValue": "1"
+        },
+        {
+          "key": "Players.Lose_Skills_PvE",
+          "label": "Erhaltene Fertigkeiten (PvE)",
+          "group": "Spieler",
+          "valueType": "number",
+          "description": "Anteil [0 bis 1] der Fertigkeitsstufen, der beim Tod durch die Umgebung erhalten bleibt.",
+          "minimum": 0,
+          "maximum": 1,
+          "defaultValue": "1"
+        },
+        {
+          "key": "Players.Lose_Skill_Levels_PvP",
+          "label": "Verlorene Fertigkeitsstufen (PvP)",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Anzahl der Fertigkeitsstufen, die beim Tod durch einen anderen Spieler entfernt werden.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "modeDefaults": {
+            "Easy": "0",
+            "Normal": "1",
+            "Hard": "2"
+          }
+        },
+        {
+          "key": "Players.Lose_Skill_Levels_PvE",
+          "label": "Verlorene Fertigkeitsstufen (PvE)",
+          "group": "Spieler",
+          "valueType": "integer",
+          "description": "Anzahl der Fertigkeitsstufen, die beim Tod durch die Umgebung (z. B. Zombies) entfernt werden.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "modeDefaults": {
+            "Easy": "0",
+            "Normal": "1",
+            "Hard": "2"
+          }
+        },
+        {
+          "key": "Players.Lose_Experience_PvP",
+          "label": "Erhaltene EP (PvP)",
+          "group": "Spieler",
+          "valueType": "number",
+          "description": "Anteil [0 bis 1] der Erfahrungspunkte, der beim Tod durch einen anderen Spieler erhalten bleibt.",
+          "minimum": 0,
+          "maximum": 1,
+          "defaultValue": "0.5"
+        },
+        {
+          "key": "Players.Lose_Experience_PvE",
+          "label": "Erhaltene EP (PvE)",
+          "group": "Spieler",
+          "valueType": "number",
+          "description": "Anteil [0 bis 1] der Erfahrungspunkte, der beim Tod durch die Umgebung (z. B. Zombies) erhalten bleibt.",
+          "minimum": 0,
+          "maximum": 1,
+          "defaultValue": "0.5"
+        },
+        {
+          "key": "Players.Skill_Cost_Multiplier",
+          "label": "Multiplikator Fertigkeitskosten",
+          "group": "Spieler",
+          "valueType": "number",
+          "description": "Skaliert die EP-Kosten zum Erwerben/Verbessern von Fertigkeiten.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Players.Lose_Items_PvP",
+          "label": "Gegenstandsverlust (PvP)",
+          "group": "Spieler",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit [0 bis 1], jeden Inventargegenstand beim Tod durch einen anderen Spieler zu verlieren.",
+          "minimum": 0,
+          "maximum": 1,
+          "defaultValue": "1"
+        },
+        {
+          "key": "Players.Lose_Items_PvE",
+          "label": "Gegenstandsverlust (PvE)",
+          "group": "Spieler",
+          "valueType": "number",
+          "description": "Wahrscheinlichkeit [0 bis 1], jeden Inventargegenstand beim Tod durch die Umgebung zu verlieren.",
+          "minimum": 0,
+          "maximum": 1,
+          "defaultValue": "1"
+        },
+        {
+          "key": "Players.Lose_Clothes_PvP",
+          "label": "Kleidung verlieren (PvP)",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, wird beim Tod durch einen anderen Spieler die gesamte Kleidung fallen gelassen.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Players.Lose_Clothes_PvE",
+          "label": "Kleidung verlieren (PvE)",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, wird beim Tod durch die Umgebung (z. B. Zombies) die gesamte Kleidung fallen gelassen.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Players.Lose_Weapons_PvP",
+          "label": "Waffen verlieren (PvP)",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, werden Primär- und Sekundärwaffe beim Tod durch einen anderen Spieler fallen gelassen.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Players.Lose_Weapons_PvE",
+          "label": "Waffen verlieren (PvE)",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, werden Primär- und Sekundärwaffe beim Tod durch die Umgebung fallen gelassen.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Players.Can_Hurt_Legs",
+          "label": "Fallschaden",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Wenn deaktiviert, erleiden Spieler bei Stürzen aus großer Höhe keinen Gesundheitsverlust.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Players.Can_Break_Legs",
+          "label": "Beinbrüche möglich",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Wenn deaktiviert, können sich Spieler bei Stürzen aus großer Höhe nicht das Bein brechen.",
+          "modeDefaults": {
+            "Easy": "false",
+            "Normal": "true",
+            "Hard": "true"
+          }
+        },
+        {
+          "key": "Players.Can_Fix_Legs",
+          "label": "Beinbrüche heilen",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Wenn deaktiviert, heilen gebrochene Beine nicht automatisch nach der konfigurierten Regenerationszeit.",
+          "modeDefaults": {
+            "Easy": "true",
+            "Normal": "true",
+            "Hard": "false"
+          }
+        },
+        {
+          "key": "Players.Can_Start_Bleeding",
+          "label": "Blutungen möglich",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Wenn deaktiviert, kann Schaden keine Blutungen verursachen.",
+          "modeDefaults": {
+            "Easy": "false",
+            "Normal": "true",
+            "Hard": "true"
+          }
+        },
+        {
+          "key": "Players.Can_Stop_Bleeding",
+          "label": "Blutungen stoppen",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Wenn deaktiviert, heilen Blutungen nicht automatisch nach Bleed_Regen_Ticks.",
+          "modeDefaults": {
+            "Easy": "true",
+            "Normal": "true",
+            "Hard": "false"
+          }
+        },
+        {
+          "key": "Players.Spawn_With_Max_Skills",
+          "label": "Mit maximalen Fertigkeiten starten",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Legt fest, ob alle Fertigkeiten standardmäßig auf Maximalstufe stehen.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Players.Spawn_With_Stamina_Skills",
+          "label": "Mit maximalen Ausdauerfertigkeiten starten",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Legt fest, ob Cardio, Tauchen, Training und Parkour standardmäßig auf Maximalstufe stehen.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Players.Skillset_Reduces_Skill_Cost",
+          "label": "Spezialisierung senkt Kosten",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, kosten Fertigkeiten der eigenen Spezialisierung die Hälfte.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Players.Skillset_Prevents_Skill_Loss",
+          "label": "Spezialisierung verhindert Verlust",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, können Fertigkeiten der eigenen Spezialisierung keine Stufen verlieren.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Players.Prevent_Level_Skill_Overrides",
+          "label": "Karten-Fertigkeitsvorgaben verhindern",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, können Karten Startstufen, Kosten und weitere Fertigkeitswerte nicht verändern.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Players.Allow_Instakill_Headshots",
+          "label": "Sofort-Kopfschüsse erlauben",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Legt fest, ob Waffen mit Sofort-Kopfschuss (Scharfschützengewehre) Rüstung umgehen.",
+          "modeDefaults": {
+            "Easy": "false",
+            "Normal": "false",
+            "Hard": "true"
+          }
+        },
+        {
+          "key": "Players.Allow_Per_Character_Saves",
+          "label": "Speicherstand pro Charakter",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Legt fest, ob jeder Charakterplatz eigene Speicherdaten hat.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Players.Enable_Terrain_Color_Kick",
+          "label": "Kick bei Geländehautfarbe",
+          "group": "Spieler",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, werden Spieler gekickt, deren Hautfarbe einer Geländefarbe zu ähnlich ist.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Objects.Binary_State_Reset_Multiplier",
+          "label": "Multiplikator Zustands-Reset",
+          "group": "Weltobjekte",
+          "valueType": "number",
+          "description": "Skaliert, wie lange es dauert, bis sich Interaktionsobjekte wie Kühlschränke automatisch schließen.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Objects.Fuel_Reset_Multiplier",
+          "label": "Multiplikator Treibstoff-Reset",
+          "group": "Weltobjekte",
+          "valueType": "number",
+          "description": "Skaliert, wie lange es dauert, bis Treibstoffquellen in der Welt automatisch teilweise zurückgesetzt werden.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Objects.Water_Reset_Multiplier",
+          "label": "Multiplikator Wasser-Reset",
+          "group": "Weltobjekte",
+          "valueType": "number",
+          "description": "Skaliert, wie lange es dauert, bis Wasserquellen in der Welt automatisch teilweise zurückgesetzt werden.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Objects.Resource_Reset_Multiplier",
+          "label": "Multiplikator Ressourcen-Nachwuchs",
+          "group": "Weltobjekte",
+          "valueType": "number",
+          "description": "Skaliert, wie lange es dauert, bis Bäume, Felsen und Büsche nachwachsen.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Objects.Resource_Drops_Multiplier",
+          "label": "Multiplikator Ressourcenausbeute",
+          "group": "Weltobjekte",
+          "valueType": "number",
+          "description": "Skaliert die Anzahl der Gegenstände, die Ressourcen wie Bäume und Felsen fallen lassen.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Objects.Rubble_Reset_Multiplier",
+          "label": "Multiplikator Trümmer-Reset",
+          "group": "Weltobjekte",
+          "valueType": "number",
+          "description": "Skaliert, wie lange es dauert, bis zerstörbare Objekte (z. B. Zäune) automatisch wiederhergestellt werden.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Objects.Allow_Holiday_Drops",
+          "label": "Feiertags-Drops erlauben",
+          "group": "Weltobjekte",
+          "valueType": "boolean",
+          "description": "Legt fest, ob feiertagsspezifische Objekte besondere Gegenstände fallen lassen können.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Objects.Items_Obstruct_Tree_Respawns",
+          "label": "Barrikaden blockieren Baumnachwuchs",
+          "group": "Weltobjekte",
+          "valueType": "boolean",
+          "description": "Legt fest, ob auf Baumstümpfen platzierte Barrikaden das Nachwachsen des Baums verhindern.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Events.Rain_Frequency_Min",
+          "label": "Regenabstand min.",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Minimale Anzahl Spieltage zwischen Legacy-Regenereignissen.",
+          "defaultValue": "2.3"
+        },
+        {
+          "key": "Events.Rain_Frequency_Max",
+          "label": "Regenabstand max.",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Maximale Anzahl Spieltage zwischen Legacy-Regenereignissen.",
+          "defaultValue": "5.6"
+        },
+        {
+          "key": "Events.Rain_Duration_Min",
+          "label": "Regendauer min.",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Minimale Dauer eines Legacy-Regenereignisses in Spieltagen. Null deaktiviert Legacy-Regen.",
+          "defaultValue": "0.05"
+        },
+        {
+          "key": "Events.Rain_Duration_Max",
+          "label": "Regendauer max.",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Maximale Dauer eines Legacy-Regenereignisses in Spieltagen. Null deaktiviert Legacy-Regen.",
+          "defaultValue": "0.15"
+        },
+        {
+          "key": "Events.Snow_Frequency_Min",
+          "label": "Schneeabstand min.",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Minimale Anzahl Spieltage zwischen Legacy-Schneeereignissen.",
+          "defaultValue": "1.3"
+        },
+        {
+          "key": "Events.Snow_Frequency_Max",
+          "label": "Max. Schneeintervall",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Maximale Anzahl an Spieltagen zwischen klassischen Schnee-Ereignissen.",
+          "defaultValue": "4.6"
+        },
+        {
+          "key": "Events.Snow_Duration_Min",
+          "label": "Min. Schneedauer",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Minimale Dauer eines klassischen Schnee-Ereignisses in Spieltagen. Null deaktiviert klassischen Schnee.",
+          "defaultValue": "0.2"
+        },
+        {
+          "key": "Events.Snow_Duration_Max",
+          "label": "Max. Schneedauer",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Maximale Dauer eines klassischen Schnee-Ereignisses in Spieltagen. Null deaktiviert klassischen Schnee.",
+          "defaultValue": "0.5"
+        },
+        {
+          "key": "Events.Weather_Frequency_Multiplier",
+          "label": "Wetterintervall-Multiplikator",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Skaliert die Anzahl an Spieltagen zwischen Wetter-Ereignissen.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Events.Weather_Duration_Multiplier",
+          "label": "Wetterdauer-Multiplikator",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Skaliert die Dauer eines Wetter-Ereignisses in Spieltagen.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Events.Airdrop_Frequency_Min",
+          "label": "Min. Airdrop-Intervall",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Minimale Anzahl an Spieltagen zwischen Airdrops. Abhängig von Use_Airdrops.",
+          "defaultValue": "0.8"
+        },
+        {
+          "key": "Events.Airdrop_Frequency_Max",
+          "label": "Max. Airdrop-Intervall",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Maximale Anzahl an Spieltagen zwischen Airdrops. Abhängig von Use_Airdrops.",
+          "defaultValue": "6.5"
+        },
+        {
+          "key": "Events.Airdrop_Speed",
+          "label": "Airdrop-Fluggeschwindigkeit",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Geschwindigkeit (in Metern pro Sekunde), mit der das Airdrop-Flugzeug über die Karte fliegt.",
+          "defaultValue": "128"
+        },
+        {
+          "key": "Events.Airdrop_Force",
+          "label": "Airdrop-Auftriebskraft",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Aufwärtskraft, die auf das Versorgungspaket wirkt und der Schwerkraft entgegenwirkt.",
+          "defaultValue": "9.5"
+        },
+        {
+          "key": "Events.Arena_Min_Players",
+          "label": "Arena: Mindestteams",
+          "group": "Weltereignisse",
+          "valueType": "integer",
+          "description": "Mindestanzahl an Teams, die zum Start eines Arena-Matches nötig ist.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "2"
+        },
+        {
+          "key": "Events.Arena_Compactor_Damage",
+          "label": "Arena: Grundschaden außerhalb",
+          "group": "Weltereignisse",
+          "valueType": "integer",
+          "description": "Grundschaden pro Sekunde beim Aufenthalt außerhalb des Arenafelds.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "9"
+        },
+        {
+          "key": "Events.Arena_Compactor_Extra_Damage_Per_Second",
+          "label": "Arena: Zusatzschaden pro Sekunde",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Sich aufaddierender zusätzlicher Schaden pro Sekunde beim Aufenthalt außerhalb der Arena.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Events.Arena_Clear_Timer",
+          "label": "Arena: Startverzögerung",
+          "group": "Weltereignisse",
+          "valueType": "integer",
+          "description": "Zeit (in Sekunden) zwischen Match-Bereitschaft und Teleport der Spieler in die Arena.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "5"
+        },
+        {
+          "key": "Events.Arena_Finale_Timer",
+          "label": "Arena: Finale-Wartezeit",
+          "group": "Weltereignisse",
+          "valueType": "integer",
+          "description": "Wartezeit (in Sekunden) nach Bekanntgabe des Siegers bis zum Neustart.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "10"
+        },
+        {
+          "key": "Events.Arena_Restart_Timer",
+          "label": "Arena: Pausenzeit",
+          "group": "Weltereignisse",
+          "valueType": "integer",
+          "description": "Wartezeit (in Sekunden) in der Pause vor dem Start des nächsten Matches.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "15"
+        },
+        {
+          "key": "Events.Arena_Compactor_Delay_Timer",
+          "label": "Arena: Verzögerung erster Kreis",
+          "group": "Weltereignisse",
+          "valueType": "integer",
+          "description": "Zeit (in Sekunden), bis der erste Arenakreis zu schrumpfen beginnt.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "1"
+        },
+        {
+          "key": "Events.Arena_Compactor_Pause_Timer",
+          "label": "Arena: Pause zwischen Kreisen",
+          "group": "Weltereignisse",
+          "valueType": "integer",
+          "description": "Zeit (in Sekunden) nach Ende des Schrumpfens bis zum erneuten Schrumpfen.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "5"
+        },
+        {
+          "key": "Events.Use_Airdrops",
+          "label": "Airdrops aktivieren",
+          "group": "Weltereignisse",
+          "valueType": "boolean",
+          "description": "Ob Flugzeuge über die Karte fliegen und Versorgungspakete abwerfen.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Events.Arena_Use_Compactor_Pause",
+          "label": "Arena: Mehrstufige Kreise",
+          "group": "Weltereignisse",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, wählt die Arena mehrere kleinere Kreise innerhalb des Ausgangskreises.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Events.Arena_Compactor_Speed_Tiny",
+          "label": "Arena: Schrumpftempo Tiny",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Geschwindigkeit (in Metern pro Sekunde), mit der der Arenaradius bei Größe „Tiny“ schrumpft.",
+          "defaultValue": "0.5"
+        },
+        {
+          "key": "Events.Arena_Compactor_Speed_Small",
+          "label": "Arena: Schrumpftempo Small",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Geschwindigkeit (in Metern pro Sekunde), mit der der Arenaradius bei Größe „Small“ schrumpft.",
+          "defaultValue": "1.5"
+        },
+        {
+          "key": "Events.Arena_Compactor_Speed_Medium",
+          "label": "Arena: Schrumpftempo Medium",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Geschwindigkeit (in Metern pro Sekunde), mit der der Arenaradius bei Größe „Medium“ schrumpft.",
+          "defaultValue": "3"
+        },
+        {
+          "key": "Events.Arena_Compactor_Speed_Large",
+          "label": "Arena: Schrumpftempo Large",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Geschwindigkeit (in Metern pro Sekunde), mit der der Arenaradius bei Größe „Large“ schrumpft.",
+          "defaultValue": "4.5"
+        },
+        {
+          "key": "Events.Arena_Compactor_Speed_Insane",
+          "label": "Arena: Schrumpftempo Insane",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Geschwindigkeit (in Metern pro Sekunde), mit der der Arenaradius bei Größe „Insane“ schrumpft.",
+          "defaultValue": "6"
+        },
+        {
+          "key": "Events.Arena_Compactor_Shrink_Factor",
+          "label": "Arena: Schrumpffaktor",
+          "group": "Weltereignisse",
+          "valueType": "number",
+          "description": "Anteil [0 bis 1] des Arenaradius, der bei der Wahl des nächsten kleineren Kreises erhalten bleibt.",
+          "minimum": 0,
+          "maximum": 1,
+          "defaultValue": "0.5"
+        },
+        {
+          "key": "Gameplay.Repair_Level_Max",
+          "label": "Max. Reparaturstufe",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "description": "Baupläne, die eine höhere Reparatur-Fertigkeitsstufe als diesen Wert erfordern, können nicht hergestellt werden.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "3"
+        },
+        {
+          "key": "Gameplay.Hitmarkers",
+          "label": "Trefferanzeige",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Ob beim Verursachen von Schaden eine Trefferbestätigung angezeigt wird.",
+          "modeDefaults": {
+            "Easy": "true",
+            "Normal": "true",
+            "Hard": "false"
+          }
+        },
+        {
+          "key": "Gameplay.Crosshair",
+          "label": "Fadenkreuz",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Ob beim Halten einer Waffe ein Fadenkreuz sichtbar ist.",
+          "modeDefaults": {
+            "Easy": "true",
+            "Normal": "true",
+            "Hard": "false"
+          }
+        },
+        {
+          "key": "Gameplay.Ballistics",
+          "label": "Ballistik",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Ob Geschosse von Schwerkraft und Flugzeit beeinflusst werden.",
+          "modeDefaults": {
+            "Easy": "false",
+            "Normal": "true",
+            "Hard": "true"
+          }
+        },
+        {
+          "key": "Gameplay.Chart",
+          "label": "Dauerhafte Papierkarte",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Ob Spieler dauerhaft Zugriff auf eine „Papier“-Karte der Karte haben.",
+          "modeDefaults": {
+            "Easy": "true",
+            "Normal": "false",
+            "Hard": "false"
+          }
+        },
+        {
+          "key": "Gameplay.Satellite",
+          "label": "Dauerhafte GPS-Karte",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Ob Spieler dauerhaft Zugriff auf eine GPS-Karte der Karte haben.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Gameplay.Compass",
+          "label": "Dauerhafter Kompass",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Ob Spieler dauerhaft Zugriff auf die Kompass-Anzeige im HUD haben.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Gameplay.Group_Map",
+          "label": "Gruppe auf Karte",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Ob Gruppenmitglieder und ähnliche Informationen auf der Spielkarte sichtbar sind.",
+          "modeDefaults": {
+            "Easy": "true",
+            "Normal": "true",
+            "Hard": "false"
+          }
+        },
+        {
+          "key": "Gameplay.Group_HUD",
+          "label": "Gruppennamen durch Wände",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Ob Namen von Gruppenmitgliedern durch Wände sichtbar sind.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Gameplay.Group_Player_List",
+          "label": "Gruppen in Spielerliste",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Ob Gruppenzugehörigkeiten in der Spielerliste angezeigt werden.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Gameplay.Allow_Static_Groups",
+          "label": "Statische Gruppen erlauben",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Ob Steam-Clans/-Gruppen als Spielgruppen aktiviert sind.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Gameplay.Allow_Dynamic_Groups",
+          "label": "Dynamische Gruppen erlauben",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Ob Spieler eigene Spielgruppen erstellen und Mitglieder einladen dürfen.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Gameplay.Allow_Lobby_Groups",
+          "label": "Lobby-Gruppen erlauben",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, wird für Mitglieder der eigenen Lobby automatisch eine Spielgruppe erstellt.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Gameplay.Allow_Shoulder_Camera",
+          "label": "Schulterkamera erlauben",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Ob die Third-Person-Kamera seitlich versetzt ist.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Gameplay.Can_Suicide",
+          "label": "Selbsttötung erlauben",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Ob Spieler sich über das Pausenmenü selbst töten dürfen.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Gameplay.Friendly_Fire",
+          "label": "Eigenbeschuss",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Ob Eigenbeschuss innerhalb von Gruppen erlaubt ist.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Gameplay.Bypass_Buildable_Mobility",
+          "label": "Bauobjekte auf Fahrzeugen",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Ob Selbstschussanlagen und Betten auf Fahrzeugen erlaubt sind.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Gameplay.Bypass_No_Building_Zones",
+          "label": "Bauverbotszonen ignorieren",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, können Bauobjekte in Zonen mit Bauverbot platziert werden.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Gameplay.Bypass_Building_In_Safezones",
+          "label": "Bauen in Schutzzonen erlauben",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, können Bauobjekte in Schutzzonen platziert werden.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Gameplay.Allow_Holidays",
+          "label": "Feiertagsinhalte erlauben",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Steuert Feiertagsinhalte (Halloween und Weihnachten) wie NPC-Outfits und Dekoration.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Gameplay.Allow_Freeform_Buildables",
+          "label": "Freiform-Barrikaden erlauben",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Legt fest, ob Freiform-Barrikaden in der Welt platziert werden können.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Gameplay.Allow_Freeform_Buildables_On_Vehicles",
+          "label": "Freiform-Barrikaden auf Fahrzeugen erlauben",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Legt fest, ob Freiform-Barrikaden auf Fahrzeugen platziert werden können.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Gameplay.Enable_Damage_Flinch",
+          "label": "Zielverziehen bei Schaden",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, verzieht sich das Zielen bei erlittenem Schaden von der Mitte weg.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Gameplay.Enable_Explosion_Camera_Shake",
+          "label": "Kamerawackeln bei Explosionen",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, wackelt die Kamera in der Nähe von Explosionen. Kann zusätzlich clientseitig abgeschwächt werden.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Gameplay.Enable_Workstation_Requirements",
+          "label": "Werkbank-Anforderungen aktivieren",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, können Crafting-Baupläne nahe Werkbänke voraussetzen.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Gameplay.Disable_Motion_Sickness_Options",
+          "label": "Optionen gegen Reiseübelkeit deaktivieren",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, betrifft dies clientseitige Optionen wie Zielverziehen bei Schaden und Kamerawackeln bei Explosionen.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Gameplay.Disable_Foliage_Off",
+          "label": "Abschalten der Vegetation verhindern",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, wird eine minimale Vegetationsdichte von „Niedrig“ erzwungen.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Gameplay.Use_2D_Scope_Overlay",
+          "label": "2D-Zielfernrohr-Overlay verwenden",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, wird beim Zielen mit einem Dual-Render-Zielfernrohr das Viewmodel ausgeblendet und ein 2D-Overlay angezeigt.",
+          "defaultValue": "false"
+        },
+        {
+          "key": "Gameplay.Enable_Fishing_Catch_Challenge",
+          "label": "Angel-Fangherausforderung aktivieren",
+          "group": "Spielregeln",
+          "valueType": "boolean",
+          "description": "Wenn aktiv, muss vor dem Fangen eines Fisches eine Herausforderung abgeschlossen werden.",
+          "defaultValue": "true"
+        },
+        {
+          "key": "Gameplay.Timer_Exit",
+          "label": "Wartezeit Verlassen",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "description": "Zeit in Sekunden, bevor ein Spieler den Server über das Pausenmenü verlassen kann.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "10"
+        },
+        {
+          "key": "Gameplay.Timer_Respawn",
+          "label": "Wartezeit Respawn",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "description": "Zeit in Sekunden nach dem Tod, bevor ein Spieler respawnen kann.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "10"
+        },
+        {
+          "key": "Gameplay.Timer_Home",
+          "label": "Wartezeit Respawn am Bett",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "description": "Zeit in Sekunden nach dem Tod, bevor ein Spieler an seinem Bett respawnen kann.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "30"
+        },
+        {
+          "key": "Gameplay.Timer_Leave_Group",
+          "label": "Wartezeit Gruppe verlassen",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "description": "Zeit in Sekunden, nachdem ein Spieler das Verlassen einer dynamischen Ingame-Gruppe angefordert hat.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "30"
+        },
+        {
+          "key": "Gameplay.Max_Group_Members",
+          "label": "Maximale Gruppenmitglieder",
+          "group": "Spielregeln",
+          "valueType": "integer",
+          "description": "Maximale Anzahl an Spielern, die in eine dynamische Ingame-Gruppe eingeladen werden können.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "defaultValue": "0"
+        },
+        {
+          "key": "Gameplay.Explosion_Launch_Speed_Multiplier",
+          "label": "Multiplikator Explosionsrückstoß",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "description": "Skaliert die Geschwindigkeit, die Spielern durch den Rückstoß von Explosionen hinzugefügt wird.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Gameplay.AirStrafing_Acceleration_Multiplier",
+          "label": "Multiplikator Luftsteuerung Beschleunigung",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "description": "Skaliert die Richtungsänderung des Spielers durch Eingaben in der Luft.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Gameplay.AirStrafing_Deceleration_Multiplier",
+          "label": "Multiplikator Luftsteuerung Abbremsung",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "description": "Skaliert die Geschwindigkeitsabnahme in der Luft, solange der Spieler schneller als die maximale Gehgeschwindigkeit ist.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Gameplay.FirstPerson_RecoilMultiplier",
+          "label": "Rückstoß-Multiplikator Ego-Perspektive",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "description": "Skaliert die Stärke des Rückstoßes in der Ego-Perspektive.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Gameplay.FirstPerson_AimingRecoilMultiplier",
+          "label": "Rückstoß-Multiplikator Zielen Ego-Perspektive",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "description": "Skaliert die Stärke des Rückstoßes beim Zielen in der Ego-Perspektive.",
+          "defaultValue": "1"
+        },
+        {
+          "key": "Gameplay.FirstPerson_AimingZoomRecoilReduction",
+          "label": "Rückstoßreduktion durch Zoom Ego-Perspektive",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "description": "Skaliert die Stärke des Rückstoßes beim Zielen in der Ego-Perspektive umgekehrt zur Zoomstufe.",
+          "modeDefaults": {
+            "Easy": "0.25",
+            "Normal": "0",
+            "Hard": "0"
+          }
+        },
+        {
+          "key": "Gameplay.ThirdPerson_RecoilMultiplier",
+          "label": "Rückstoß-Multiplikator Third-Person",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "description": "Skaliert die Stärke des Rückstoßes in der Third-Person-Perspektive.",
+          "modeDefaults": {
+            "Easy": "1",
+            "Normal": "2",
+            "Hard": "2"
+          }
+        },
+        {
+          "key": "Gameplay.ThirdPerson_SpreadMultiplier",
+          "label": "Streuungs-Multiplikator Third-Person",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "description": "Skaliert die Ungenauigkeit von Schüssen in der Third-Person-Perspektive.",
+          "modeDefaults": {
+            "Easy": "1",
+            "Normal": "2",
+            "Hard": "2"
+          }
+        },
+        {
+          "key": "Gameplay.Viewmodel_AimingJumpLandMultiplier",
+          "label": "Viewmodel-Bewegung beim Springen/Landen (Zielen)",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "description": "[0 bis 1] Skaliert, wie stark sich die Ego-Ansicht beim Springen/Landen auf und ab bewegt.",
+          "minimum": 0,
+          "maximum": 1,
+          "defaultValue": "1"
+        },
+        {
+          "key": "Gameplay.Viewmodel_AimingMisalignmentMultiplier",
+          "label": "Viewmodel-Versatz beim Zielen",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "description": "[0 bis 1] Skaliert, wie stark sich die Arme in der Ego-Perspektive beim Zielen über Kimme und Korn bewegen.",
+          "minimum": 0,
+          "maximum": 1,
+          "modeDefaults": {
+            "Easy": "0.2",
+            "Normal": "0.5",
+            "Hard": "1"
+          }
+        },
+        {
+          "key": "Gameplay.Min_Fishing_Bite_Interval",
+          "label": "Minimales Anbiss-Intervall",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "description": "Kürzeste Zeit, bevor ein Fisch anbeißt.",
+          "modeDefaults": {
+            "Easy": "35",
+            "Normal": "48",
+            "Hard": "48"
+          }
+        },
+        {
+          "key": "Gameplay.Max_Fishing_Bite_Interval",
+          "label": "Maximales Anbiss-Intervall",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "description": "Längste Zeit, bevor ein Fisch anbeißt.",
+          "modeDefaults": {
+            "Easy": "48",
+            "Normal": "60",
+            "Hard": "60"
+          }
+        },
+        {
+          "key": "Gameplay.Fishing_MaxStrength_Bite_Interval_Multiplier",
+          "label": "Anbiss-Multiplikator bei voller Wurfkraft",
+          "group": "Spielregeln",
+          "valueType": "number",
+          "description": "Multiplikator für das Anbiss-Intervall, wenn die Wurfkraftleiste voll ist.",
+          "defaultValue": "0.3"
+        }
+      ]
+    },
+    {
+      "path": "blenkbase-unturned-startup.json",
+      "label": "Startparameter",
+      "format": "json",
+      "fields": [
+        {
+          "key": "NetworkMode",
+          "label": "Server-Sichtbarkeit",
+          "group": "Netzwerk",
+          "valueType": "string",
+          "defaultValue": "InternetServer",
+          "choices": [
+            {
+              "value": "InternetServer",
+              "label": "Internetserver"
+            },
+            {
+              "value": "LanServer",
+              "label": "LAN-Server"
+            }
+          ],
+          "description": "Wählt den nativen Internet- oder LAN-Servermodus."
+        },
+        {
+          "key": "OfflineFlag",
+          "label": "Offline-Betrieb (LAN)",
+          "group": "Netzwerk",
+          "valueType": "string",
+          "defaultValue": "",
+          "choices": [
+            {
+              "value": "",
+              "label": "Aus"
+            },
+            {
+              "value": "-OfflineOnly",
+              "label": "Ein"
+            }
+          ],
+          "description": "Verwendet im LAN-Modus ausschließlich lokal vorhandene Inhalte und deaktiviert Internetanfragen."
+        },
+        {
+          "key": "LogConfigFlag",
+          "label": "Spielregeln protokollieren",
+          "group": "Protokollierung",
+          "valueType": "string",
+          "defaultValue": "",
+          "choices": [
+            {
+              "value": "",
+              "label": "Aus"
+            },
+            {
+              "value": "-LogGameplayConfig",
+              "label": "Ein"
+            }
+          ],
+          "description": "Gibt die in der Konfiguration gesetzten Spielregeln beim Spielserverstart in der Konsole aus."
+        }
       ]
     }
   ],
-  "persistentPaths": ["Servers/BlenkBase"],
-  "health": { "processRequired": true, "portKeys": ["game"] }
+  "persistentPaths": [
+    "Servers/BlenkBase"
+  ],
+  "health": {
+    "processRequired": true,
+    "portKeys": [
+      "game",
+      "gameTransport"
+    ]
+  }
 }

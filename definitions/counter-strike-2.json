@@ -4,7 +4,7 @@
   "displayName": "Counter-Strike 2 Dedicated Server",
   "package": {
     "author": "BLNK Labs",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "homepage": "https://developer.valvesoftware.com/wiki/Counter-Strike_2/Dedicated_Servers"
   },
   "summary": "Source-2-Server mit Karten, Spielmodi, RCON, Bots, Rundenregeln, GOTV und Serverbrowser-Einstellungen.",
@@ -32,7 +32,7 @@
       "-usercon",
       "-port",
       "{{port.game}}",
-      "-maxplayers_override",
+      "-maxplayers",
       "{{setting.MaxPlayers}}",
       "+game_type",
       "{{setting.GameType}}",
@@ -58,7 +58,7 @@
   },
   "ports": [
     { "key": "game", "protocol": "udp", "preferred": 27015 },
-    { "key": "rcon", "protocol": "tcp", "preferred": 27015 }
+    { "key": "rcon", "protocol": "tcp", "preferred": 27015, "offsetFrom": "game", "offset": 0 }
   ],
   "configurationFiles": [
     {
@@ -133,7 +133,7 @@
           "defaultValue": "10",
           "minimum": 1,
           "maximum": 64,
-          "description": "Harte Obergrenze für menschliche Spieler und Bots. Wird beim Start mit -maxplayers_override übergeben. Standard: 10."
+          "description": "Harte Obergrenze für menschliche Spieler und Bots. Wird beim Start mit -maxplayers übergeben. Standard: 10."
         },
         {
           "key": "Gslt",

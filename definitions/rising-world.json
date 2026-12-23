@@ -11,7 +11,7 @@
   ],
   "package": {
     "author": "blnk Base",
-    "version": "1.1.0",
+    "version": "1.2.1",
     "homepage": "https://forum.rising-world.net/thread/11490-dedicated-server-setup-new-version/"
   },
   "capabilities": [
@@ -28,7 +28,7 @@
   },
   "adapters": {
     "installation": "steamcmd",
-    "lifecycle": "windows-console-signal",
+    "lifecycle": "rising-world-console",
     "configuration": "catalog-files",
     "health": "process-and-ports",
     "population": "rising-world-http",
@@ -517,7 +517,7 @@
           "group": "Erweitert",
           "valueType": "boolean",
           "defaultValue": "True",
-          "description": "If true, the server process listens for direct console input"
+          "description": "Erlaubt Eingaben in der Windows-Serverkonsole. Base benötigt diese Eingabe für den regulären Shutdown-Befehl."
         },
         {
           "key": "Server_IP",
@@ -1476,6 +1476,14 @@
           "valueType": "string",
           "defaultValue": "",
           "description": "Default permission group for new players. Leave blank to apply default permissions"
+        },
+        {
+          "key": "Permissions_OverrideKeepInventory",
+          "label": "Inventar nach Tod behalten",
+          "group": "Berechtigungen",
+          "valueType": "boolean",
+          "defaultValue": "False",
+          "description": "Wenn aktiv, behalten alle Spieler ihr Inventar nach dem Ableben – unabhängig von ihrer Berechtigungsgruppe."
         }
       ]
     }

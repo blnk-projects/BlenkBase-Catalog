@@ -1,12 +1,12 @@
 {
   "schemaVersion": 3, "id": "astroneer", "displayName": "ASTRONEER Dedicated Server",
-  "package": { "author": "BLNK Labs", "version": "1.0.0", "homepage": "https://blog.astroneer.space/p/astroneer-dedicated-server-details/" },
+  "package": { "author": "BLNK Labs", "version": "1.1.0", "homepage": "https://blog.astroneer.space/p/astroneer-dedicated-server-details/" },
   "summary": "Astroneer-Koopserver mit instanzgebundenem Save, Slots, Besitzer, Kennwort und Spiel-/Steam-Port.",
   "maturity": "beta", "tags": ["space", "survival", "coop"], "capabilities": ["install", "update", "start", "stop", "configure", "backup", "player-query"],
-  "artwork": { "storeAppId": 361420 }, "adapters": { "installation": "steamcmd", "lifecycle": "generic-process", "configuration": "catalog-files", "health": "process-and-ports", "population": "steam-a2s", "backup": "persistent-paths", "mods": "none" },
+  "artwork": { "storeAppId": 361420 }, "adapters": { "installation": "steamcmd", "lifecycle": "astroneer-console", "configuration": "catalog-files", "health": "process-and-ports", "population": "astroneer-console", "backup": "persistent-paths", "mods": "none" },
   "installer": { "kind": "steamcmd", "appId": 728470, "anonymous": true, "branch": "public" },
   "process": { "executable": "Astro/Binaries/Win64/AstroServer-Win64-Shipping.exe", "workingDirectory": ".", "arguments": ["-log", "-NoSound"], "consoleLogFiles": ["Astro/Saved/Logs/*.log"], "stopTimeoutSeconds": 90 },
-  "ports": [{ "key": "game", "protocol": "udp", "preferred": 8777 }, { "key": "steam", "protocol": "udp", "preferred": 27015 }],
+  "ports": [{ "key": "game", "protocol": "udp", "preferred": 8777 }, { "key": "steam", "protocol": "udp", "preferred": 27015 }, { "key": "astroneer-console-private", "protocol": "tcp", "preferred": 8777, "offsetFrom": "game", "offset": 0 }],
   "configurationFiles": [{ "path": "Astro/Saved/Config/WindowsServer/AstroServerSettings.ini", "label": "Server und Welt", "format": "ini", "section": "/Script/Astro.AstroServerSettings", "fields": [
     { "key": "bLoadAutoSave", "label": "Automatischen Spielstand laden", "group": "Welt", "valueType": "boolean", "defaultValue": "true", "description": "Lädt beim Start den festgelegten Spielstand. Standard: Ja." },
     { "key": "SaveGameName", "label": "Spielstandname", "group": "Welt", "valueType": "string", "defaultValue": "BLNK$2026.08.02-00.00.00", "description": "Name des zu ladenden oder anzulegenden Spielstands. Standard ist ein BLNK-Spielstand." },
@@ -14,9 +14,17 @@
     { "key": "ServerName", "label": "Servername", "group": "Allgemein", "valueType": "string", "defaultValue": "blnk - Base ASTRONEER", "description": "Name im Serverbrowser. Standard: blnk - Base ASTRONEER." },
     { "key": "ServerPassword", "label": "Serverkennwort", "group": "Sicherheit", "valueType": "string", "secret": true, "defaultValue": "", "description": "Optionales Kennwort zum Beitreten. Standard: leer." },
     { "key": "OwnerName", "label": "Besitzername", "group": "Zugriff", "valueType": "string", "defaultValue": "", "description": "Steam-Anzeigename des ersten Besitzers. Standard: leer." },
+    { "key": "PublicIP", "label": "Öffentliche Serveradresse", "group": "Netzwerk", "valueType": "string", "defaultValue": "", "description": "Öffentliche IP-Adresse für die Registrierung beim Spieledienst. Leer nur für bereits passend eingerichtete Server." },
+    { "key": "ActiveSaveFileDescriptiveName", "label": "Aktiver Spielstand", "group": "Welt", "valueType": "string", "defaultValue": "SAVE_1", "description": "Anzeigename des ausgewählten Spielstands. Die nativen Weltdateien und ihre Zeitstempel bleiben erhalten." },
+    { "key": "MaxServerFramerate", "label": "Server-Bildrate", "group": "Leistung", "valueType": "number", "defaultValue": "30", "minimum": 1, "maximum": 120, "description": "Maximale Simulationsbildrate des aktiven Servers. Nativer Standard: 30." },
+    { "key": "MaxServerIdleFramerate", "label": "Bildrate ohne Spieler", "group": "Leistung", "valueType": "number", "defaultValue": "3", "minimum": 1, "maximum": 120, "description": "Begrenzt die Simulationsbildrate des inaktiven Servers. Nativer Standard: 3." },
+    { "key": "PlayerActivityTimeout", "label": "Inaktivitätszeit", "group": "Zugriff", "valueType": "integer", "defaultValue": "0", "minimum": 0, "description": "Sekunden bis zum Trennen inaktiver Spieler. 0 deaktiviert die Zeitbegrenzung." },
+    { "key": "DenyUnlistedPlayers", "label": "Nur zugelassene Spieler", "group": "Zugriff", "valueType": "boolean", "defaultValue": "false", "description": "Aktiviert die native Zulassungsliste. Standard: Nein." },
+    { "key": "AutoSaveGameInterval", "label": "Automatische Speicherung", "group": "Welt", "valueType": "integer", "defaultValue": "900", "minimum": 0, "description": "Abstand der nativen automatischen Speicherung in Sekunden. Nativer Standard: 900." },
+    { "key": "BackupSaveGamesInterval", "label": "Native Sicherungsintervalle", "group": "Welt", "valueType": "integer", "defaultValue": "7200", "minimum": 0, "description": "Abstand der nativen Spielstandsicherungen in Sekunden. Nativer Standard: 7200." },
     { "key": "ServerGuid", "label": "Server-GUID", "group": "Erweitert", "valueType": "string", "defaultValue": "", "description": "Vom Server erzeugte Identität. Bei bestehender Instanz nicht verändern. Standard: leer." }
   ] }, { "path": "Astro/Saved/Config/WindowsServer/Engine.ini", "label": "Netzwerkports", "format": "ini", "section": "URL", "fields": [
     { "key": "Port", "label": "Spielport", "group": "Netzwerk", "valueType": "integer", "portKey": "game", "minimum": 1, "maximum": 65535, "description": "UDP-Spielport. Blenk Base weist ihn automatisch zu." }
   ] }],
-  "persistentPaths": ["Astro/Saved"], "health": { "processRequired": true, "portKeys": ["game", "steam"] }
+  "persistentPaths": ["Astro/Saved"], "health": { "processRequired": true, "portKeys": ["game", "astroneer-console-private"] }
 }

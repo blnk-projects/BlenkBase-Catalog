@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3, "id": "insurgency", "displayName": "Insurgency Dedicated Server",
-  "package": { "author": "BLNK Labs", "version": "1.0.0", "homepage": "https://developer.valvesoftware.com/wiki/Insurgency_2014_Dedicated_Server" },
+  "package": { "author": "BLNK Labs", "version": "1.0.1", "homepage": "https://developer.valvesoftware.com/wiki/Insurgency_2014_Dedicated_Server" },
   "summary": "Source-Taktikserver für Insurgency 2014 mit Karte, Modus, Slots, Kennwort, RCON, Workshop und Serverlogs.",
   "maturity": "beta", "tags": ["shooter", "tactical", "source"], "capabilities": ["install", "update", "start", "stop", "configure", "backup", "mods", "player-query"],
-  "artwork": { "storeAppId": 222880 }, "adapters": { "installation": "steamcmd", "lifecycle": "stdin-command", "configuration": "catalog-files", "health": "process-and-ports", "population": "steam-a2s", "backup": "persistent-paths", "mods": "steam-workshop" },
+  "artwork": { "storeAppId": 222880 }, "adapters": { "installation": "steamcmd", "lifecycle": "windows-console-quit", "configuration": "catalog-files", "health": "process-and-ports", "population": "steam-a2s", "backup": "persistent-paths", "mods": "steam-workshop" },
   "installer": { "kind": "steamcmd", "appId": 237410, "anonymous": true, "branch": "public" },
   "process": { "executable": "srcds.exe", "workingDirectory": ".", "startupSettingsFile": "insurgency/cfg/blenkbase-startup.json", "arguments": ["-console", "-game", "insurgency", "-port", "{{port.game}}", "+maxplayers", "{{setting.MaxPlayers}}", "+map", "{{setting.Map}}", "+mp_gamemode", "{{setting.GameMode}}", "+exec", "server.cfg"], "consoleLogFiles": ["insurgency/logs/*.log"], "stopCommand": "quit", "stopTimeoutSeconds": 30 },
   "ports": [{ "key": "game", "protocol": "udp", "preferred": 27015 }],

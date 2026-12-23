@@ -2,24 +2,25 @@
   "schemaVersion": 3,
   "id": "colony-survival",
   "displayName": "Colony Survival Dedicated Server",
-  "package": { "author": "BLNK Labs", "version": "1.0.0", "homepage": "https://store.steampowered.com/app/366090/Colony_Survival/" },
+  "package": { "author": "BLNK Labs", "version": "1.1.0", "homepage": "https://store.steampowered.com/app/366090/Colony_Survival/" },
   "summary": "Kooperativer Kolonie-Server mit eigener Welt, Steam-Liste, Slots und automatischer Portverwaltung.",
   "maturity": "beta",
   "tags": ["survival", "building", "coop"],
   "capabilities": ["install", "update", "start", "stop", "configure", "backup", "player-query"],
   "artwork": { "storeAppId": 366090 },
-  "adapters": { "installation": "steamcmd", "lifecycle": "generic-process", "configuration": "catalog-files", "health": "process-and-ports", "population": "steam-a2s", "backup": "persistent-paths", "mods": "none" },
+  "adapters": { "installation": "steamcmd", "lifecycle": "colony-rcon", "configuration": "catalog-files", "health": "process-and-ports", "population": "colony-rcon", "backup": "persistent-paths", "mods": "none" },
   "installer": { "kind": "steamcmd", "appId": 748090, "anonymous": true, "branch": "public" },
   "process": {
     "executable": "colonyserver.exe",
     "workingDirectory": ".",
     "startupSettingsFile": "blenkbase-startup.json",
-    "arguments": ["-batchmode", "-nographics", "+server.world", "{{setting.WorldName}}", "+server.networktype", "SteamOnline", "+server.name", "{{setting.ServerName}}", "+server.maxplayers", "{{setting.MaxPlayers}}", "+server.gameport", "{{port.game}}", "+server.ip", "0.0.0.0", "+server.steamport", "{{port.query}}"],
+    "arguments": ["-batchmode", "-nographics", "+server.config", "{{instance.root}}/blenkbase-colony-runtime.json"],
     "stopTimeoutSeconds": 60
   },
   "ports": [
     { "key": "game", "protocol": "udp", "preferred": 27004 },
-    { "key": "query", "protocol": "udp", "preferred": 27005 }
+    { "key": "query", "protocol": "udp", "preferred": 27005 },
+    { "key": "colony-rcon-private", "protocol": "tcp", "preferred": 27004, "offsetFrom": "game", "offset": 0 }
   ],
   "configurationFiles": [{
     "path": "blenkbase-startup.json",
@@ -28,9 +29,19 @@
     "fields": [
       { "key": "ServerName", "label": "Servername", "group": "Allgemein", "valueType": "string", "defaultValue": "blnk - Base Colony Survival", "description": "Name im Steam-Serverbrowser. Standard: blnk - Base Colony Survival." },
       { "key": "WorldName", "label": "Weltname", "group": "Welt", "valueType": "string", "defaultValue": "BlenkBase", "description": "Interne Kennung des persistenten Spielstands. Eine Änderung lädt eine andere Welt. Standard: BlenkBase." },
-      { "key": "MaxPlayers", "label": "Maximale Spieler", "group": "Spieler", "valueType": "integer", "defaultValue": "10", "minimum": 1, "maximum": 100, "description": "Maximal gleichzeitig verbundene Spieler. Standard: 10." }
+      { "key": "MaxPlayers", "label": "Maximale Spieler", "group": "Spieler", "valueType": "integer", "defaultValue": "10", "minimum": 1, "maximum": 100, "description": "Maximal gleichzeitig verbundene Spieler. Standard: 10." },
+      { "key": "ServerPassword", "label": "Serverkennwort", "group": "Zugang", "valueType": "string", "secret": true, "defaultValue": "", "description": "Optionales Kennwort für den Spielbeitritt." },
+      { "key": "ServerListPublicly", "label": "Öffentliche Serverliste", "group": "Zugang", "valueType": "boolean", "defaultValue": "true", "description": "Registriert den Server in der Spielserverliste." },
+      { "key": "ServerListLAN", "label": "LAN-Suche", "group": "Zugang", "valueType": "boolean", "defaultValue": "true", "description": "Erlaubt die LAN-Servererkennung." },
+      { "key": "ServerListFriends", "label": "Steam-Freundesuche", "group": "Zugang", "valueType": "boolean", "defaultValue": "true", "description": "Veröffentlicht den Beitrittsstatus für Steam-Freunde." },
+      { "key": "UseVAC", "label": "VAC-Schutz", "group": "Zugang", "valueType": "boolean", "defaultValue": "false", "description": "Aktiviert den vom Server angebotenen VAC-Schutz." },
+      { "key": "MaxDrawDistance", "label": "Maximale Sichtweite", "group": "Spieler", "valueType": "integer", "defaultValue": "1024", "minimum": 1, "description": "Maximale serverseitig erlaubte Sichtweite laut nativer Serverkonfiguration." },
+      { "key": "Seed", "label": "Welt-Seed", "group": "Welt", "valueType": "string", "defaultValue": "1234", "description": "Bestimmt die Generierung einer neuen Welt. Vorhandene Welten werden anhand ihres Namens geladen." },
+      { "key": "WorldType", "label": "Welttyp", "group": "Welt", "valueType": "integer", "defaultValue": "2", "minimum": 0, "description": "Technischer Welttyp für neue Welten; das mitgelieferte Serverbeispiel verwendet 2." },
+      { "key": "DifficultyKey", "label": "Schwierigkeit", "group": "Welt", "valueType": "string", "defaultValue": "2", "choices": [{"value":"0","label":"Friedlich"},{"value":"1","label":"Niedrig"},{"value":"2","label":"Normal"},{"value":"3","label":"Hoch"},{"value":"4","label":"Sehr hoch"}], "description": "Schwierigkeitsprofil der neuen Welt." },
+      { "key": "DifficultyIsLocked", "label": "Schwierigkeit sperren", "group": "Welt", "valueType": "boolean", "defaultValue": "false", "description": "Sperrt die Änderung der Schwierigkeit für neu erzeugte Welten." }
     ]
   }],
   "persistentPaths": ["gamedata/savegames", "gamedata/settings", "blenkbase-startup.json"],
-  "health": { "processRequired": true, "portKeys": ["game", "query"] }
+  "health": { "processRequired": true, "portKeys": ["colony-rcon-private"] }
 }

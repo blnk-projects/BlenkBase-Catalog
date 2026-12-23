@@ -4,7 +4,7 @@
     "displayName":  "Craftopia Dedicated Server",
     "package":  {
                     "author":  "BLNK Labs",
-                    "version":  "1.0.0",
+                    "version":  "1.1.1",
                     "homepage":  "https://store.steampowered.com/app/1307550/Craftopia/"
                 },
     "summary":  "Craftopia-Server mit Welt-, Port-, Zugriffs-, Grafik- und Autosave-Konfiguration.",
@@ -20,17 +20,18 @@
                          "start",
                          "stop",
                          "configure",
-                         "backup"
+                         "backup",
+                         "player-query"
                      ],
     "artwork":  {
                     "storeAppId":  1307550
                 },
     "adapters":  {
                      "installation":  "steamcmd",
-                     "lifecycle":  "generic-process",
+                     "lifecycle":  "windows-console-signal",
                      "configuration":  "catalog-files",
                      "health":  "process-and-ports",
-                     "population":  "none",
+                     "population":  "craftopia-console",
                      "backup":  "persistent-paths",
                      "mods":  "none"
                  },
@@ -43,9 +44,8 @@
     "process":  {
                     "executable":  "Craftopia.exe",
                     "workingDirectory":  ".",
-                    "arguments":  [
-
-                                  ],
+                    "arguments":  ["-batchmode", "-nographics", "-logFile", "{{instance.root}}/blnkbase-craftopia.log"],
+                    "consoleLogFiles": ["blnkbase-craftopia.log"],
                     "stopTimeoutSeconds":  60
                 },
     "ports":  [
@@ -97,7 +97,36 @@
                                                       "secret":  true,
                                                       "defaultValue":  "00000000",
                                                       "description":  "Numerische PIN mit bis zu acht Stellen. Nur relevant, wenn der Kennwortschutz aktiviert ist."
-                                                  }
+                                                  },
+                                                  { "key": "bindAddress", "label": "Lokale Bind-Adresse", "group": "Netzwerk", "valueType": "string", "defaultValue": "0.0.0.0", "description": "Lokale IPv4-Adresse. 0.0.0.0 bindet an verfügbare Schnittstellen." },
+                                                  { "key": "name", "section": "GameWorld", "label": "Weltname", "group": "Spielwelt", "valueType": "string", "defaultValue": "NoName", "description": "Name der zu ladenden Welt. Ein anderer Name kann eine neue Welt erzeugen." },
+                                                  { "key": "difficulty", "section": "GameWorld", "label": "Schwierigkeit", "group": "Spielwelt", "valueType": "integer", "minimum": 0, "maximum": 3, "defaultValue": "1", "description": "Schwierigkeit bei Welterstellung. 0 leicht, 1 normal, 2 schwer, 3 sehr schwer." },
+                                                  { "key": "gameMode", "section": "GameWorld", "label": "Spielmodus", "group": "Spielwelt", "valueType": "integer", "minimum": 1, "maximum": 3, "defaultValue": "1", "description": "Modus bei Welterstellung. 1 normal, 2 Kreativ-Bauen, 3 Kreativ-Spielen." },
+                                                  { "key": "enemyPoolSizeRate", "section": "GameWorld", "label": "Gegnerpool-Multiplikator", "group": "Spielwelt", "valueType": "integer", "minimum": 1, "maximum": 10, "defaultValue": "1", "description": "Multiplikator für gezähmte und platzierte Gegner." },
+                                                  { "key": "vSyncCount", "section": "Graphics", "label": "Vertikale Synchronisation", "group": "Leistung", "valueType": "integer", "minimum": 0, "maximum": 2, "defaultValue": "0", "description": "0 aus, 1 pro Bild, 2 pro zwei Bilder." },
+                                                  { "key": "maxFPS", "section": "Graphics", "label": "Maximale Bildrate", "group": "Leistung", "valueType": "integer", "minimum": -1, "defaultValue": "60", "description": "Maximale Bildrate des Spiels. -1 bedeutet unbegrenzt." },
+                                                  { "key": "grassBend", "section": "Graphics", "label": "Grasbewegung", "group": "Leistung", "valueType": "boolean", "defaultValue": "false", "description": "Aktiviert Grasbewegungen." },
+                                                  { "key": "clothSimOption", "section": "Graphics", "label": "Stoffsimulation", "group": "Leistung", "valueType": "integer", "minimum": 1, "maximum": 2, "defaultValue": "2", "description": "1 alle Charaktere, 2 keine Charaktere." },
+                                                  { "key": "autoSaveSec", "section": "Save", "label": "Autosave-Intervall (Sekunden)", "group": "Spielstand", "valueType": "integer", "minimum": -1, "defaultValue": "300", "description": "Zeit zwischen automatischen Speicherungen. -1 deaktiviert das Intervall." },
+                                                  { "key": "autoSavePerHour", "section": "Save", "label": "Stündliches Autosave", "group": "Spielstand", "valueType": "boolean", "defaultValue": "true", "description": "Aktiviert die zusätzliche stündliche Speicherung." },
+                                                  { "key": "savePath", "section": "Save", "label": "Spielstandordner", "group": "Spielstand", "valueType": "string", "defaultValue": "DedicatedServerSave/", "description": "Spielstandordner unter DedicatedServerSave innerhalb der Instanz." },
+                                                  { "key": "quickCraft", "section": "CreativeModeSetting", "label": "Kostenloses Herstellen", "group": "Kreativmodus", "valueType": "boolean", "defaultValue": "true", "description": "Herstellen ohne Materialprüfung im Kreativmodus." },
+                                                  { "key": "ageLevel", "section": "CreativeModeSetting", "label": "Zeitalter", "group": "Kreativmodus", "valueType": "integer", "defaultValue": "9", "description": "Zeitalter der Kreativwelt, beeinflusst freigeschaltete Herstellungsrezepte." },
+                                                  { "key": "islandLevel", "section": "CreativeModeSetting", "label": "Inselstufe", "group": "Kreativmodus", "valueType": "integer", "minimum": -1, "defaultValue": "-1", "description": "Überschreibt die Inselstufe und Dungeon-/Monsterstufe. -1 deaktiviert die Überschreibung." },
+                                                  { "key": "noDeath", "section": "CreativeModeSetting", "label": "Kein Tod", "group": "Kreativmodus", "valueType": "boolean", "defaultValue": "true", "description": "Verhindert den Tod des Spielers im Kreativmodus." },
+                                                  { "key": "noDamage", "section": "CreativeModeSetting", "label": "Kein Schaden", "group": "Kreativmodus", "valueType": "boolean", "defaultValue": "true", "description": "Verhindert Spielerschaden im Kreativmodus." },
+                                                  { "key": "noHunger", "section": "CreativeModeSetting", "label": "Kein Hunger", "group": "Kreativmodus", "valueType": "boolean", "defaultValue": "true", "description": "Deaktiviert Hunger im Kreativmodus." },
+                                                  { "key": "infinitStamina", "section": "CreativeModeSetting", "label": "Unendliche Ausdauer", "group": "Kreativmodus", "valueType": "boolean", "defaultValue": "true", "description": "Aktiviert unbegrenzte Ausdauer im Kreativmodus." },
+                                                  { "key": "forceDayTime", "section": "CreativeModeSetting", "label": "Feste Tageszeit", "group": "Kreativmodus", "valueType": "integer", "minimum": -1, "maximum": 24, "defaultValue": "-1", "description": "Fixiert die Tageszeit (0 bis 24). -1 deaktiviert die Überschreibung." },
+                                                  { "key": "buildingIgnoreDamage", "section": "CreativeModeSetting", "label": "Gebäude unverwundbar", "group": "Kreativmodus", "valueType": "boolean", "defaultValue": "false", "description": "Verhindert Gebäudeschaden im Kreativmodus." },
+                                                  { "key": "noBuild", "section": "CreativeModeSetting", "label": "Bauen deaktivieren", "group": "Kreativmodus", "valueType": "boolean", "defaultValue": "false", "description": "Verhindert das Platzieren neuer Gebäude im Kreativmodus." },
+                                                  { "key": "Level", "section": "CreativeModePlStatus", "label": "Spielerstufe", "group": "Kreativmodus · Startwerte", "valueType": "integer", "minimum": 0, "defaultValue": "0", "description": "Überschreibt die Charakterstufe beim Spielstart. 0 deaktiviert die Überschreibung." },
+                                                  { "key": "Health", "section": "CreativeModePlStatus", "label": "Gesundheit", "group": "Kreativmodus · Startwerte", "valueType": "integer", "minimum": 0, "defaultValue": "0", "description": "Überschreibt die Gesundheit beim Spielstart. 0 deaktiviert die Überschreibung." },
+                                                  { "key": "Mana", "section": "CreativeModePlStatus", "label": "Mana", "group": "Kreativmodus · Startwerte", "valueType": "integer", "minimum": 0, "defaultValue": "0", "description": "Überschreibt das Mana beim Spielstart. 0 deaktiviert die Überschreibung." },
+                                                  { "key": "Stamina", "section": "CreativeModePlStatus", "label": "Ausdauer", "group": "Kreativmodus · Startwerte", "valueType": "integer", "minimum": 0, "defaultValue": "0", "description": "Überschreibt die Ausdauer beim Spielstart. 0 deaktiviert die Überschreibung." },
+                                                  { "key": "Money", "section": "CreativeModePlStatus", "label": "Startgeld", "group": "Kreativmodus · Startwerte", "valueType": "integer", "minimum": 0, "defaultValue": "1000", "description": "Überschreibt das Geld beim Spielstart." },
+                                                  { "key": "SkillPoint", "section": "CreativeModePlStatus", "label": "Fertigkeitspunkte", "group": "Kreativmodus · Startwerte", "valueType": "integer", "minimum": 0, "defaultValue": "0", "description": "Überschreibt Fertigkeitspunkte beim Spielstart." },
+                                                  { "key": "EnchantPoint", "section": "CreativeModePlStatus", "label": "Verzauberungspunkte", "group": "Kreativmodus · Startwerte", "valueType": "integer", "minimum": 0, "defaultValue": "0", "description": "Überschreibt Verzauberungspunkte beim Spielstart." }
                                               ],
                                    "section":  "Host"
                                }

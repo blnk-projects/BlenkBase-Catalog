@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "satisfactory",
   "displayName": "Satisfactory Dedicated Server",
-  "package": { "author": "blnk Base", "version": "1.1.0" },
+  "package": { "author": "blnk Base", "version": "1.1.1" },
   "summary": "Automatisierungs- und Fabrikbau-Server mit Leistungs-, Speicher- und Netzwerkeinstellungen.",
   "maturity": "stable",
   "tags": ["factory", "coop"],
@@ -20,7 +20,7 @@
   },
   "ports": [
     { "key": "game", "protocol": "udp", "preferred": 7777 },
-    { "key": "api", "protocol": "tcp", "preferred": 7777 },
+    { "key": "api", "protocol": "tcp", "preferred": 7777, "offsetFrom": "game", "offset": 0 },
     { "key": "reliable", "protocol": "tcp", "preferred": 8888 }
   ],
   "configurationFiles": [
@@ -59,5 +59,5 @@
     }
   ],
   "persistentPaths": ["saves", "FactoryGame/Saved/SaveGames", "FactoryGame/Saved/ServerSettings.15777"],
-  "health": { "processRequired": true, "portKeys": ["game", "api"] }
+  "health": { "processRequired": true, "portKeys": ["game", "api", "reliable"] }
 }

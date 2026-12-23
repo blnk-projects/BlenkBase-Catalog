@@ -2,20 +2,25 @@
   "schemaVersion": 3,
   "id": "stationeers",
   "displayName": "Stationeers Dedicated Server",
-  "package": { "author": "BLNK Labs", "version": "1.0.0", "homepage": "https://store.steampowered.com/app/544550/Stationeers/" },
+  "package": { "author": "BLNK Labs", "version": "1.1.0", "homepage": "https://store.steampowered.com/app/544550/Stationeers/" },
   "summary": "Stationeers-Server mit Welt, Spielstand, Sichtbarkeit, Slots, Kennwort und Autosave.",
   "maturity": "beta",
   "tags": ["survival", "space", "simulation"],
   "capabilities": ["install", "update", "start", "stop", "configure", "backup"],
   "artwork": { "storeAppId": 544550 },
-  "adapters": { "installation": "steamcmd", "lifecycle": "generic-process", "configuration": "catalog-files", "health": "process-and-ports", "population": "none", "backup": "persistent-paths", "mods": "none" },
+  "adapters": { "installation": "steamcmd", "lifecycle": "stdin-command", "configuration": "catalog-files", "health": "process-and-ports", "population": "none", "backup": "persistent-paths", "mods": "none" },
   "installer": { "kind": "steamcmd", "appId": 600760, "anonymous": true, "branch": "public" },
   "process": {
     "executable": "rocketstation_DedicatedServer.exe",
     "workingDirectory": ".",
     "startupSettingsFile": "blenkbase-startup.json",
-    "arguments": ["-loadlatest", "{{setting.SaveName}}", "{{setting.WorldName}}", "-settings", "ServerName", "{{setting.ServerName}}", "StartLocalHost", "true", "ServerVisible", "{{setting.ServerVisible}}", "GamePort", "{{port.game}}", "UpdatePort", "{{port.update}}", "AutoSave", "{{setting.AutoSave}}", "SaveInterval", "{{setting.SaveInterval}}", "ServerPassword", "{{setting.Password}}", "ServerMaxPlayers", "{{setting.MaxPlayers}}", "UPNPEnabled", "false"],
-    "stopTimeoutSeconds": 60
+    "arguments": ["-batchmode", "-nographics", "-logFile", "{{instance.root}}/blenkbase-stationeers.log", "-settingspath", "{{instance.root}}/setting.xml", "-file", "start", "{{setting.SaveName}}", "{{setting.WorldName}}", "{{setting.Difficulty}}"],
+    "conditionalArguments": [
+      { "setting": "StartCondition", "omitValues": [""], "arguments": ["{{setting.StartCondition}}"] },
+      { "setting": "StartLocation", "omitValues": [""], "arguments": ["{{setting.StartLocation}}"] }
+    ],
+    "consoleLogFiles": ["blenkbase-stationeers.log"],
+    "stopCommand": "quit", "stopTimeoutSeconds": 90
   },
   "ports": [
     { "key": "game", "protocol": "udp", "preferred": 27500 },
@@ -27,15 +32,27 @@
     "format": "json",
     "fields": [
       { "key": "ServerName", "label": "Servername", "group": "Allgemein", "valueType": "string", "defaultValue": "blnk - Base Stationeers", "description": "Öffentlicher Servername. Standard: blnk - Base Stationeers." },
-      { "key": "WorldName", "label": "Weltvorlage", "group": "Welt", "valueType": "string", "defaultValue": "Moon", "description": "Interner Name der Weltvorlage, beispielsweise Moon oder Mars. Standard: Moon." },
+      { "key": "WorldName", "label": "Weltvorlage", "group": "Welt", "valueType": "string", "defaultValue": "Lunar", "description": "Interne Weltkennung für neue Spielstände, z. B. Lunar, Mars2, Europa3, MimasHerschel, Vulcan2 oder Venus. Bestehende Spielstände werden anhand ihres Namens geladen." },
       { "key": "SaveName", "label": "Spielstandname", "group": "Spielstand", "valueType": "string", "defaultValue": "BlenkBase", "description": "Name des persistenten Spielstands. Standard: BlenkBase." },
       { "key": "MaxPlayers", "label": "Maximale Spieler", "group": "Spieler", "valueType": "integer", "defaultValue": "10", "minimum": 1, "maximum": 64, "description": "Maximal gleichzeitig verbundene Spieler. Standard: 10." },
       { "key": "Password", "label": "Serverkennwort", "group": "Sicherheit", "valueType": "string", "secret": true, "defaultValue": "", "description": "Optionales Kennwort. Standard: leer." },
       { "key": "ServerVisible", "label": "Öffentlich sichtbar", "group": "Netzwerk", "valueType": "boolean", "defaultValue": "true", "description": "Listet den Server öffentlich. Standard: Ja." },
       { "key": "AutoSave", "label": "Autosave", "group": "Spielstand", "valueType": "boolean", "defaultValue": "true", "description": "Aktiviert automatische Spielstandsicherungen. Standard: Ja." },
-      { "key": "SaveInterval", "label": "Autosave-Intervall", "group": "Spielstand", "valueType": "integer", "defaultValue": "300", "minimum": 30, "maximum": 86400, "description": "Sekunden zwischen Speicherungen. Standard: 300." }
+      { "key": "SaveInterval", "label": "Autosave-Intervall", "group": "Spielstand", "valueType": "integer", "defaultValue": "300", "minimum": 30, "maximum": 86400, "description": "Sekunden zwischen Speicherungen. Standard: 300." },
+      { "key": "Difficulty", "label": "Schwierigkeit", "group": "Welt", "valueType": "string", "defaultValue": "Normal", "choices": [{"value":"Creative","label":"Kreativ"},{"value":"Easy","label":"Einfach"},{"value":"Normal","label":"Normal"},{"value":"Stationeer","label":"Stationeer"}], "description": "Schwierigkeitsprofil bei der Erstellung eines neuen Spielstands." },
+      { "key": "StartCondition", "label": "Startbedingung", "group": "Welt", "valueType": "string", "defaultValue": "", "description": "Optionale interne Startbedingung der gewählten Welt, z. B. DefaultStart oder Brutal auf Lunar. Leer verwendet den Weltstandard." },
+      { "key": "StartLocation", "label": "Startort", "group": "Welt", "valueType": "string", "defaultValue": "", "description": "Optionale interne Spawnkennung für neue Spielstände, z. B. LunarSpawnCraterVesper. Benötigt eine angegebene Startbedingung." }
+    ]
+  }, {
+    "path": "setting.xml", "label": "Native Serveroptionen", "format": "xml", "fields": [
+      {"key":"ServerAuthSecret","xmlPath":"SettingData/ServerAuthSecret","label":"Admin-Steuerschlüssel","group":"Sicherheit","valueType":"string","secret":true,"defaultValue":"","description":"Optionales gemeinsames Kennwort für native administrative serverrun-Befehle."},
+      {"key":"AutoPauseServer","xmlPath":"SettingData/AutoPauseServer","label":"Bei leerem Server pausieren","group":"Spielstand","valueType":"boolean","defaultValue":"true","description":"Pausiert die Simulation, sobald keine Spieler verbunden sind."},
+      {"key":"UseSteamP2P","xmlPath":"SettingData/UseSteamP2P","label":"Steam-P2P-Verbindungen","group":"Netzwerk","valueType":"boolean","defaultValue":"false","description":"Erlaubt native Steam-P2P-Verbindungen. Die direkte Verbindung ist der Standard für neue Base-Instanzen."},
+      {"key":"LocalIpAddress","xmlPath":"SettingData/LocalIpAddress","label":"Lokale Bind-Adresse","group":"Netzwerk","valueType":"string","defaultValue":"","description":"Optionale IP-Adresse des lokalen Netzwerkadapters."},
+      {"key":"MaxAutoSaves","xmlPath":"SettingData/MaxAutoSaves","label":"Anzahl Autosaves","group":"Spielstand","valueType":"integer","defaultValue":"5","description":"Anzahl automatisch aufbewahrter Speicherstände."},
+      {"key":"MaxQuickSaves","xmlPath":"SettingData/MaxQuickSaves","label":"Anzahl Schnellspeicherungen","group":"Spielstand","valueType":"integer","defaultValue":"5","description":"Anzahl aufbewahrter Schnellspeicherungen."}
     ]
   }],
-  "persistentPaths": ["saves", "blenkbase-startup.json"],
-  "health": { "processRequired": true, "portKeys": ["game", "update"] }
+  "persistentPaths": ["saves", "blenkbase-startup.json", "setting.xml"],
+  "health": { "processRequired": true, "portKeys": ["game"] }
 }

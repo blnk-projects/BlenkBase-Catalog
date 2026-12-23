@@ -2,16 +2,16 @@
   "schemaVersion": 3,
   "id": "the-isle",
   "displayName": "The Isle Dedicated Server",
-  "package": { "author": "BLNK Labs", "version": "1.0.0", "homepage": "https://store.steampowered.com/app/376210/The_Isle/" },
+  "package": { "author": "BLNK Labs", "version": "1.1.0", "homepage": "https://store.steampowered.com/app/376210/The_Isle/" },
   "summary": "The-Isle-Evrima-Server mit Gateway, Slots, Wetter, Queue, Kennwort und RCON.",
   "maturity": "experimental",
   "tags": ["survival", "dinosaurs", "pvp"],
   "capabilities": ["install", "update", "start", "stop", "configure", "backup", "player-query"],
   "artwork": { "storeAppId": 376210 },
-  "adapters": { "installation": "steamcmd", "lifecycle": "generic-process", "configuration": "catalog-files", "health": "process-and-ports", "population": "steam-a2s", "backup": "persistent-paths", "mods": "none" },
+  "adapters": { "installation": "steamcmd", "lifecycle": "windows-console-signal", "configuration": "catalog-files", "health": "process-and-ports", "population": "the-isle-rcon", "backup": "persistent-paths", "mods": "none" },
   "installer": { "kind": "steamcmd", "appId": 412680, "anonymous": true, "branch": "evrima" },
   "process": {
-    "executable": "TheIsleServer.exe",
+    "executable": "TheIsle/Binaries/Win64/TheIsleServer-Win64-Shipping.exe",
     "workingDirectory": ".",
     "arguments": ["-Port={{port.game}}", "-QueryPort={{port.query}}", "-log"],
     "consoleLogFiles": ["TheIsle/Saved/Logs/*.log"],
@@ -33,17 +33,36 @@
       { "key": "MaxPlayerCount", "label": "Maximale Spieler", "group": "Spieler", "valueType": "integer", "defaultValue": "100", "minimum": 1, "maximum": 200, "description": "Maximal gleichzeitig verbundene Spieler. Standard: 100." },
       { "key": "MapName", "label": "Karte", "group": "Welt", "valueType": "string", "defaultValue": "Gateway", "choices": [{ "value": "Gateway", "label": "Gateway" }], "description": "Aktuelle Evrima-Karte. Standard: Gateway." },
       { "key": "bServerDynamicWeather", "label": "Dynamisches Wetter", "group": "Welt", "valueType": "boolean", "defaultValue": "true", "description": "Aktiviert dynamische Wetterwechsel. Standard: Ja." },
-      { "key": "bAllowReplay", "label": "Replay erlauben", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "false", "description": "Erlaubt Replay-Aufzeichnungen. Standard: Nein." },
+      { "key": "bAllowRecordingReplay", "label": "Replay erlauben", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "false", "description": "Erlaubt Replay-Aufzeichnungen." },
       { "key": "bEnableHumans", "label": "Menschen aktivieren", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "false", "description": "Aktiviert experimentelle Menschen. Standard: Nein." },
+      { "key": "bEnableMutations", "label": "Mutationen", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "true", "description": "Aktiviert Mutationen für Spieler." },
+      { "key": "bSpawnAI", "label": "KI-Kreaturen", "group": "Welt", "valueType": "boolean", "defaultValue": "true", "description": "Aktiviert vom Server erzeugte KI-Kreaturen." },
+      { "key": "bUseRegionSpawning", "label": "Regionale Startpunkte", "group": "Welt", "valueType": "boolean", "defaultValue": "true", "description": "Verwendet regionale Startpunkte." },
+      { "key": "bUseRegionSpawnCooldown", "label": "Wartezeit für Startregionen", "group": "Welt", "valueType": "boolean", "defaultValue": "true", "description": "Aktiviert die Wartezeit für Startregionen." },
+      { "key": "RegionSpawnCooldownTimeSeconds", "label": "Wartezeit (Sekunden)", "group": "Welt", "valueType": "integer", "minimum": 0, "defaultValue": "0", "description": "Wartezeit für die erneute Wahl einer Startregion." },
+      { "key": "ServerDayLengthMinutes", "label": "Tagesdauer (Minuten)", "group": "Welt", "valueType": "integer", "minimum": 0, "defaultValue": "0", "description": "Dauer des Tages. 0 verwendet den Spielstandard." },
+      { "key": "ServerNightLengthMinutes", "label": "Nachtdauer (Minuten)", "group": "Welt", "valueType": "integer", "minimum": 0, "defaultValue": "0", "description": "Dauer der Nacht. 0 verwendet den Spielstandard." },
+      { "key": "bEnableGlobalChat", "label": "Globaler Chat", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "true", "description": "Aktiviert den globalen Chat." },
+      { "key": "bServerWhitelist", "label": "Freigabeliste aktivieren", "group": "Sicherheit", "valueType": "boolean", "defaultValue": "false", "description": "Erlaubt nur freigegebenen Spielern den Beitritt." },
       { "key": "bServerPassword", "label": "Kennwortschutz", "group": "Sicherheit", "valueType": "boolean", "defaultValue": "false", "description": "Aktiviert das Serverkennwort. Standard: Nein." },
       { "key": "ServerPassword", "label": "Serverkennwort", "group": "Sicherheit", "valueType": "string", "secret": true, "defaultValue": "", "description": "Optionales Kennwort. Standard: leer." },
-      { "key": "bRconEnabled", "label": "RCON aktivieren", "group": "RCON", "valueType": "boolean", "defaultValue": "false", "description": "Aktiviert RCON. Standard: Nein." },
+      { "key": "bRconEnabled", "label": "RCON aktivieren", "group": "RCON", "valueType": "boolean", "defaultValue": "false", "description": "Aktiviert die native Spielerabfrage und die sichere Speicheranforderung vor dem regulären Stopp." },
       { "key": "RconPort", "label": "RCON-Port", "group": "RCON", "valueType": "integer", "portKey": "rcon", "minimum": 1, "maximum": 65535, "description": "Automatisch verwalteter TCP-Port für RCON." },
-      { "key": "RconPassword", "label": "RCON-Kennwort", "group": "RCON", "valueType": "string", "secret": true, "defaultValue": "Bitte-Aendern-TheIsle", "description": "Kennwort der entfernten Konsole. Vor Verwendung ändern." },
+      { "key": "RconPassword", "label": "RCON-Kennwort", "group": "RCON", "valueType": "string", "secret": true, "defaultValue": "", "description": "Eigenes Kennwort für die native RCON-Konsole. Für reguläres Speichern und Stoppen erforderlich." },
       { "key": "bQueueEnabled", "label": "Warteschlange aktivieren", "group": "Spieler", "valueType": "boolean", "defaultValue": "true", "description": "Aktiviert die Beitrittswarteschlange. Standard: Ja." },
-      { "key": "QueuePort", "label": "Warteschlangen-Port", "group": "Netzwerk", "valueType": "integer", "portKey": "queue", "minimum": 1, "maximum": 65535, "description": "Automatisch verwalteter TCP-Port der Warteschlange." }
+      { "key": "QueuePort", "label": "Warteschlangen-Port", "group": "Netzwerk", "valueType": "integer", "portKey": "queue", "minimum": 1, "maximum": 65535, "description": "Automatisch verwalteter TCP-Port der Warteschlange." },
+      { "key": "AdminsSteamIDs", "label": "Administratoren", "group": "Sicherheit", "section": "/Script/TheIsle.TIGameStateBase", "valueType": "string", "repeatable": true, "multiline": true, "defaultValue": "", "description": "Eine SteamID64 je Zeile für administrative Berechtigungen." }
+    ]
+  }, {
+    "path": "TheIsle/Saved/Config/WindowsServer/Engine.ini",
+    "label": "Epic Online Services",
+    "format": "ini",
+    "section": "EpicOnlineServices",
+    "fields": [
+      { "key": "DedicatedServerClientId", "label": "Dedicated-Server-Client-ID", "group": "EOS", "valueType": "string", "secret": true, "defaultValue": "", "description": "Öffentlich dokumentierte Dedicated-Server-Identität des Herstellers. Die Werte werden vor dem ersten Start benötigt." },
+      { "key": "DedicatedServerClientSecret", "label": "Dedicated-Server-Client-Secret", "group": "EOS", "valueType": "string", "secret": true, "defaultValue": "", "description": "Vom Hersteller in den Server-Hosting-Hinweisen bereitgestellter Wert. Wird geschützt angezeigt." }
     ]
   }],
   "persistentPaths": ["TheIsle/Saved"],
-  "health": { "processRequired": true, "portKeys": ["game", "query"] }
+  "health": { "processRequired": true, "portKeys": ["game"] }
 }

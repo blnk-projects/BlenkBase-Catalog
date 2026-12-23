@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3, "id": "rust", "displayName": "Rust Dedicated Server",
-  "package": { "author": "blnk Base", "version": "1.1.0" },
+  "package": { "author": "blnk Base", "version": "1.1.1" },
   "summary": "Rust-Survival-Server mit RCON, Rust+ und voll wirksamen Starteinstellungen.", "maturity": "stable", "tags": ["survival", "pvp"],
   "capabilities": ["install", "update", "start", "stop", "configure", "backup", "player-query"], "artwork": { "storeAppId": 252490 },
-  "adapters": { "installation": "steamcmd", "lifecycle": "rcon-source", "configuration": "catalog-files", "health": "process-and-ports", "population": "steam-a2s", "backup": "persistent-paths", "mods": "none" },
+  "adapters": { "installation": "steamcmd", "lifecycle": "rust-webrcon", "configuration": "catalog-files", "health": "process-and-ports", "population": "steam-a2s", "backup": "persistent-paths", "mods": "none" },
   "installer": { "kind": "steamcmd", "appId": 258550, "anonymous": true },
   "process": {
     "executable": "RustDedicated.exe", "workingDirectory": ".", "startupSettingsFile": "blenkbase-startup.json",
@@ -32,7 +32,7 @@
       { "key": "Pve", "label": "PvE-Modus", "group": "Spielregeln", "valueType": "boolean", "defaultValue": "false", "description": "Deaktiviert direkten Spielerschaden. Standard: Nein (PvP)." },
       { "key": "Tags", "label": "Serverbrowser-Tags", "group": "Allgemein", "valueType": "string", "defaultValue": "", "description": "Kommagetrennte offizielle Tags, z. B. monthly,vanilla,pve,EU. Standard: leer." },
       { "key": "RconPassword", "label": "RCON-Kennwort", "group": "RCON", "valueType": "string", "secret": true, "defaultValue": "Bitte-Aendern-Rust", "description": "Kennwort für die Fernverwaltung. Vor öffentlichem Betrieb unbedingt ändern." },
-      { "key": "RconWeb", "label": "WebRCON verwenden", "group": "RCON", "valueType": "boolean", "defaultValue": "true", "description": "Aktiviert das moderne WebSocket-RCON-Protokoll. Standard: Ja." }
+      { "key": "RconWeb", "label": "WebRCON verwenden", "group": "RCON", "valueType": "boolean", "defaultValue": "true", "description": "Aktiviert den WebSocket-Steuerkanal für Konsole und reguläres Speichern/Stoppen über Base. Standard: Ja." }
     ]
   }],
   "persistentPaths": ["server"], "health": { "processRequired": true, "portKeys": ["game", "query", "rcon"] }
